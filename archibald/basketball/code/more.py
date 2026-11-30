@@ -212,6 +212,8 @@ def bench_windows(p: pd.DataFrame) -> dict:
 # ---------------------------------------------------------------- hot hand
 
 def hot_hand(pbp: pd.DataFrame) -> dict:
+    # Biased: the shooter's season rate below includes the two makes or misses that define the streak.
+    # The corrected version (streak shots left out of the baseline) is gametheory.hot_hand_response; use that one.
     s = pbp[pbp["action_type"].isin(["Made Shot", "Missed Shot"]) & (pbp["shot_value"] == 3) & pbp["person_id"].notna()].copy()
     s["made"] = (s["action_type"] == "Made Shot").astype(int)
     s = s.sort_values(["game_id", "person_id", "action_number"])

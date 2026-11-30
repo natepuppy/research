@@ -7,3 +7,4 @@ weights/
 __pycache__/
 *.pyc
 .DS_Store
+archibald/basketball/results/exploit/events_games.pkl

@@ -1,0 +1,3308 @@
+{
+ "crash_game": {
+  "team_games": 2444,
+  "bodies_per_miss": {
+   "offense_mean": 0.413,
+   "defense_mean": 0.955,
+   "offense_sd_within_team": 0.124,
+   "defense_sd_within_team": 0.219
+  },
+  "defense_run_share_after_its_rebound": {
+   "mean": 0.516,
+   "sd_within_team": 0.106
+  },
+  "do_they_respond_to_each_other": {
+   "corr_offense_bodies_and_defense_bodies_same_game": 0.545,
+   "corr_offense_bodies_and_defense_run_share": 0.098,
+   "corr_defense_bodies_and_its_own_run_share": 0.037
+  },
+  "effects": {
+   "defense keeps bodies home (per sd)": {
+    "oreb_pct": {
+     "offense_crashes (per sd)": [
+      0.0527,
+      0.0014
+     ],
+     "defense keeps bodies home (per sd)": [
+      -0.0453,
+      0.0014
+     ],
+     "both together, beyond the sum": [
+      0.0017,
+      0.0013
+     ],
+     "halves_crash": [
+      0.0512,
+      0.0541
+     ],
+     "halves_defense": [
+      -0.046,
+      -0.0451
+     ],
+     "halves_product": [
+      0.0028,
+      0.0003
+     ]
+    },
+    "a_second_chance_per_miss": {
+     "offense_crashes (per sd)": [
+      0.0582,
+      0.0032
+     ],
+     "defense keeps bodies home (per sd)": [
+      -0.0427,
+      0.0031
+     ],
+     "both together, beyond the sum": [
+      0.0022,
+      0.0025
+     ],
+     "halves_crash": [
+      0.0582,
+      0.0574
+     ],
+     "halves_defense": [
+      -0.0432,
+      -0.0418
+     ],
+     "halves_product": [
+      0.0018,
+      0.0021
+     ]
+    },
+    "b_ppp_after_dreb": {
+     "offense_crashes (per sd)": [
+      0.0056,
+      0.0066
+     ],
+     "defense keeps bodies home (per sd)": [
+      -0.0007,
+      0.0061
+     ],
+     "both together, beyond the sum": [
+      -0.0021,
+      0.0047
+     ],
+     "halves_crash": [
+      0.0174,
+      -0.0093
+     ],
+     "halves_defense": [
+      -0.0177,
+      0.0193
+     ],
+     "halves_product": [
+      -0.0051,
+      0.0021
+     ]
+    },
+    "b_pts_per_miss": {
+     "offense_crashes (per sd)": [
+      -0.0395,
+      0.0049
+     ],
+     "defense keeps bodies home (per sd)": [
+      0.0299,
+      0.0054
+     ],
+     "both together, beyond the sum": [
+      0.0006,
+      0.0036
+     ],
+     "halves_crash": [
+      -0.0278,
+      -0.0538
+     ],
+     "halves_defense": [
+      0.0186,
+      0.0436
+     ],
+     "halves_product": [
+      -0.0008,
+      0.0025
+     ]
+    },
+    "glass_net_per_miss": {
+     "offense_crashes (per sd)": [
+      0.0977,
+      0.0055
+     ],
+     "defense keeps bodies home (per sd)": [
+      -0.0725,
+      0.0055
+     ],
+     "both together, beyond the sum": [
+      0.0016,
+      0.0042
+     ],
+     "halves_crash": [
+      0.086,
+      0.1111
+     ],
+     "halves_defense": [
+      -0.0618,
+      -0.0854
+     ],
+     "halves_product": [
+      0.0026,
+      -0.0004
+     ]
+    },
+    "offensive_rating": {
+     "offense_crashes (per sd)": [
+      2.6029,
+      0.2728
+     ],
+     "defense keeps bodies home (per sd)": [
+      -1.027,
+      0.2695
+     ],
+     "both together, beyond the sum": [
+      -0.148,
+      0.2199
+     ],
+     "halves_crash": [
+      2.4683,
+      2.7292
+     ],
+     "halves_defense": [
+      -0.9646,
+      -1.0863
+     ],
+     "halves_product": [
+      0.1028,
+      -0.3325
+     ]
+    },
+    "defensive_rating": {
+     "offense_crashes (per sd)": [
+      0.1941,
+      0.285
+     ],
+     "defense keeps bodies home (per sd)": [
+      -0.2885,
+      0.276
+     ],
+     "both together, beyond the sum": [
+      0.3911,
+      0.2131
+     ],
+     "halves_crash": [
+      0.765,
+      -0.5142
+     ],
+     "halves_defense": [
+      -0.3699,
+      -0.0596
+     ],
+     "halves_product": [
+      0.2846,
+      0.6023
+     ]
+    },
+    "net_rating": {
+     "offense_crashes (per sd)": [
+      2.4083,
+      0.3764
+     ],
+     "defense keeps bodies home (per sd)": [
+      -0.7388,
+      0.285
+     ],
+     "both together, beyond the sum": [
+      -0.5378,
+      0.3111
+     ],
+     "halves_crash": [
+      1.7001,
+      3.2452
+     ],
+     "halves_defense": [
+      -0.5934,
+      -1.0285
+     ],
+     "halves_product": [
+      -0.179,
+      -0.9349
+     ]
+    }
+   },
+   "defense runs after its rebound (per sd)": {
+    "oreb_pct": {
+     "offense_crashes (per sd)": [
+      0.0288,
+      0.0013
+     ],
+     "defense runs after its rebound (per sd)": [
+      0.0022,
+      0.0013
+     ],
+     "both together, beyond the sum": [
+      -0.0008,
+      0.0013
+     ],
+     "halves_crash": [
+      0.0278,
+      0.0298
+     ],
+     "halves_defense": [
+      0.0029,
+      0.0011
+     ],
+     "halves_product": [
+      0.0,
+      -0.0015
+     ]
+    },
+    "a_second_chance_per_miss": {
+     "offense_crashes (per sd)": [
+      0.0358,
+      0.0027
+     ],
+     "defense runs after its rebound (per sd)": [
+      0.0042,
+      0.0025
+     ],
+     "both together, beyond the sum": [
+      0.0001,
+      0.0026
+     ],
+     "halves_crash": [
+      0.0353,
+      0.0358
+     ],
+     "halves_defense": [
+      0.0051,
+      0.004
+     ],
+     "halves_product": [
+      0.0031,
+      -0.0046
+     ]
+    },
+    "b_ppp_after_dreb": {
+     "offense_crashes (per sd)": [
+      0.005,
+      0.0052
+     ],
+     "defense runs after its rebound (per sd)": [
+      -0.008,
+      0.0051
+     ],
+     "both together, beyond the sum": [
+      -0.0017,
+      0.0058
+     ],
+     "halves_crash": [
+      0.0051,
+      0.0048
+     ],
+     "halves_defense": [
+      -0.0004,
+      -0.0175
+     ],
+     "halves_product": [
+      -0.0004,
+      -0.0004
+     ]
+    },
+    "b_pts_per_miss": {
+     "offense_crashes (per sd)": [
+      -0.0218,
+      0.0041
+     ],
+     "defense runs after its rebound (per sd)": [
+      -0.0132,
+      0.0043
+     ],
+     "both together, beyond the sum": [
+      0.0028,
+      0.0044
+     ],
+     "halves_crash": [
+      -0.0184,
+      -0.0255
+     ],
+     "halves_defense": [
+      -0.0056,
+      -0.0213
+     ],
+     "halves_product": [
+      0.0067,
+      -0.0019
+     ]
+    },
+    "glass_net_per_miss": {
+     "offense_crashes (per sd)": [
+      0.0576,
+      0.0045
+     ],
+     "defense runs after its rebound (per sd)": [
+      0.0174,
+      0.0045
+     ],
+     "both together, beyond the sum": [
+      -0.0027,
+      0.0044
+     ],
+     "halves_crash": [
+      0.0537,
+      0.0614
+     ],
+     "halves_defense": [
+      0.0107,
+      0.0254
+     ],
+     "halves_product": [
+      -0.0036,
+      -0.0027
+     ]
+    },
+    "offensive_rating": {
+     "offense_crashes (per sd)": [
+      1.833,
+      0.2111
+     ],
+     "defense runs after its rebound (per sd)": [
+      0.7326,
+      0.2174
+     ],
+     "both together, beyond the sum": [
+      0.5577,
+      0.2091
+     ],
+     "halves_crash": [
+      1.909,
+      1.7759
+     ],
+     "halves_defense": [
+      0.6883,
+      0.8234
+     ],
+     "halves_product": [
+      0.659,
+      0.5296
+     ]
+    },
+    "defensive_rating": {
+     "offense_crashes (per sd)": [
+      0.2437,
+      0.2227
+     ],
+     "defense runs after its rebound (per sd)": [
+      -0.1764,
+      0.2347
+     ],
+     "both together, beyond the sum": [
+      0.3395,
+      0.2221
+     ],
+     "halves_crash": [
+      0.721,
+      -0.2243
+     ],
+     "halves_defense": [
+      -0.2423,
+      -0.1533
+     ],
+     "halves_product": [
+      0.2304,
+      0.4615
+     ]
+    },
+    "net_rating": {
+     "offense_crashes (per sd)": [
+      1.5895,
+      0.2348
+     ],
+     "defense runs after its rebound (per sd)": [
+      0.9069,
+      0.3043
+     ],
+     "both together, beyond the sum": [
+      0.2187,
+      0.2833
+     ],
+     "halves_crash": [
+      1.1869,
+      2.0016
+     ],
+     "halves_defense": [
+      0.9319,
+      0.9711
+     ],
+     "halves_product": [
+      0.4283,
+      0.0693
+     ]
+    }
+   }
+  },
+  "games": {
+   "defense: stay home vs leak out (bodies) | offense's net rating per 100": {
+    "rows_crash_hold__cols_stay_leak": [
+     [
+      1.132,
+      3.685
+     ],
+     [
+      -2.609,
+      -2.207
+     ]
+    ],
+    "solution": {
+     "kind": "pure",
+     "offense": "crash",
+     "defense": "stay",
+     "value": 1.132
+    },
+    "crash_gain_if_defense_stays": 3.741,
+    "crash_gain_if_defense_leaks": 5.892,
+    "leak_gain_for_defense_if_offense_crashes": -2.553,
+    "leak_gain_for_defense_if_offense_holds": -0.402
+   },
+   "defense: stay home vs leak out (bodies) | points per miss: second chances minus what the defense scores off its rebound": {
+    "rows_crash_hold__cols_stay_leak": [
+     [
+      0.027,
+      0.169
+     ],
+     [
+      -0.172,
+      -0.024
+     ]
+    ],
+    "solution": {
+     "kind": "pure",
+     "offense": "crash",
+     "defense": "stay",
+     "value": 0.027
+    },
+    "crash_gain_if_defense_stays": 0.199,
+    "crash_gain_if_defense_leaks": 0.192,
+    "leak_gain_for_defense_if_offense_crashes": -0.142,
+    "leak_gain_for_defense_if_offense_holds": -0.148
+   },
+   "defense: walk it up vs run (share pushed) | offense's net rating per 100": {
+    "rows_crash_hold__cols_stay_leak": [
+     [
+      0.464,
+      2.715
+     ],
+     [
+      -2.278,
+      -0.901
+     ]
+    ],
+    "solution": {
+     "kind": "pure",
+     "offense": "crash",
+     "defense": "stay",
+     "value": 0.464
+    },
+    "crash_gain_if_defense_stays": 2.742,
+    "crash_gain_if_defense_leaks": 3.616,
+    "leak_gain_for_defense_if_offense_crashes": -2.251,
+    "leak_gain_for_defense_if_offense_holds": -1.377
+   },
+   "defense: walk it up vs run (share pushed) | points per miss: second chances minus what the defense scores off its rebound": {
+    "rows_crash_hold__cols_stay_leak": [
+     [
+      0.043,
+      0.072
+     ],
+     [
+      -0.078,
+      -0.038
+     ]
+    ],
+    "solution": {
+     "kind": "pure",
+     "offense": "crash",
+     "defense": "stay",
+     "value": 0.043
+    },
+    "crash_gain_if_defense_stays": 0.121,
+    "crash_gain_if_defense_leaks": 0.11,
+    "leak_gain_for_defense_if_offense_crashes": -0.029,
+    "leak_gain_for_defense_if_offense_holds": -0.04
+   }
+  },
+  "break_even": {
+   "net_gain_per_100_from_one_sd_more_crashing": 2.408,
+   "defense_rebound_starts_per_100": 27.1,
+   "extra_points_per_such_start_the_defense_would_need": 0.089,
+   "what_pushing_one_of_them_gains_now": 0.055,
+   "share_pushed_now": 0.514,
+   "gain_per_100_if_the_defense_pushed_every_one": 0.721
+  }
+ },
+ "shot_timing": {
+  "possessions": 101614,
+  "overall_ppp": 1.131,
+  "by_clock": {
+   "0-6 s": {
+    "reached_this_point": 101614,
+    "share_that_shoot_here": 0.012,
+    "value_of_shooting_here": 1.373,
+    "value_of_not_shooting_here": 1.128,
+    "turnover_share_here": 0.006,
+    "gap": 0.245,
+    "by_shot": {
+     "fouled": {
+      "share_of_shots": 0.32,
+      "value": 1.542,
+      "se": 0.032,
+      "minus_continuing": 0.414,
+      "even": 0.415,
+      "odd": 0.413
+     },
+     "rim": {
+      "share_of_shots": 0.299,
+      "value": 1.329,
+      "se": 0.055,
+      "minus_continuing": 0.201,
+      "even": 0.229,
+      "odd": 0.177
+     },
+     "three": {
+      "share_of_shots": 0.251,
+      "value": 1.301,
+      "se": 0.081,
+      "minus_continuing": 0.173,
+      "even": 0.103,
+      "odd": 0.227
+     },
+     "two outside 4 ft": {
+      "share_of_shots": 0.13,
+      "value": 1.2,
+      "se": 0.09,
+      "minus_continuing": 0.072,
+      "even": 0.035,
+      "odd": 0.102
+     }
+    }
+   },
+   "6-9 s": {
+    "reached_this_point": 99700,
+    "share_that_shoot_here": 0.045,
+    "value_of_shooting_here": 1.421,
+    "value_of_not_shooting_here": 1.122,
+    "turnover_share_here": 0.011,
+    "gap": 0.3,
+    "by_shot": {
+     "fouled": {
+      "share_of_shots": 0.19,
+      "value": 1.635,
+      "se": 0.022,
+      "minus_continuing": 0.513,
+      "even": 0.515,
+      "odd": 0.512
+     },
+     "rim": {
+      "share_of_shots": 0.259,
+      "value": 1.514,
+      "se": 0.029,
+      "minus_continuing": 0.392,
+      "even": 0.392,
+      "odd": 0.393
+     },
+     "three": {
+      "share_of_shots": 0.388,
+      "value": 1.318,
+      "se": 0.035,
+      "minus_continuing": 0.196,
+      "even": 0.132,
+      "odd": 0.264
+     },
+     "two outside 4 ft": {
+      "share_of_shots": 0.163,
+      "value": 1.27,
+      "se": 0.041,
+      "minus_continuing": 0.149,
+      "even": 0.161,
+      "odd": 0.138
+     }
+    }
+   },
+   "9-12 s": {
+    "reached_this_point": 94041,
+    "share_that_shoot_here": 0.136,
+    "value_of_shooting_here": 1.351,
+    "value_of_not_shooting_here": 1.101,
+    "turnover_share_here": 0.025,
+    "gap": 0.25,
+    "by_shot": {
+     "fouled": {
+      "share_of_shots": 0.125,
+      "value": 1.644,
+      "se": 0.016,
+      "minus_continuing": 0.543,
+      "even": 0.513,
+      "odd": 0.57
+     },
+     "rim": {
+      "share_of_shots": 0.231,
+      "value": 1.553,
+      "se": 0.018,
+      "minus_continuing": 0.451,
+      "even": 0.457,
+      "odd": 0.446
+     },
+     "three": {
+      "share_of_shots": 0.413,
+      "value": 1.253,
+      "se": 0.02,
+      "minus_continuing": 0.151,
+      "even": 0.143,
+      "odd": 0.16
+     },
+     "two outside 4 ft": {
+      "share_of_shots": 0.231,
+      "value": 1.167,
+      "se": 0.02,
+      "minus_continuing": 0.066,
+      "even": 0.087,
+      "odd": 0.045
+     }
+    }
+   },
+   "12-15 s": {
+    "reached_this_point": 78943,
+    "share_that_shoot_here": 0.248,
+    "value_of_shooting_here": 1.333,
+    "value_of_not_shooting_here": 1.069,
+    "turnover_share_here": 0.037,
+    "gap": 0.264,
+    "by_shot": {
+     "fouled": {
+      "share_of_shots": 0.09,
+      "value": 1.651,
+      "se": 0.016,
+      "minus_continuing": 0.582,
+      "even": 0.578,
+      "odd": 0.586
+     },
+     "rim": {
+      "share_of_shots": 0.22,
+      "value": 1.515,
+      "se": 0.015,
+      "minus_continuing": 0.447,
+      "even": 0.452,
+      "odd": 0.441
+     },
+     "three": {
+      "share_of_shots": 0.406,
+      "value": 1.311,
+      "se": 0.016,
+      "minus_continuing": 0.242,
+      "even": 0.289,
+      "odd": 0.196
+     },
+     "two outside 4 ft": {
+      "share_of_shots": 0.283,
+      "value": 1.12,
+      "se": 0.014,
+      "minus_continuing": 0.051,
+      "even": 0.062,
+      "odd": 0.041
+     }
+    }
+   },
+   "15-18 s": {
+    "reached_this_point": 56419,
+    "share_that_shoot_here": 0.336,
+    "value_of_shooting_here": 1.29,
+    "value_of_not_shooting_here": 1.04,
+    "turnover_share_here": 0.045,
+    "gap": 0.25,
+    "by_shot": {
+     "fouled": {
+      "share_of_shots": 0.076,
+      "value": 1.639,
+      "se": 0.017,
+      "minus_continuing": 0.599,
+      "even": 0.598,
+      "odd": 0.601
+     },
+     "rim": {
+      "share_of_shots": 0.22,
+      "value": 1.472,
+      "se": 0.015,
+      "minus_continuing": 0.432,
+      "even": 0.45,
+      "odd": 0.415
+     },
+     "three": {
+      "share_of_shots": 0.394,
+      "value": 1.266,
+      "se": 0.017,
+      "minus_continuing": 0.226,
+      "even": 0.217,
+      "odd": 0.236
+     },
+     "two outside 4 ft": {
+      "share_of_shots": 0.309,
+      "value": 1.106,
+      "se": 0.014,
+      "minus_continuing": 0.066,
+      "even": 0.087,
+      "odd": 0.046
+     }
+    }
+   },
+   "18-21 s": {
+    "reached_this_point": 34970,
+    "share_that_shoot_here": 0.406,
+    "value_of_shooting_here": 1.291,
+    "value_of_not_shooting_here": 0.994,
+    "turnover_share_here": 0.052,
+    "gap": 0.297,
+    "by_shot": {
+     "fouled": {
+      "share_of_shots": 0.065,
+      "value": 1.668,
+      "se": 0.02,
+      "minus_continuing": 0.674,
+      "even": 0.702,
+      "odd": 0.644
+     },
+     "rim": {
+      "share_of_shots": 0.199,
+      "value": 1.473,
+      "se": 0.018,
+      "minus_continuing": 0.479,
+      "even": 0.489,
+      "odd": 0.468
+     },
+     "three": {
+      "share_of_shots": 0.397,
+      "value": 1.308,
+      "se": 0.019,
+      "minus_continuing": 0.313,
+      "even": 0.286,
+      "odd": 0.341
+     },
+     "two outside 4 ft": {
+      "share_of_shots": 0.339,
+      "value": 1.093,
+      "se": 0.015,
+      "minus_continuing": 0.099,
+      "even": 0.059,
+      "odd": 0.137
+     }
+    }
+   },
+   "21-30 s": {
+    "reached_this_point": 18963,
+    "share_that_shoot_here": 0.858,
+    "value_of_shooting_here": 1.208,
+    "value_of_not_shooting_here": 0.368,
+    "turnover_share_here": 0.091,
+    "gap": 0.84,
+    "by_shot": {
+     "fouled": {
+      "share_of_shots": 0.048,
+      "value": 1.649,
+      "se": 0.025,
+      "minus_continuing": 1.282,
+      "even": 1.323,
+      "odd": 1.242
+     },
+     "rim": {
+      "share_of_shots": 0.188,
+      "value": 1.416,
+      "se": 0.018,
+      "minus_continuing": 1.049,
+      "even": 1.056,
+      "odd": 1.041
+     },
+     "three": {
+      "share_of_shots": 0.381,
+      "value": 1.246,
+      "se": 0.018,
+      "minus_continuing": 0.878,
+      "even": 0.92,
+      "odd": 0.835
+     },
+     "two outside 4 ft": {
+      "share_of_shots": 0.383,
+      "value": 1.012,
+      "se": 0.013,
+      "minus_continuing": 0.644,
+      "even": 0.661,
+      "odd": 0.627
+     }
+    }
+   }
+  }
+ },
+ "win_prob": {
+  "coefficients": [
+   0.0503,
+   1.3458,
+   2.0712,
+   0.8198,
+   -0.0548,
+   -0.2213,
+   -1.0584
+  ],
+  "calibration": {
+   "possessions": 39952,
+   "mean_abs_gap_across_cells": 0.018,
+   "cells": {
+    "0-15 s | -15..-7": {
+     "n": 159,
+     "predicted": 0.001,
+     "actual": 0.019
+    },
+    "0-15 s | -6..-4": {
+     "n": 240,
+     "predicted": 0.019,
+     "actual": 0.017
+    },
+    "0-15 s | -3..-1": {
+     "n": 253,
+     "predicted": 0.19,
+     "actual": 0.182
+    },
+    "0-15 s | tied": {
+     "n": 76,
+     "predicted": 0.643,
+     "actual": 0.671
+    },
+    "0-15 s | +1..+3": {
+     "n": 218,
+     "predicted": 0.915,
+     "actual": 0.936
+    },
+    "0-15 s | +4..+6": {
+     "n": 119,
+     "predicted": 0.993,
+     "actual": 0.983
+    },
+    "0-15 s | +7..+15": {
+     "n": 63,
+     "predicted": 1.0,
+     "actual": 1.0
+    },
+    "15-30 s | -15..-7": {
+     "n": 260,
+     "predicted": 0.003,
+     "actual": 0.012
+    },
+    "15-30 s | -6..-4": {
+     "n": 152,
+     "predicted": 0.039,
+     "actual": 0.007
+    },
+    "15-30 s | -3..-1": {
+     "n": 141,
+     "predicted": 0.264,
+     "actual": 0.199
+    },
+    "15-30 s | +1..+3": {
+     "n": 149,
+     "predicted": 0.857,
+     "actual": 0.926
+    },
+    "15-30 s | +4..+6": {
+     "n": 128,
+     "predicted": 0.983,
+     "actual": 0.992
+    },
+    "15-30 s | +7..+15": {
+     "n": 176,
+     "predicted": 0.999,
+     "actual": 0.989
+    },
+    "30-60 s | -15..-7": {
+     "n": 512,
+     "predicted": 0.005,
+     "actual": 0.008
+    },
+    "30-60 s | -6..-4": {
+     "n": 220,
+     "predicted": 0.068,
+     "actual": 0.055
+    },
+    "30-60 s | -3..-1": {
+     "n": 251,
+     "predicted": 0.312,
+     "actual": 0.271
+    },
+    "30-60 s | tied": {
+     "n": 93,
+     "predicted": 0.579,
+     "actual": 0.667
+    },
+    "30-60 s | +1..+3": {
+     "n": 247,
+     "predicted": 0.813,
+     "actual": 0.822
+    },
+    "30-60 s | +4..+6": {
+     "n": 189,
+     "predicted": 0.964,
+     "actual": 0.984
+    },
+    "30-60 s | +7..+15": {
+     "n": 484,
+     "predicted": 0.997,
+     "actual": 0.99
+    },
+    "1-2 min | -15..-7": {
+     "n": 840,
+     "predicted": 0.013,
+     "actual": 0.014
+    },
+    "1-2 min | -6..-4": {
+     "n": 387,
+     "predicted": 0.113,
+     "actual": 0.075
+    },
+    "1-2 min | -3..-1": {
+     "n": 481,
+     "predicted": 0.335,
+     "actual": 0.349
+    },
+    "1-2 min | tied": {
+     "n": 138,
+     "predicted": 0.56,
+     "actual": 0.572
+    },
+    "1-2 min | +1..+3": {
+     "n": 473,
+     "predicted": 0.765,
+     "actual": 0.786
+    },
+    "1-2 min | +4..+6": {
+     "n": 344,
+     "predicted": 0.927,
+     "actual": 0.962
+    },
+    "1-2 min | +7..+15": {
+     "n": 814,
+     "predicted": 0.992,
+     "actual": 0.995
+    },
+    "2-5 min | -15..-7": {
+     "n": 2286,
+     "predicted": 0.041,
+     "actual": 0.042
+    },
+    "2-5 min | -6..-4": {
+     "n": 1113,
+     "predicted": 0.18,
+     "actual": 0.202
+    },
+    "2-5 min | -3..-1": {
+     "n": 1258,
+     "predicted": 0.378,
+     "actual": 0.39
+    },
+    "2-5 min | tied": {
+     "n": 518,
+     "predicted": 0.544,
+     "actual": 0.546
+    },
+    "2-5 min | +1..+3": {
+     "n": 1223,
+     "predicted": 0.708,
+     "actual": 0.687
+    },
+    "2-5 min | +4..+6": {
+     "n": 1042,
+     "predicted": 0.867,
+     "actual": 0.853
+    },
+    "2-5 min | +7..+15": {
+     "n": 2194,
+     "predicted": 0.972,
+     "actual": 0.975
+    },
+    "5-12 min | -15..-7": {
+     "n": 6015,
+     "predicted": 0.113,
+     "actual": 0.114
+    },
+    "5-12 min | -6..-4": {
+     "n": 2467,
+     "predicted": 0.279,
+     "actual": 0.277
+    },
+    "5-12 min | -3..-1": {
+     "n": 2575,
+     "predicted": 0.427,
+     "actual": 0.45
+    },
+    "5-12 min | tied": {
+     "n": 918,
+     "predicted": 0.533,
+     "actual": 0.527
+    },
+    "5-12 min | +1..+3": {
+     "n": 2545,
+     "predicted": 0.64,
+     "actual": 0.609
+    },
+    "5-12 min | +4..+6": {
+     "n": 2403,
+     "predicted": 0.773,
+     "actual": 0.769
+    },
+    "5-12 min | +7..+15": {
+     "n": 5751,
+     "predicted": 0.911,
+     "actual": 0.913
+    }
+   }
+  },
+  "examples_team_with_ball": {
+   "margin -6, 10 s": 0.007,
+   "margin -6, 24 s": 0.019,
+   "margin -6, 60 s": 0.047,
+   "margin -6, 120 s": 0.086,
+   "margin -3, 10 s": 0.101,
+   "margin -3, 24 s": 0.146,
+   "margin -3, 60 s": 0.205,
+   "margin -3, 120 s": 0.256,
+   "margin -2, 10 s": 0.221,
+   "margin -2, 24 s": 0.262,
+   "margin -2, 60 s": 0.309,
+   "margin -2, 120 s": 0.346,
+   "margin -1, 10 s": 0.417,
+   "margin -1, 24 s": 0.425,
+   "margin -1, 60 s": 0.438,
+   "margin -1, 120 s": 0.45,
+   "margin +0, 10 s": 0.633,
+   "margin +0, 24 s": 0.599,
+   "margin +0, 60 s": 0.57,
+   "margin +0, 120 s": 0.554,
+   "margin +1, 10 s": 0.822,
+   "margin +1, 24 s": 0.764,
+   "margin +1, 60 s": 0.703,
+   "margin +1, 120 s": 0.661,
+   "margin +3, 10 s": 0.967,
+   "margin +3, 24 s": 0.934,
+   "margin +3, 60 s": 0.877,
+   "margin +3, 120 s": 0.823
+  }
+ },
+ "trailing_foul": {
+  "leader_possessions_last_90_s": 1764,
+  "share_fouled_in_first_6_s": {
+   "lead 1-3": {
+    "0-10": {
+     "share": 0.872,
+     "n": 164
+    },
+    "10-20": {
+     "share": 0.697,
+     "n": 99
+    },
+    "20-30": {
+     "share": 0.356,
+     "n": 101
+    },
+    "30-45": {
+     "share": 0.078,
+     "n": 116
+    },
+    "45-60": {
+     "share": 0.023,
+     "n": 131
+    },
+    "60-90": {
+     "share": 0.038,
+     "n": 235
+    }
+   },
+   "lead 4-6": {
+    "0-10": {
+     "share": 0.76,
+     "n": 75
+    },
+    "10-20": {
+     "share": 0.67,
+     "n": 94
+    },
+    "20-30": {
+     "share": 0.564,
+     "n": 78
+    },
+    "30-45": {
+     "share": 0.275,
+     "n": 102
+    },
+    "45-60": {
+     "share": 0.092,
+     "n": 87
+    },
+    "60-90": {
+     "share": 0.069,
+     "n": 160
+    }
+   },
+   "lead 7-8": {
+    "0-10": {
+     "share": 0.364,
+     "n": 11
+    },
+    "10-20": {
+     "share": 0.556,
+     "n": 27
+    },
+    "20-30": {
+     "share": 0.469,
+     "n": 49
+    },
+    "30-45": {
+     "share": 0.304,
+     "n": 69
+    },
+    "45-60": {
+     "share": 0.1,
+     "n": 60
+    },
+    "60-90": {
+     "share": 0.058,
+     "n": 103
+    }
+   }
+  },
+  "leader_possession_when_defended": {
+   "n": 702,
+   "median_seconds": 18.4,
+   "points": 1.1
+  },
+  "leader_possession_when_fouled": {
+   "n": 527,
+   "seconds_until_the_foul": 1.4,
+   "points": 1.605
+  },
+  "model": {
+   "down 1": {
+    "start_fouling_with_seconds_left__shooter_78": 24,
+    "start_fouling_with_seconds_left__shooter_68": 26,
+    "start_fouling_with_seconds_left__shooter_60": 33,
+    "start_fouling_with_seconds_left__shooter_90": 22,
+    "T=60": {
+     "defend": 0.299,
+     "foul_78": 0.249,
+     "foul_68": 0.271
+    },
+    "T=45": {
+     "defend": 0.283,
+     "foul_78": 0.23,
+     "foul_68": 0.254
+    },
+    "T=30": {
+     "defend": 0.247,
+     "foul_78": 0.205,
+     "foul_68": 0.231
+    },
+    "T=24": {
+     "defend": 0.186,
+     "foul_78": 0.192,
+     "foul_68": 0.218
+    },
+    "T=15": {
+     "defend": 0.063,
+     "foul_78": 0.165,
+     "foul_68": 0.193
+    },
+    "T=10": {
+     "defend": 0.033,
+     "foul_78": 0.143,
+     "foul_68": 0.172
+    }
+   },
+   "down 2": {
+    "start_fouling_with_seconds_left__shooter_78": 26,
+    "start_fouling_with_seconds_left__shooter_68": 32,
+    "start_fouling_with_seconds_left__shooter_60": 49,
+    "start_fouling_with_seconds_left__shooter_90": 23,
+    "T=60": {
+     "defend": 0.194,
+     "foul_78": 0.161,
+     "foul_68": 0.177
+    },
+    "T=45": {
+     "defend": 0.17,
+     "foul_78": 0.141,
+     "foul_68": 0.158
+    },
+    "T=30": {
+     "defend": 0.129,
+     "foul_78": 0.115,
+     "foul_68": 0.132
+    },
+    "T=24": {
+     "defend": 0.089,
+     "foul_78": 0.102,
+     "foul_68": 0.119
+    },
+    "T=15": {
+     "defend": 0.029,
+     "foul_78": 0.078,
+     "foul_68": 0.093
+    },
+    "T=10": {
+     "defend": 0.015,
+     "foul_78": 0.06,
+     "foul_68": 0.074
+    }
+   },
+   "down 3": {
+    "start_fouling_with_seconds_left__shooter_78": 30,
+    "start_fouling_with_seconds_left__shooter_68": 42,
+    "start_fouling_with_seconds_left__shooter_60": 75,
+    "start_fouling_with_seconds_left__shooter_90": 25,
+    "T=60": {
+     "defend": 0.117,
+     "foul_78": 0.099,
+     "foul_68": 0.111
+    },
+    "T=45": {
+     "defend": 0.094,
+     "foul_78": 0.082,
+     "foul_68": 0.093
+    },
+    "T=30": {
+     "defend": 0.06,
+     "foul_78": 0.061,
+     "foul_68": 0.071
+    },
+    "T=24": {
+     "defend": 0.038,
+     "foul_78": 0.052,
+     "foul_68": 0.06
+    },
+    "T=15": {
+     "defend": 0.012,
+     "foul_78": 0.035,
+     "foul_68": 0.042
+    },
+    "T=10": {
+     "defend": 0.006,
+     "foul_78": 0.024,
+     "foul_68": 0.03
+    }
+   },
+   "down 4": {
+    "start_fouling_with_seconds_left__shooter_78": 37,
+    "start_fouling_with_seconds_left__shooter_68": 54,
+    "start_fouling_with_seconds_left__shooter_60": 75,
+    "start_fouling_with_seconds_left__shooter_90": 28,
+    "T=60": {
+     "defend": 0.068,
+     "foul_78": 0.06,
+     "foul_68": 0.067
+    },
+    "T=45": {
+     "defend": 0.05,
+     "foul_78": 0.046,
+     "foul_68": 0.053
+    },
+    "T=30": {
+     "defend": 0.027,
+     "foul_78": 0.031,
+     "foul_68": 0.037
+    },
+    "T=24": {
+     "defend": 0.016,
+     "foul_78": 0.025,
+     "foul_68": 0.03
+    },
+    "T=15": {
+     "defend": 0.005,
+     "foul_78": 0.015,
+     "foul_68": 0.018
+    },
+    "T=10": {
+     "defend": 0.002,
+     "foul_78": 0.009,
+     "foul_68": 0.011
+    }
+   },
+   "down 5": {
+    "start_fouling_with_seconds_left__shooter_78": 44,
+    "start_fouling_with_seconds_left__shooter_68": 68,
+    "start_fouling_with_seconds_left__shooter_60": 75,
+    "start_fouling_with_seconds_left__shooter_90": 32,
+    "T=60": {
+     "defend": 0.038,
+     "foul_78": 0.035,
+     "foul_68": 0.039
+    },
+    "T=45": {
+     "defend": 0.026,
+     "foul_78": 0.025,
+     "foul_68": 0.029
+    },
+    "T=30": {
+     "defend": 0.012,
+     "foul_78": 0.016,
+     "foul_68": 0.018
+    },
+    "T=24": {
+     "defend": 0.006,
+     "foul_78": 0.012,
+     "foul_68": 0.014
+    },
+    "T=15": {
+     "defend": 0.002,
+     "foul_78": 0.006,
+     "foul_68": 0.008
+    },
+    "T=10": {
+     "defend": 0.001,
+     "foul_78": 0.003,
+     "foul_68": 0.004
+    }
+   },
+   "down 6": {
+    "start_fouling_with_seconds_left__shooter_78": 53,
+    "start_fouling_with_seconds_left__shooter_68": 75,
+    "start_fouling_with_seconds_left__shooter_60": 75,
+    "start_fouling_with_seconds_left__shooter_90": 37,
+    "T=60": {
+     "defend": 0.021,
+     "foul_78": 0.02,
+     "foul_68": 0.023
+    },
+    "T=45": {
+     "defend": 0.013,
+     "foul_78": 0.014,
+     "foul_68": 0.016
+    },
+    "T=30": {
+     "defend": 0.005,
+     "foul_78": 0.008,
+     "foul_68": 0.009
+    },
+    "T=24": {
+     "defend": 0.003,
+     "foul_78": 0.006,
+     "foul_68": 0.007
+    },
+    "T=15": {
+     "defend": 0.001,
+     "foul_78": 0.003,
+     "foul_68": 0.003
+    },
+    "T=10": {
+     "defend": 0.0,
+     "foul_78": 0.001,
+     "foul_68": 0.002
+    }
+   }
+  },
+  "what_ten_points_of_free_throw_pct_is_worth_to_the_fouling_team": {
+   "down 1, 30 s": 0.0254,
+   "down 1, 20 s": 0.0268,
+   "down 1, 10 s": 0.0286,
+   "down 2, 30 s": 0.0165,
+   "down 2, 20 s": 0.0159,
+   "down 2, 10 s": 0.0141,
+   "down 3, 30 s": 0.0096,
+   "down 3, 20 s": 0.0083,
+   "down 3, 10 s": 0.0059,
+   "down 4, 30 s": 0.0052,
+   "down 4, 20 s": 0.004,
+   "down 4, 10 s": 0.0023
+  },
+  "trailer_win_rate_fouled_minus_not__same_lead_and_time__12_to_45_s": {
+   "coef": -0.009,
+   "se": 0.018,
+   "n": 548,
+   "fouled": 216
+  },
+  "raw_trailer_win_rate_8_to_40_s_down_1_to_4": {
+   "fouled_early": {
+    "mean": 0.056,
+    "se": 0.016,
+    "n": 197
+   },
+   "not_fouled_early": {
+    "mean": 0.116,
+    "se": 0.022,
+    "n": 216
+   }
+  }
+ },
+ "up_three": {
+  "threes_when_down_three_last_24_s": {
+   "n": 102,
+   "made": 0.176
+  },
+  "possessions_down_three_last_24_s": {
+   "n": 160,
+   "trailer_won": 0.081,
+   "took_a_three_first": 0.469,
+   "went_to_the_line_first": 0.294
+  },
+  "leader_win_probability": {
+   "20 s": {
+    "defend": 0.865,
+    "foul_shooter_78": 0.824,
+    "foul_shooter_68": 0.841
+   },
+   "15 s": {
+    "defend": 0.88,
+    "foul_shooter_78": 0.844,
+    "foul_shooter_68": 0.861
+   },
+   "10 s": {
+    "defend": 0.899,
+    "foul_shooter_78": 0.871,
+    "foul_shooter_68": 0.886
+   },
+   "7 s": {
+    "defend": 0.914,
+    "foul_shooter_78": 0.893,
+    "foul_shooter_68": 0.906
+   },
+   "5 s": {
+    "defend": 0.925,
+    "foul_shooter_78": 0.911,
+    "foul_shooter_68": 0.923
+   }
+  }
+ },
+ "hot_hand_response": {
+  "after_two_makes": {
+   "n": 7562,
+   "made_vs_own": {
+    "mean": -0.019,
+    "se": 0.005,
+    "n": 7562
+   },
+   "made_vs_own_naive_baseline": {
+    "mean": -0.024,
+    "se": 0.005,
+    "n": 7562
+   },
+   "feet_farther_than_own_average": {
+    "mean": 0.817,
+    "se": 0.097,
+    "n": 7562
+   },
+   "off_the_dribble_share_vs_own": {
+    "mean": 0.033,
+    "se": 0.005,
+    "n": 7562
+   },
+   "median_seconds_since_last_three": 156.0
+  },
+  "after_two_misses": {
+   "n": 18751,
+   "made_vs_own": {
+    "mean": 0.002,
+    "se": 0.004,
+    "n": 18751
+   },
+   "made_vs_own_naive_baseline": {
+    "mean": 0.005,
+    "se": 0.004,
+    "n": 18751
+   },
+   "feet_farther_than_own_average": {
+    "mean": -0.289,
+    "se": 0.067,
+    "n": 18751
+   },
+   "off_the_dribble_share_vs_own": {
+    "mean": -0.021,
+    "se": 0.003,
+    "n": 18751
+   },
+   "median_seconds_since_last_three": 271.0
+  },
+  "made_vs_own_after_two_makes_holding_distance_and_shot_type": [
+   -0.0176,
+   0.0058
+  ],
+  "per_foot_farther": [
+   -0.0019,
+   0.0002
+  ],
+  "after_two_makes_next_three_within_a_minute": {
+   "n": 1732,
+   "made_vs_own": {
+    "mean": -0.021,
+    "se": 0.011,
+    "n": 1732
+   },
+   "feet_farther": {
+    "mean": 1.037,
+    "se": 0.193,
+    "n": 1732
+   },
+   "off_the_dribble_vs_own": {
+    "mean": 0.058,
+    "se": 0.011,
+    "n": 1732
+   }
+  }
+ },
+ "star_equilibrium": {
+  "medium (10\u201320 ppg)": {
+   "pairs": 2919,
+   "sd_of_defender_points_allowed_rate": 0.0501,
+   "raw": {
+    "pairs": 2919,
+    "sd": 0.0501,
+    "fga_per_poss": {
+     "mean": 0.146,
+     "change_against_a_one_sd_tougher_defender": -0.0307,
+     "se": 0.0019,
+     "n": 2919
+    },
+    "player_ppp": {
+     "mean": 0.185,
+     "change_against_a_one_sd_tougher_defender": -0.0354,
+     "se": 0.0023,
+     "n": 2919
+    },
+    "pts_per_shot": {
+     "mean": 1.317,
+     "change_against_a_one_sd_tougher_defender": 0.0169,
+     "se": 0.015,
+     "n": 2906
+    },
+    "ts": {
+     "mean": 0.583,
+     "change_against_a_one_sd_tougher_defender": 0.0042,
+     "se": 0.006,
+     "n": 2913
+    },
+    "others_ppp": {
+     "mean": 0.851,
+     "change_against_a_one_sd_tougher_defender": 0.045,
+     "se": 0.005,
+     "n": 2919
+    },
+    "team_ppp": {
+     "mean": 1.036,
+     "change_against_a_one_sd_tougher_defender": 0.0097,
+     "se": 0.0052,
+     "n": 2919
+    },
+    "tov_per_poss": {
+     "mean": 0.018,
+     "change_against_a_one_sd_tougher_defender": -0.0022,
+     "se": 0.0006,
+     "n": 2919
+    },
+    "split": {
+     "sd_defender_vs_his_teammates": 0.0488,
+     "sd_team_average": 0.0114,
+     "fga_per_poss": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.0309,
+       0.0018
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0046,
+       0.0012
+      ]
+     },
+     "player_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.0351,
+       0.0023
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0068,
+       0.0018
+      ]
+     },
+     "pts_per_shot": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0218,
+       0.0157
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0103,
+       0.0114
+      ]
+     },
+     "others_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0539,
+       0.0047
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0151,
+       0.004
+      ]
+     },
+     "team_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0188,
+       0.005
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0219,
+       0.0041
+      ]
+     }
+    }
+   },
+   "relative_to_who_he_guards": {
+    "pairs": 2784,
+    "sd": 0.0412,
+    "fga_per_poss": {
+     "mean": 0.145,
+     "change_against_a_one_sd_tougher_defender": -0.0214,
+     "se": 0.0017,
+     "n": 2784
+    },
+    "player_ppp": {
+     "mean": 0.184,
+     "change_against_a_one_sd_tougher_defender": -0.0208,
+     "se": 0.0022,
+     "n": 2784
+    },
+    "pts_per_shot": {
+     "mean": 1.312,
+     "change_against_a_one_sd_tougher_defender": 0.0385,
+     "se": 0.0121,
+     "n": 2772
+    },
+    "ts": {
+     "mean": 0.582,
+     "change_against_a_one_sd_tougher_defender": 0.0137,
+     "se": 0.0048,
+     "n": 2778
+    },
+    "others_ppp": {
+     "mean": 0.853,
+     "change_against_a_one_sd_tougher_defender": 0.0137,
+     "se": 0.0047,
+     "n": 2784
+    },
+    "team_ppp": {
+     "mean": 1.037,
+     "change_against_a_one_sd_tougher_defender": -0.0071,
+     "se": 0.0048,
+     "n": 2784
+    },
+    "tov_per_poss": {
+     "mean": 0.018,
+     "change_against_a_one_sd_tougher_defender": -0.0002,
+     "se": 0.0004,
+     "n": 2784
+    },
+    "split": {
+     "sd_defender_vs_his_teammates": 0.0391,
+     "sd_team_average": 0.0131,
+     "fga_per_poss": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.0194,
+       0.0016
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0091,
+       0.0011
+      ]
+     },
+     "player_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.0185,
+       0.0022
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0098,
+       0.0019
+      ]
+     },
+     "pts_per_shot": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0401,
+       0.0129
+      ],
+      "on_a_tougher_team_one_sd": [
+       0.0025,
+       0.0129
+      ]
+     },
+     "others_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0234,
+       0.0044
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0216,
+       0.0043
+      ]
+     },
+     "team_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0049,
+       0.0046
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0314,
+       0.0043
+      ]
+     }
+    }
+   },
+   "two_parts_of_toughness": {
+    "pairs": 2783,
+    "sd_holds_scorers_below_their_rate": 0.0412,
+    "sd_guards_lower_scorers": 0.0347,
+    "fga_per_poss": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0226,
+       0.0017
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0034,
+       0.0017
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0226,
+       0.0021
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0034,
+       0.0015
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0215,
+       0.0017
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0035,
+       0.0017
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0215,
+       0.0018
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0035,
+       0.0015
+      ]
+     },
+     "even_defenders": -0.0214,
+     "odd_defenders": -0.0193
+    },
+    "player_ppp": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0225,
+       0.0024
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.005,
+       0.0023
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0225,
+       0.0025
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.005,
+       0.0021
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0208,
+       0.0024
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0044,
+       0.0023
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0208,
+       0.0024
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0044,
+       0.0021
+      ]
+     },
+     "even_defenders": -0.0217,
+     "odd_defenders": -0.0156
+    },
+    "pts_per_shot": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0371,
+       0.0143
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0021,
+       0.0151
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0371,
+       0.0152
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0021,
+       0.0146
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0444,
+       0.0156
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0021,
+       0.0149
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0444,
+       0.0162
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0021,
+       0.0137
+      ]
+     },
+     "even_defenders": 0.0307,
+     "odd_defenders": 0.0731
+    },
+    "others_ppp": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0162,
+       0.0049
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0075,
+       0.005
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0162,
+       0.0053
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0075,
+       0.0058
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0299,
+       0.0048
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0143,
+       0.0047
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0299,
+       0.0043
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0143,
+       0.0048
+      ]
+     },
+     "even_defenders": 0.0334,
+     "odd_defenders": 0.0224
+    },
+    "team_ppp": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0063,
+       0.0051
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0025,
+       0.0054
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0063,
+       0.0054
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0025,
+       0.0059
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0091,
+       0.005
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0099,
+       0.005
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0091,
+       0.0045
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0099,
+       0.005
+      ]
+     },
+     "even_defenders": 0.0117,
+     "odd_defenders": 0.0068
+    }
+   }
+  },
+  "role (<10 ppg)": {
+   "pairs": 1252,
+   "sd_of_defender_points_allowed_rate": 0.0557,
+   "raw": {
+    "pairs": 1252,
+    "sd": 0.0557,
+    "fga_per_poss": {
+     "mean": 0.109,
+     "change_against_a_one_sd_tougher_defender": -0.0195,
+     "se": 0.0026,
+     "n": 1252
+    },
+    "player_ppp": {
+     "mean": 0.136,
+     "change_against_a_one_sd_tougher_defender": -0.0256,
+     "se": 0.004,
+     "n": 1252
+    },
+    "pts_per_shot": {
+     "mean": 1.309,
+     "change_against_a_one_sd_tougher_defender": -0.008,
+     "se": 0.0302,
+     "n": 1226
+    },
+    "ts": {
+     "mean": 0.579,
+     "change_against_a_one_sd_tougher_defender": -0.0082,
+     "se": 0.0119,
+     "n": 1233
+    },
+    "others_ppp": {
+     "mean": 0.889,
+     "change_against_a_one_sd_tougher_defender": 0.047,
+     "se": 0.0099,
+     "n": 1252
+    },
+    "team_ppp": {
+     "mean": 1.025,
+     "change_against_a_one_sd_tougher_defender": 0.0213,
+     "se": 0.0094,
+     "n": 1252
+    },
+    "tov_per_poss": {
+     "mean": 0.014,
+     "change_against_a_one_sd_tougher_defender": -0.0005,
+     "se": 0.0006,
+     "n": 1252
+    },
+    "split": {
+     "sd_defender_vs_his_teammates": 0.0526,
+     "sd_team_average": 0.0182,
+     "fga_per_poss": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.0191,
+       0.0025
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0055,
+       0.0018
+      ]
+     },
+     "player_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.0256,
+       0.0041
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0067,
+       0.0022
+      ]
+     },
+     "pts_per_shot": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.016,
+       0.0338
+      ],
+      "on_a_tougher_team_one_sd": [
+       0.0076,
+       0.0178
+      ]
+     },
+     "others_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0691,
+       0.0096
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0162,
+       0.0055
+      ]
+     },
+     "team_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0435,
+       0.0095
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0229,
+       0.0054
+      ]
+     }
+    }
+   },
+   "relative_to_who_he_guards": {
+    "pairs": 1170,
+    "sd": 0.0422,
+    "fga_per_poss": {
+     "mean": 0.108,
+     "change_against_a_one_sd_tougher_defender": -0.0145,
+     "se": 0.0019,
+     "n": 1170
+    },
+    "player_ppp": {
+     "mean": 0.134,
+     "change_against_a_one_sd_tougher_defender": -0.0193,
+     "se": 0.0027,
+     "n": 1170
+    },
+    "pts_per_shot": {
+     "mean": 1.295,
+     "change_against_a_one_sd_tougher_defender": -0.0043,
+     "se": 0.0208,
+     "n": 1145
+    },
+    "ts": {
+     "mean": 0.576,
+     "change_against_a_one_sd_tougher_defender": -0.0093,
+     "se": 0.0094,
+     "n": 1152
+    },
+    "others_ppp": {
+     "mean": 0.89,
+     "change_against_a_one_sd_tougher_defender": 0.0148,
+     "se": 0.009,
+     "n": 1170
+    },
+    "team_ppp": {
+     "mean": 1.024,
+     "change_against_a_one_sd_tougher_defender": -0.0044,
+     "se": 0.0088,
+     "n": 1170
+    },
+    "tov_per_poss": {
+     "mean": 0.014,
+     "change_against_a_one_sd_tougher_defender": 0.0,
+     "se": 0.0005,
+     "n": 1170
+    },
+    "split": {
+     "sd_defender_vs_his_teammates": 0.0377,
+     "sd_team_average": 0.019,
+     "fga_per_poss": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.0108,
+       0.0018
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.01,
+       0.002
+      ]
+     },
+     "player_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.0146,
+       0.0027
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.013,
+       0.0028
+      ]
+     },
+     "pts_per_shot": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.0106,
+       0.0234
+      ],
+      "on_a_tougher_team_one_sd": [
+       0.0096,
+       0.0207
+      ]
+     },
+     "others_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0332,
+       0.0084
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0266,
+       0.007
+      ]
+     },
+     "team_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0186,
+       0.0084
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0395,
+       0.0069
+      ]
+     }
+    }
+   },
+   "two_parts_of_toughness": {
+    "pairs": 1170,
+    "sd_holds_scorers_below_their_rate": 0.0422,
+    "sd_guards_lower_scorers": 0.0278,
+    "fga_per_poss": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0148,
+       0.002
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0009,
+       0.0022
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0148,
+       0.0022
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0009,
+       0.002
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0119,
+       0.0023
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0006,
+       0.0022
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0119,
+       0.002
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0006,
+       0.0019
+      ]
+     },
+     "even_defenders": -0.0091,
+     "odd_defenders": -0.0143
+    },
+    "player_ppp": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0201,
+       0.003
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0022,
+       0.0037
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0201,
+       0.0029
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0022,
+       0.0027
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0168,
+       0.0033
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0008,
+       0.0038
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0168,
+       0.0032
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0008,
+       0.0028
+      ]
+     },
+     "even_defenders": -0.0102,
+     "odd_defenders": -0.02
+    },
+    "pts_per_shot": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0086,
+       0.0237
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0116,
+       0.0316
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0086,
+       0.0282
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0116,
+       0.0293
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0184,
+       0.0309
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0175,
+       0.0323
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0184,
+       0.0298
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0175,
+       0.0276
+      ]
+     },
+     "even_defenders": 0.0462,
+     "odd_defenders": -0.0453
+    },
+    "others_ppp": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.015,
+       0.009
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0004,
+       0.0061
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.015,
+       0.0081
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0004,
+       0.0077
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0399,
+       0.0092
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0058,
+       0.0067
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0399,
+       0.0087
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0058,
+       0.0072
+      ]
+     },
+     "even_defenders": 0.0371,
+     "odd_defenders": 0.057
+    },
+    "team_ppp": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0051,
+       0.0088
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0019,
+       0.0072
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0051,
+       0.0081
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0019,
+       0.0078
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0231,
+       0.0092
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.005,
+       0.0082
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0231,
+       0.0084
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.005,
+       0.0074
+      ]
+     },
+     "even_defenders": 0.0269,
+     "odd_defenders": 0.0371
+    }
+   }
+  },
+  "star (20+ ppg)": {
+   "pairs": 1453,
+   "sd_of_defender_points_allowed_rate": 0.0403,
+   "raw": {
+    "pairs": 1453,
+    "sd": 0.0403,
+    "fga_per_poss": {
+     "mean": 0.2,
+     "change_against_a_one_sd_tougher_defender": -0.025,
+     "se": 0.0018,
+     "n": 1453
+    },
+    "player_ppp": {
+     "mean": 0.265,
+     "change_against_a_one_sd_tougher_defender": -0.0358,
+     "se": 0.0035,
+     "n": 1453
+    },
+    "pts_per_shot": {
+     "mean": 1.368,
+     "change_against_a_one_sd_tougher_defender": -0.0027,
+     "se": 0.0174,
+     "n": 1450
+    },
+    "ts": {
+     "mean": 0.587,
+     "change_against_a_one_sd_tougher_defender": -0.0045,
+     "se": 0.0051,
+     "n": 1453
+    },
+    "others_ppp": {
+     "mean": 0.789,
+     "change_against_a_one_sd_tougher_defender": 0.0352,
+     "se": 0.0061,
+     "n": 1453
+    },
+    "team_ppp": {
+     "mean": 1.054,
+     "change_against_a_one_sd_tougher_defender": -0.0007,
+     "se": 0.007,
+     "n": 1453
+    },
+    "tov_per_poss": {
+     "mean": 0.027,
+     "change_against_a_one_sd_tougher_defender": -0.0009,
+     "se": 0.0008,
+     "n": 1453
+    },
+    "split": {
+     "sd_defender_vs_his_teammates": 0.039,
+     "sd_team_average": 0.0105,
+     "fga_per_poss": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.0252,
+       0.0018
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0038,
+       0.0018
+      ]
+     },
+     "player_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.0347,
+       0.0036
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0099,
+       0.003
+      ]
+     },
+     "pts_per_shot": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0099,
+       0.0179
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0405,
+       0.0133
+      ]
+     },
+     "others_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0359,
+       0.0062
+      ],
+      "on_a_tougher_team_one_sd": [
+       0.0036,
+       0.0045
+      ]
+     },
+     "team_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0012,
+       0.007
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0063,
+       0.0051
+      ]
+     }
+    }
+   },
+   "relative_to_who_he_guards": {
+    "pairs": 1394,
+    "sd": 0.0409,
+    "fga_per_poss": {
+     "mean": 0.2,
+     "change_against_a_one_sd_tougher_defender": -0.0254,
+     "se": 0.0019,
+     "n": 1394
+    },
+    "player_ppp": {
+     "mean": 0.265,
+     "change_against_a_one_sd_tougher_defender": -0.0354,
+     "se": 0.0036,
+     "n": 1394
+    },
+    "pts_per_shot": {
+     "mean": 1.364,
+     "change_against_a_one_sd_tougher_defender": 0.0011,
+     "se": 0.0169,
+     "n": 1391
+    },
+    "ts": {
+     "mean": 0.586,
+     "change_against_a_one_sd_tougher_defender": -0.004,
+     "se": 0.0049,
+     "n": 1394
+    },
+    "others_ppp": {
+     "mean": 0.789,
+     "change_against_a_one_sd_tougher_defender": 0.0086,
+     "se": 0.0057,
+     "n": 1394
+    },
+    "team_ppp": {
+     "mean": 1.054,
+     "change_against_a_one_sd_tougher_defender": -0.0268,
+     "se": 0.0064,
+     "n": 1394
+    },
+    "tov_per_poss": {
+     "mean": 0.027,
+     "change_against_a_one_sd_tougher_defender": -0.0009,
+     "se": 0.0007,
+     "n": 1394
+    },
+    "split": {
+     "sd_defender_vs_his_teammates": 0.0381,
+     "sd_team_average": 0.0147,
+     "fga_per_poss": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.0229,
+       0.0018
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0121,
+       0.0021
+      ]
+     },
+     "player_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.0311,
+       0.0036
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0187,
+       0.0034
+      ]
+     },
+     "pts_per_shot": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0084,
+       0.0165
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0152,
+       0.014
+      ]
+     },
+     "others_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       0.0116,
+       0.0056
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0037,
+       0.0049
+      ]
+     },
+     "team_ppp": {
+      "tougher_than_his_teammates_one_sd": [
+       -0.0194,
+       0.0062
+      ],
+      "on_a_tougher_team_one_sd": [
+       -0.0223,
+       0.0051
+      ]
+     }
+    }
+   },
+   "two_parts_of_toughness": {
+    "pairs": 1389,
+    "sd_holds_scorers_below_their_rate": 0.0409,
+    "sd_guards_lower_scorers": 0.0372,
+    "fga_per_poss": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0225,
+       0.002
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0093,
+       0.0027
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0225,
+       0.0024
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0093,
+       0.0023
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.021,
+       0.0021
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0095,
+       0.0029
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.021,
+       0.0026
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0095,
+       0.0023
+      ]
+     },
+     "even_defenders": -0.0214,
+     "odd_defenders": -0.0187
+    },
+    "player_ppp": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0314,
+       0.0037
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0123,
+       0.0044
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0314,
+       0.0038
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0123,
+       0.0036
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0285,
+       0.004
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0129,
+       0.0048
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0285,
+       0.0043
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0129,
+       0.0037
+      ]
+     },
+     "even_defenders": -0.0323,
+     "odd_defenders": -0.0233
+    },
+    "pts_per_shot": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0016,
+       0.0197
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0091,
+       0.0172
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0016,
+       0.0198
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0091,
+       0.0171
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0051,
+       0.02
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0078,
+       0.0187
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0051,
+       0.0176
+      ],
+      "guards_lower_scorers_one_sd": [
+       -0.0078,
+       0.0172
+      ]
+     },
+     "even_defenders": -0.0217,
+     "odd_defenders": 0.0339
+    },
+    "others_ppp": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.017,
+       0.0062
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0215,
+       0.0062
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.017,
+       0.0071
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0215,
+       0.0083
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0229,
+       0.0064
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0242,
+       0.0066
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       0.0229,
+       0.0054
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0242,
+       0.0069
+      ]
+     },
+     "even_defenders": 0.0262,
+     "odd_defenders": 0.0211
+    },
+    "team_ppp": {
+     "scorer_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0144,
+       0.0067
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0338,
+       0.0075
+      ]
+     },
+     "scorer_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0144,
+       0.0072
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0338,
+       0.0083
+      ]
+     },
+     "scorer_and_defenders_club_fixed": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0056,
+       0.0072
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0372,
+       0.0081
+      ]
+     },
+     "scorer_and_defenders_club_fixed__se_by_defender": {
+      "holds_scorers_below_their_rate_one_sd": [
+       -0.0056,
+       0.006
+      ],
+      "guards_lower_scorers_one_sd": [
+       0.0372,
+       0.0074
+      ]
+     },
+     "even_defenders": -0.0062,
+     "odd_defenders": -0.0021
+    }
+   }
+  }
+ },
+ "foul_trouble_offense": {
+  "share_in_trouble": 0.0119,
+  "points": {
+   "all": {
+    "coef": 0.0274,
+    "se": 0.011,
+    "n": 972450,
+    "n_x": 11580
+   },
+   "even": 0.0342,
+   "odd": 0.0215
+  },
+  "took_first_shot": {
+   "all": {
+    "coef": 0.006,
+    "se": 0.0044,
+    "n": 764180,
+    "n_x": 8936
+   },
+   "even": 0.008,
+   "odd": 0.005
+  },
+  "rim": {
+   "all": {
+    "coef": 0.0041,
+    "se": 0.0058,
+    "n": 766255,
+    "n_x": 8984
+   },
+   "even": 0.0064,
+   "odd": 0.0048
+  },
+  "three": {
+   "all": {
+    "coef": -0.0063,
+    "se": 0.0054,
+    "n": 766255,
+    "n_x": 8984
+   },
+   "even": -0.0116,
+   "odd": -0.0007
+  },
+  "turnover": {
+   "all": {
+    "coef": -0.0033,
+    "se": 0.0033,
+    "n": 972450,
+    "n_x": 11580
+   },
+   "even": -0.0035,
+   "odd": -0.0029
+  },
+  "ft_trip": {
+   "all": {
+    "coef": 0.0191,
+    "se": 0.0035,
+    "n": 972450,
+    "n_x": 11580
+   },
+   "even": 0.0222,
+   "odd": 0.0175
+  },
+  "share_of_his_trouble_possessions_with_the_offense_in_the_bonus": 0.193,
+  "share_of_other_possessions_with_the_offense_in_the_bonus": 0.094,
+  "points__same_bonus_state_and_part_of_quarter": {
+   "all": {
+    "coef": 0.0196,
+    "se": 0.011,
+    "n": 972450,
+    "n_x": 11580
+   },
+   "even": 0.0315,
+   "odd": 0.0125
+  },
+  "ft_trip__same_bonus_state_and_part_of_quarter": {
+   "all": {
+    "coef": 0.0066,
+    "se": 0.0034,
+    "n": 972450,
+    "n_x": 11580
+   },
+   "even": 0.009,
+   "odd": 0.0064
+  }
+ },
+ "last_season_sample": {
+  "games": 153,
+  "shot_timing": {
+   "possessions": 12289,
+   "overall_ppp": 1.113,
+   "by_clock": {
+    "0-6 s": {
+     "reached_this_point": 12289,
+     "share_that_shoot_here": 0.012,
+     "value_of_shooting_here": 1.146,
+     "value_of_not_shooting_here": 1.113,
+     "turnover_share_here": 0.007,
+     "gap": 0.033,
+     "by_shot": {
+      "fouled": {
+       "share_of_shots": 0.347,
+       "value": 1.44,
+       "se": 0.1,
+       "minus_continuing": 0.327,
+       "even": 0.333,
+       "odd": 0.326
+      },
+      "rim": {
+       "share_of_shots": 0.361,
+       "value": 0.981,
+       "se": 0.152,
+       "minus_continuing": -0.132,
+       "even": -0.265,
+       "odd": -0.087
+      },
+      "three": {
+       "share_of_shots": 0.215,
+       "value": 1.097,
+       "se": 0.255,
+       "minus_continuing": -0.016,
+       "even": -0.111,
+       "odd": 0.007
+      },
+      "two outside 4 ft": {
+       "share_of_shots": 0.076,
+       "value": 0.727,
+       "se": 0.384,
+       "minus_continuing": -0.385,
+       "even": null,
+       "odd": -0.386
+      }
+     }
+    },
+    "6-9 s": {
+     "reached_this_point": 12053,
+     "share_that_shoot_here": 0.043,
+     "value_of_shooting_here": 1.419,
+     "value_of_not_shooting_here": 1.108,
+     "turnover_share_here": 0.011,
+     "gap": 0.312,
+     "by_shot": {
+      "fouled": {
+       "share_of_shots": 0.2,
+       "value": 1.728,
+       "se": 0.057,
+       "minus_continuing": 0.62,
+       "even": 0.741,
+       "odd": 0.593
+      },
+      "rim": {
+       "share_of_shots": 0.235,
+       "value": 1.537,
+       "se": 0.094,
+       "minus_continuing": 0.429,
+       "even": 0.415,
+       "odd": 0.435
+      },
+      "three": {
+       "share_of_shots": 0.383,
+       "value": 1.244,
+       "se": 0.103,
+       "minus_continuing": 0.136,
+       "even": 0.359,
+       "odd": 0.032
+      },
+      "two outside 4 ft": {
+       "share_of_shots": 0.183,
+       "value": 1.298,
+       "se": 0.118,
+       "minus_continuing": 0.19,
+       "even": 0.373,
+       "odd": 0.143
+      }
+     }
+    },
+    "9-12 s": {
+     "reached_this_point": 11402,
+     "share_that_shoot_here": 0.123,
+     "value_of_shooting_here": 1.28,
+     "value_of_not_shooting_here": 1.099,
+     "turnover_share_here": 0.022,
+     "gap": 0.182,
+     "by_shot": {
+      "fouled": {
+       "share_of_shots": 0.11,
+       "value": 1.665,
+       "se": 0.054,
+       "minus_continuing": 0.566,
+       "even": 0.626,
+       "odd": 0.548
+      },
+      "rim": {
+       "share_of_shots": 0.221,
+       "value": 1.49,
+       "se": 0.057,
+       "minus_continuing": 0.392,
+       "even": 0.324,
+       "odd": 0.411
+      },
+      "three": {
+       "share_of_shots": 0.439,
+       "value": 1.196,
+       "se": 0.058,
+       "minus_continuing": 0.098,
+       "even": 0.001,
+       "odd": 0.13
+      },
+      "two outside 4 ft": {
+       "share_of_shots": 0.23,
+       "value": 1.053,
+       "se": 0.06,
+       "minus_continuing": -0.046,
+       "even": -0.028,
+       "odd": -0.05
+      }
+     }
+    },
+    "12-15 s": {
+     "reached_this_point": 9744,
+     "share_that_shoot_here": 0.235,
+     "value_of_shooting_here": 1.318,
+     "value_of_not_shooting_here": 1.069,
+     "turnover_share_here": 0.034,
+     "gap": 0.249,
+     "by_shot": {
+      "fouled": {
+       "share_of_shots": 0.081,
+       "value": 1.67,
+       "se": 0.051,
+       "minus_continuing": 0.601,
+       "even": 0.505,
+       "odd": 0.628
+      },
+      "rim": {
+       "share_of_shots": 0.23,
+       "value": 1.505,
+       "se": 0.042,
+       "minus_continuing": 0.436,
+       "even": 0.306,
+       "odd": 0.481
+      },
+      "three": {
+       "share_of_shots": 0.4,
+       "value": 1.275,
+       "se": 0.048,
+       "minus_continuing": 0.206,
+       "even": 0.177,
+       "odd": 0.216
+      },
+      "two outside 4 ft": {
+       "share_of_shots": 0.289,
+       "value": 1.129,
+       "se": 0.041,
+       "minus_continuing": 0.06,
+       "even": -0.045,
+       "odd": 0.097
+      }
+     }
+    },
+    "15-18 s": {
+     "reached_this_point": 7127,
+     "share_that_shoot_here": 0.323,
+     "value_of_shooting_here": 1.299,
+     "value_of_not_shooting_here": 1.032,
+     "turnover_share_here": 0.044,
+     "gap": 0.268,
+     "by_shot": {
+      "fouled": {
+       "share_of_shots": 0.066,
+       "value": 1.618,
+       "se": 0.054,
+       "minus_continuing": 0.587,
+       "even": 0.677,
+       "odd": 0.564
+      },
+      "rim": {
+       "share_of_shots": 0.23,
+       "value": 1.446,
+       "se": 0.043,
+       "minus_continuing": 0.414,
+       "even": 0.386,
+       "odd": 0.423
+      },
+      "three": {
+       "share_of_shots": 0.404,
+       "value": 1.309,
+       "se": 0.048,
+       "minus_continuing": 0.277,
+       "even": 0.367,
+       "odd": 0.246
+      },
+      "two outside 4 ft": {
+       "share_of_shots": 0.3,
+       "value": 1.104,
+       "se": 0.04,
+       "minus_continuing": 0.072,
+       "even": 0.125,
+       "odd": 0.057
+      }
+     }
+    },
+    "18-21 s": {
+     "reached_this_point": 4510,
+     "share_that_shoot_here": 0.406,
+     "value_of_shooting_here": 1.271,
+     "value_of_not_shooting_here": 0.991,
+     "turnover_share_here": 0.046,
+     "gap": 0.28,
+     "by_shot": {
+      "fouled": {
+       "share_of_shots": 0.052,
+       "value": 1.583,
+       "se": 0.059,
+       "minus_continuing": 0.593,
+       "even": 0.565,
+       "odd": 0.607
+      },
+      "rim": {
+       "share_of_shots": 0.221,
+       "value": 1.446,
+       "se": 0.048,
+       "minus_continuing": 0.455,
+       "even": 0.357,
+       "odd": 0.483
+      },
+      "three": {
+       "share_of_shots": 0.393,
+       "value": 1.319,
+       "se": 0.054,
+       "minus_continuing": 0.328,
+       "even": 0.338,
+       "odd": 0.325
+      },
+      "two outside 4 ft": {
+       "share_of_shots": 0.334,
+       "value": 1.049,
+       "se": 0.042,
+       "minus_continuing": 0.058,
+       "even": 0.159,
+       "odd": 0.027
+      }
+     }
+    },
+    "21-30 s": {
+     "reached_this_point": 2472,
+     "share_that_shoot_here": 0.84,
+     "value_of_shooting_here": 1.212,
+     "value_of_not_shooting_here": 0.354,
+     "turnover_share_here": 0.102,
+     "gap": 0.858,
+     "by_shot": {
+      "fouled": {
+       "share_of_shots": 0.05,
+       "value": 1.74,
+       "se": 0.058,
+       "minus_continuing": 1.387,
+       "even": 1.386,
+       "odd": 1.388
+      },
+      "rim": {
+       "share_of_shots": 0.208,
+       "value": 1.396,
+       "se": 0.047,
+       "minus_continuing": 1.042,
+       "even": 1.064,
+       "odd": 1.036
+      },
+      "three": {
+       "share_of_shots": 0.372,
+       "value": 1.232,
+       "se": 0.052,
+       "minus_continuing": 0.878,
+       "even": 0.876,
+       "odd": 0.879
+      },
+      "two outside 4 ft": {
+       "share_of_shots": 0.369,
+       "value": 1.017,
+       "se": 0.038,
+       "minus_continuing": 0.663,
+       "even": 0.675,
+       "odd": 0.661
+      }
+     }
+    }
+   }
+  },
+  "hot_hand_response": {
+   "after_two_makes": {
+    "n": 867,
+    "made_vs_own": {
+     "mean": 0.005,
+     "se": 0.017,
+     "n": 867
+    },
+    "made_vs_own_naive_baseline": {
+     "mean": -0.023,
+     "se": 0.016,
+     "n": 867
+    },
+    "feet_farther_than_own_average": {
+     "mean": 0.869,
+     "se": 0.28,
+     "n": 867
+    },
+    "off_the_dribble_share_vs_own": {
+     "mean": 0.032,
+     "se": 0.016,
+     "n": 867
+    },
+    "median_seconds_since_last_three": 159.0
+   },
+   "after_two_misses": {
+    "n": 2215,
+    "made_vs_own": {
+     "mean": 0.009,
+     "se": 0.01,
+     "n": 2215
+    },
+    "made_vs_own_naive_baseline": {
+     "mean": 0.025,
+     "se": 0.01,
+     "n": 2215
+    },
+    "feet_farther_than_own_average": {
+     "mean": -0.264,
+     "se": 0.2,
+     "n": 2215
+    },
+    "off_the_dribble_share_vs_own": {
+     "mean": -0.027,
+     "se": 0.009,
+     "n": 2215
+    },
+    "median_seconds_since_last_three": 240.0
+   },
+   "made_vs_own_after_two_makes_holding_distance_and_shot_type": [
+    0.0149,
+    0.018
+   ],
+   "per_foot_farther": [
+    -0.0009,
+    0.0006
+   ],
+   "after_two_makes_next_three_within_a_minute": {
+    "n": 195,
+    "made_vs_own": {
+     "mean": 0.027,
+     "se": 0.035,
+     "n": 195
+    },
+    "feet_farther": {
+     "mean": 1.139,
+     "se": 0.594,
+     "n": 195
+    },
+    "off_the_dribble_vs_own": {
+     "mean": 0.129,
+     "se": 0.032,
+     "n": 195
+    }
+   }
+  }
+ },
+ "points_to_wins": {
+  "win_pct_per_point_of_margin": 0.0265,
+  "wins_per_82_per_point_a_game": 2.17,
+  "r": 0.973
+ }
+}
