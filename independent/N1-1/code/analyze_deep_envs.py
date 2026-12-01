@@ -102,6 +102,10 @@ def group_stats(rs: list[dict]) -> dict:
     out["lam_pos_first_measurement"] = int(sum(1 for r in measurable if finite(col(r, "lam_max_S"))[0] > 0))
     out["lam_per_run_median_range"] = [float(np.nanmin([np.nanmedian(col(r, "lam_max_S")) for r in measurable])), float(np.nanmax([np.nanmedian(col(r, "lam_max_S")) for r in measurable]))] if measurable else None
     out["q_final_range"] = [float(np.nanmin(q_final)), float(np.nanmax(q_final))]
+    stable = [i for i, r in enumerate(rs) if r.get("diverged_at") is None]
+    out["q_final_median_stable"] = float(np.nanmedian([q_final[i] for i in stable])) if stable else None
+    out["q_final_range_stable"] = [float(np.nanmin([q_final[i] for i in stable])), float(np.nanmax([q_final[i] for i in stable]))] if stable else None
+    out["final_return_median_stable"] = float(np.nanmedian([rs[i]["final_return"] for i in stable])) if stable else None
     rets = [r["final_return"] for r in rs]
     out["final_return_range"] = [float(np.nanmin(rets)), float(np.nanmax(rets))]
     out["lam_median"] = float(np.nanmedian([np.nanmedian(col(r, "lam_max_S")) for r in rs]))
@@ -161,6 +165,12 @@ def main() -> None:
         "by_env_runs": {e: sum(s["n"] for s in summary if s["env"] == e) for e in sorted({s["env"] for s in summary})},
         "by_env_lam_pos": {e: [sum(s["lam_pos_runs"] for s in summary if s["env"] == e), sum(s["n_measurable"] for s in summary if s["env"] == e)] for e in sorted({s["env"] for s in summary})},
     }
+    # pre-divergence product of every diverging no-target gamma-0.99 SGD run without damping, per environment
+    pre_by_env = collections.defaultdict(list)
+    for s in summary:
+        if s["tau"] == 1.0 and s["gamma"] == 0.99 and s["damp_k"] == 0:
+            pre_by_env[s["env"]] += s["pre_div_product"]
+    totals["pre_div_product_by_env"] = {e: {"n": len(v), "min": float(min(v)), "max": float(max(v)), "n_below_1": int(sum(x < 1 for x in v))} for e, v in pre_by_env.items() if v}
     print("totals", totals)
     (RES / "deep_envs_summary.json").write_text(json.dumps({"totals": totals, "groups": summary}, indent=1))
 
