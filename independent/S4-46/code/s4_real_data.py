@@ -58,7 +58,9 @@ def load_tdmpc2(algo: str, suite: str) -> pd.DataFrame:
         if suite == "dmcontrol" and ("reward" not in frame.columns or is_mw or task.startswith("myo-") or task in ("lift-cube", "pick-cube", "stack-cube", "turn-faucet")):
             continue
         col = "success" if "success" in frame.columns else "reward"
-        last = frame.sort_values("step").groupby("seed").tail(1)
+        # Stable sort by (seed, step): the pool order must not depend on the sort algorithm, because
+        # paths index into the pool. (An unstable sort on step alone made DMControl pools build-dependent.)
+        last = frame.sort_values(["seed", "step"], kind="stable").groupby("seed").tail(1)
         for _, r in last.iterrows():
             score = float(r[col]) if col == "success" else float(r[col]) / 1000.0
             rows.append({"task": task, "seed": int(r["seed"]), "score": float(np.clip(score, 0.0, 1.0))})

@@ -8,6 +8,7 @@ Sections:
   C  Proposition 2 against the data, grouped by data source
   D  Proposition 2, per-row detail
   E  Breakout pools: original (40/30/30 seeds) against the enlarged pool (100 per agent)
+  F  TD-MPC2 power rows, bound sweep, nulls; fresh bootstrap nulls
 """
 
 from __future__ import annotations
@@ -32,6 +33,11 @@ def fmt_n(s: dict, key: str, cap: int) -> str:
         return str(n)
     rate = s[key].get("reject_rate", s[key].get("reject_rate_at_cap", 0.0))
     return f">{cap} ({rate:.0%})"
+
+
+def hsd(s: dict) -> str:
+    v = (s["bound"][1] - s["bound"][0]) / 2 / s["data_sd"]
+    return f"{v:.0f}" if v >= 10 else f"{v:.1f}"
 
 
 def load(name: str) -> dict:
@@ -66,7 +72,7 @@ def power_rows(settings: dict, envs: tuple[str, ...], pool_note: str = "") -> li
             for i, (s, kind) in enumerate(((g, "genuine"), (b, "bootstrap"))):
                 cap = s["cap"]
                 name = f"{ENV[env]}, {LABEL[left]} vs {LABEL[right]}{pool_note}" if i == 0 else ""
-                out.append(f"| {name} | {s['data_mean']:+.3f} | {s['data_sd']:.3f} | {1 / s['data_sd']:.0f} | {kind} ({cap}) | {fmt_n(s, 't_fixed', cap)} | "
+                out.append(f"| {name} | {s['data_mean']:+.3f} | {s['data_sd']:.3f} | {hsd(s)} | {kind} ({cap}) | {fmt_n(s, 't_fixed', cap)} | "
                            f"{fmt_n(s, 'gs_pocock', cap)} | {fmt_n(s, 'gs_obf', cap)} | {fmt_n(s, 'seq_t', cap)} | **{fmt_n(s, 'bet_plugin', cap)}** | "
                            f"{fmt_n(s, 'eb_cs', cap)} | {s['seq_t']['mean_n']:.0f} / {s['bet_plugin']['mean_n']:.0f} |")
     return out
@@ -134,6 +140,49 @@ def breakout_pools() -> list[str]:
     return out
 
 
+TD_ROWS = [(f"{suite}_{l}_vs_{r}_{kind}", f"{'DMC' if suite == 'dmcontrol' else 'MW'}, {lab[l]} vs {lab[r]}{', 5-task slice' if kind == 'subset5' else ''}")
+           for lab in [{"tdmpc2": "TD-MPC2", "dreamerv3": "DreamerV3", "sac": "SAC", "tdmpc": "TD-MPC"}]
+           for kind in ("aggregate", "subset5")
+           for suite in ("dmcontrol", "metaworld")
+           for l, r in (("tdmpc2", "dreamerv3"), ("tdmpc2", "sac"), ("tdmpc2", "tdmpc"), ("dreamerv3", "sac"), ("tdmpc", "sac"))]
+
+
+def tdmpc2_tables(settings: dict, prop2: dict) -> list[str]:
+    out = ["| Suite, comparison | gap | sd | \\(h/\\mathrm{sd}\\) | one-look t | Pocock | OBF | anytime t | betting | EB-CS | Prop. 2 lower bound / first-passage | \\(\\mathbb E[n]\\): anytime t / betting |",
+           "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|"]
+    for name, label in TD_ROWS:
+        s = settings.get(name)
+        if s is None:
+            continue
+        cap = s["cap"]
+        p = prop2.get(name)
+        p2 = f"{p['n_lower']} / {p['n_fp']}" if p else ""
+        out.append(f"| {label} | {s['data_mean']:+.3f} | {s['data_sd']:.3f} | {hsd(s)} | {fmt_n(s, 't_fixed', cap)} | {fmt_n(s, 'gs_pocock', cap)} | "
+                   f"{fmt_n(s, 'gs_obf', cap)} | {fmt_n(s, 'seq_t', cap)} | {fmt_n(s, 'bet_plugin', cap)} | {fmt_n(s, 'eb_cs', cap)} | {p2} | "
+                   f"{s['seq_t']['mean_n']:.0f} / {s['bet_plugin']['mean_n']:.0f} |")
+    out += ["", "Bound sweep (TD-MPC2 vs TD-MPC, aggregate): betting n80 and violation rate", "",
+            "| Suite | h = 1 | 0.5 | 0.25 | 0.1 |", "|---|---|---|---|---|"]
+    for suite in ("dmcontrol", "metaworld"):
+        cells = []
+        for half in ("", "_bound0.5", "_bound0.25", "_bound0.1"):
+            s = settings.get(f"{suite}_tdmpc2_vs_tdmpc_aggregate{half}")
+            cells.append(f"{fmt_n(s, 'bet_plugin', s['cap'])} ({s['violated_bound_rate']:.0%} violated)" if s else "")
+        out.append(f"| {suite} | " + " | ".join(cells) + " |")
+    out += ["", "TD-MPC2 nulls (1,000 paths, cap 200)", "",
+            "| Null | sd | peek t | Pocock | OBF | anytime t | anytime t (g=0.3) | betting | EB-CS | one-look t (n=10) |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for name, s in settings.items():
+        if name.startswith("null_") and not name.startswith("null_fresh"):
+            out.append(f"| {name} | {s['data_sd']:.3f} | {s['t_peek']['reject_rate']:.3f} | {s['gs_pocock']['reject_rate']:.3f} | {s['gs_obf']['reject_rate']:.3f} | "
+                       f"{s['seq_t']['reject_rate']:.3f} | {s['seq_t_narrow']['reject_rate']:.3f} | {s['bet_plugin']['reject_rate']:.3f} | {s['eb_cs']['reject_rate']:.3f} | "
+                       f"{s['t_fixed']['reject_rate_curve'][9]:.3f} |")
+    boot = [s for n, s in settings.items() if n.startswith("null_fresh") and n.endswith("bootstrap")]
+    if boot:
+        rng = lambda k: f"{min(s[k]['reject_rate'] for s in boot):.3f}–{max(s[k]['reject_rate'] for s in boot):.3f}"  # noqa: E731
+        out += ["", "Bootstrap nulls on the fresh pools (DQN vs itself, cap 200): " + ", ".join(f"{k} {rng(k)}" for k in ("t_peek", "gs_pocock", "gs_obf", "seq_t", "bet_plugin", "eb_cs"))]
+    return out
+
+
 def main() -> None:
     enlarged = load("real_data_summary.json")
     original = load("real_data_summary_pool_original.json")
@@ -152,6 +201,10 @@ def main() -> None:
         lines += ["## C. Proposition 2 against the data", ""] + grouped + ["", "Summary:", "", "```", json.dumps(blob["summary"], indent=1), "```", ""]
         lines += ["## D. Proposition 2, per row", ""] + detail + [""]
     lines += ["## E. Breakout pools", ""] + breakout_pools() + [""]
+    prop2 = {}
+    if p2.exists():
+        prop2 = {r["name"]: r for r in json.loads(p2.read_text())["rows"] if r["file"] == "real_data_summary.json"}
+    lines += ["## F. TD-MPC2 (DMControl and Meta-World)", ""] + tdmpc2_tables(enlarged, prop2) + [""]
     (RES / "paper_tables.md").write_text("\n".join(lines))
     print("\n".join(lines))
 
