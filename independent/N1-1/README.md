@@ -4,7 +4,7 @@
 
 **Status.** Conference-length version `paper/paper_rlc.md` (main deliverable), full manuscript `paper/paper.md`. Verdict on the original kill test: `KILL TEST: SUPPORTED` (see `results/verdict.txt`).
 
-**Headline (RLC revision).** Without a target network, the learning rate times the sharpness of the TD loss over the 1,000 steps before divergence is below 1 in all 49 diverging CartPole and Space Invaders runs (outward field: \(|Q|\) grows for a long time, a smaller step delays) and above 1 in all 17 Breakout and both late MountainCar runs (overshoot: \(|Q|\) flat, a smaller step prevents). Under Adam the preconditioned product stays 10–1,000× below its threshold of 38 and only the outward field appears, as soft divergence. \(\lambda_{\max}(S) > 0\) is necessary (Bendixson) and positive in all 357 measurable SGD runs and all 120 Adam runs.
+**Headline (RLC revision).** Without a target network, the learning rate times the sharpness of the TD loss over the 1,000 steps before divergence is below 1 in all 49 diverging CartPole and Space Invaders runs (outward field: \(|Q|\) grows for a long time, a smaller step delays) and above 1 in all 17 Breakout and both late MountainCar runs (overshoot: \(|Q|\) flat, a smaller step prevents). Under Adam the preconditioned product stays far below its threshold of 38 and only the outward field appears: as soft divergence within 10,000 steps, and on CartPole at lr 1e-3 as hard divergence in 3/10 runs by 100,000 steps. \(\lambda_{\max}(S) > 0\) is necessary (Bendixson) and positive in all 357 measurable SGD runs and all 120 Adam runs.
 
 ## Layout
 
@@ -40,9 +40,9 @@ All with `n1_rlc_runs.py`; seeds are the integers listed; one process per run, 4
 | `seeds` | every Section 6 / 7.4 configuration to 10 seeds (CartPole 5–9, others 8–9); MinAtar no-target γ 0.99 rows (lr 1e-2, 3e-2, SD-DQN) to 20 seeds (10–19) | see left | 10,000 | 150 | 10–90 s per run (SD-DQN up to 12 min) | `results/cartpole_runs_extra.json`, `results/deep_envs_runs_extra.json` |
 | `adam` | Adam (0.9, 0.999, 1e-8) on CartPole, Breakout, Space Invaders; no target at lr 1e-4, 3e-4, 1e-3; Polyak target at 1e-3 | 0–9 | 10,000 | 120 | 15–30 s per run | `results/adam_runs.json` |
 | `fine` | measurement every 10 steps: Space Invaders and Breakout, SGD lr 3e-2, no target | SI 0–19, Breakout 0–9 | 10,000 | 30 | 10 s – 4 min per run | `results/fine_onset_runs.json` |
-| `adam_long` | Adam, no target, lr 1e-3 and 3e-4, CartPole / Breakout / Space Invaders, measurement every 500 steps | 0–9 | 100,000 | 60 | 1–5 min per run | `results/adam_long_runs.json` |
+| `adam_long` | Adam, no target, lr 1e-3 and 3e-4, CartPole / Breakout / Space Invaders, measurement every 500 steps | 0–9 | 100,000 | 60 | 30–140 s per run | `results/adam_long_runs.json` |
 
-The first four parts ran as one sweep in 84 minutes (`results/rlc_runs.log`); `adam_long` is logged in `results/rlc_adam_long.log`.
+The first four parts ran as one sweep in 84 minutes (`results/rlc_runs.log`); `adam_long` took 27 minutes (`results/rlc_adam_long.log`).
 
 ## GPU runs to do on the 3080
 

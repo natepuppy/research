@@ -63,9 +63,12 @@ Totals: 360 runs, 357 with a finite measurement; tracked lambda_max(S) > 0 at so
 
 | Environment, configuration | Diverged | Pre-divergence lr × precond. sharp. (growth) | lr × precond. sharp., run median (per-run range) | at peak \(|Q|\) | Peak \(|Q|\), median (range) | Peak step | Runs with \(|Q| > 1/(1-\gamma)\) | Final \(|Q|\) | \(|Q|\) final / midpoint | Median effective step: first measurement → at peak | Return |
 |---|---:|---|---|---:|---|---:|---:|---:|---:|---|---:|
-| Breakout, lr \(10^{-3}\) | 0/4 | — | 1.63 (1.24–1.90) | 1.68 | 172 (131–244) | 2,500 | 4/4 | 12 | 1.74 | 3.6e-01 → 5.4e-04 | 12 |
+| Breakout, lr \(3 \times 10^{-4}\) | 0/10 | — | 1.39 (1.11–1.88) | 1.09 | 12 (7.9–13) | 41,750 | 0/10 | 8.1 | 1.66 | 3.2e-01 → 2.4e-02 | 10 |
+| Breakout, lr \(10^{-3}\) | 0/10 | — | 1.22 (0.80–1.90) | 1.57 | 172 (15–357) | 3,000 | 8/10 | 13 | 1.24 | 3.1e-01 → 5.6e-04 | 12 |
 | CartPole, lr \(3 \times 10^{-4}\) | 0/10 | — | 0.43 (0.14–0.74) | 0.11 | 973 (228–2,218) | 82,750 | 10/10 | 118 | 1.13 | 5.5e-02 → 7.1e-05 | 446 |
 | CartPole, lr \(10^{-3}\) | 3/10 (36,500, 78,500, 90,000) | 1.60 (0.33–4.32; growth 0.9) | 1.19 (0.30–2.07) | 0.12 | 5,491 (3,185–35,387) | 33,250 | 10/10 | 174 | 0.89 | 1.7e-02 → 5.7e-06 | 389 |
+| Space Invaders, lr \(3 \times 10^{-4}\) | 0/10 | — | 0.84 (0.69–1.04) | 0.34 | 95 (52–169) | 2,500 | 5/10 | 11 | 1.09 | 9.8e-02 → 1.5e-03 | 18 |
+| Space Invaders, lr \(10^{-3}\) | 0/10 | — | 1.17 (0.92–1.51) | 0.72 | 517 (248–1,690) | 2,000 | 10/10 | 14 | 0.73 | 5.0e-02 → 4.5e-04 | 14 |
 
 ## Table: SD-DQN (k = 2) against DQN, 10,000 steps, SGD
 
