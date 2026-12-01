@@ -64,7 +64,12 @@ def make_env(size):
     import gymnasium as gym
     import minigrid  # noqa: F401  registers the environments
     from minigrid.wrappers import FullyObsWrapper, ImgObsWrapper
-    return ImgObsWrapper(FullyObsWrapper(gym.make(f"MiniGrid-Empty-{size}x{size}-v0")))
+    if size in (5, 6, 8, 16):
+        base = gym.make(f"MiniGrid-Empty-{size}x{size}-v0")
+    else:  # same EmptyEnv, unregistered size (max_steps = 4 * size**2 as for the registered ones)
+        base = gym.make("MiniGrid-Empty-8x8-v0", size=size)
+    assert base.unwrapped.width == size and base.unwrapped.max_steps == 4 * size * size
+    return ImgObsWrapper(FullyObsWrapper(base))
 
 
 def distances(size):
@@ -150,6 +155,8 @@ def run(cfg):
     import torch
     import torch.nn as nn
     import torch.nn.functional as F
+    from minigrid.core.constants import OBJECT_TO_IDX
+    AGENT_IDX, N_OBJ = OBJECT_TO_IDX["agent"], max(OBJECT_TO_IDX.values()) + 1
 
     dev = torch.device(cfg["device"])
     if dev.type == "cpu":
@@ -169,14 +176,26 @@ def run(cfg):
     binary = cfg.get("reward", "binary") == "binary"
     r_min = 1.0 if binary else 1 - 0.9 * D / u.max_steps
     thresh = torch.as_tensor(0.5 * GAMMA ** (dvec - 1) * r_min, dtype=torch.float32, device=dev)
-    S_obs = torch.as_tensor(state_obs(env, states), device=dev).float().flatten(1) / 10.0
     probe = state_obs(env, [start])[0]
     assert np.array_equal(probe, obs), "state_obs does not match FullyObsWrapper"
     path = canonical_path(size)
     assert [dist[s] for s in path] == list(range(1, D + 1)), "canonical path is not a shortest path"
     path_idx = np.array([states.index(s) for s in path])
     start_idx = states.index(start)
-    fin = obs.size
+
+    if cfg.get("obs", "scaled") == "onehot":
+        def enc(o):
+            t = torch.as_tensor(o, device=dev).long()
+            obj = t[..., 0]
+            agent = (obj == AGENT_IDX).long()
+            direction = (t[..., 2] * agent).sum((1, 2))
+            return torch.cat([F.one_hot(obj, N_OBJ).float().flatten(1), F.one_hot(direction, 4).float()], 1)
+    else:
+        def enc(o):
+            return torch.as_tensor(o, device=dev).float().flatten(1) / 10.0
+
+    S_obs = enc(state_obs(env, states))
+    fin = S_obs.shape[1]
 
     def net():
         return nn.Sequential(nn.Linear(fin, 256), nn.ReLU(), nn.Linear(256, 256), nn.ReLU(), nn.Linear(256, 3)).to(dev)
@@ -185,9 +204,6 @@ def run(cfg):
     target.load_state_dict(online.state_dict())
     opt = torch.optim.Adam(online.parameters(), lr=cfg["lr"])
     buf = NStepReplay(100_000, obs.shape, n)
-
-    def enc(o):
-        return torch.as_tensor(o, device=dev).float().flatten(1) / 10.0
 
     @torch.no_grad()
     def greedy_success():
@@ -268,6 +284,7 @@ def run(cfg):
                 break
     cap = lambda t: t if t > 0 else max_u
     row = dict(size=size, D=D, K=K, n=n, seed=seed, lr=cfg["lr"], reward="binary" if binary else "minigrid",
+               obs=cfg.get("obs", "scaled"),
                law=(math.ceil(D / n) - 1) * K, t_disc=t_disc,
                t_greedy=cap(t_greedy), t_front=cap(t_front), t_path=cap(t_path), t_start=cap(t_start),
                greedy_hit=int(t_greedy > 0), front_hit=int(t_front > 0), path_hit=int(t_path > 0),
@@ -290,6 +307,8 @@ def main():
     ap.add_argument("--seed-base", type=int, default=7000)
     ap.add_argument("--lr", type=float, default=5e-4)
     ap.add_argument("--reward", default="binary", choices=["binary", "minigrid"])
+    ap.add_argument("--obs", default="scaled", choices=["scaled", "onehot"],
+                    help="scaled: grid codes / 10; onehot: one-hot object per cell plus one-hot heading")
     ap.add_argument("--eval-every", type=int, default=250)
     ap.add_argument("--slack", type=int, default=40_000, help="max updates = 2 * law + slack")
     ap.add_argument("--device", default="cuda", help="falls back to cpu when CUDA is unavailable")
@@ -304,7 +323,7 @@ def main():
     for K, n, sd in itertools.product([int(x) for x in args.Ks.split(",")], [int(x) for x in args.ns.split(",")],
                                       range(args.seeds)):
         law = (math.ceil(D / n) - 1) * K
-        cfgs.append(dict(size=args.size, K=K, n=n, seed=args.seed_base + sd, lr=args.lr, reward=args.reward,
+        cfgs.append(dict(size=args.size, K=K, n=n, seed=args.seed_base + sd, lr=args.lr, reward=args.reward, obs=args.obs,
                          max_updates=2 * law + args.slack, eval_every=args.eval_every, device=args.device))
     cfgs.sort(key=lambda c: -c["max_updates"])
     out = OUT / args.tag

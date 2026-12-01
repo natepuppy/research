@@ -1,0 +1,3 @@
+K,n,law,seeds,t_disc,path_post,path_min,path_max,path_hit,start_post,start_min,start_max,start_hit,front_post,front_min,front_max,front_hit,greedy_post,greedy_min,greedy_max,greedy_hit
+250,1,6500,2,781.5,52218.5,52171.0,52266.0,0,52218.5,52171.0,52266.0,0,52218.5,52171.0,52266.0,0,52218.5,52171.0,52266.0,0
+250,3,2000,2,2549.0,41451.0,41269.0,41633.0,0,41451.0,41269.0,41633.0,0,41451.0,41269.0,41633.0,0,41451.0,41269.0,41633.0,0
