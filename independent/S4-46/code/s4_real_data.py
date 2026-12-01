@@ -16,8 +16,10 @@ Reuses the tests and the `run_setting` driver of s4_extensions.py on:
        * genuine null streams: random disjoint pairing of an agent's seeds with itself.
      Bootstrap pools of the same data are also run to cap 200 for comparability with BBF.
 
-    python code/s4_real_data.py [--quick] [--skip-fresh]
-Writes results/real_data_summary.json.
+    python code/s4_real_data.py [--quick] [--skip-fresh] [--fresh-pool enlarged|original] [--out NAME]
+Writes results/real_data_summary.json (enlarged Breakout pool, the default). The original 30-40-seed
+Breakout pool is kept as a replicate:
+    python code/s4_real_data.py --fresh-pool original --out real_data_summary_pool_original.json
 """
 
 from __future__ import annotations
@@ -40,7 +42,6 @@ from s4_extensions import OUT, run_setting  # noqa: E402
 TDMPC2 = PROJECT / "data" / "tdmpc2"
 FRESH = PROJECT / "data" / "fresh" / "fresh_runs.csv"
 
-
 # ----------------------------------------------------------------------------
 # TD-MPC2
 # ----------------------------------------------------------------------------
@@ -57,7 +58,9 @@ def load_tdmpc2(algo: str, suite: str) -> pd.DataFrame:
         if suite == "dmcontrol" and ("reward" not in frame.columns or is_mw or task.startswith("myo-") or task in ("lift-cube", "pick-cube", "stack-cube", "turn-faucet")):
             continue
         col = "success" if "success" in frame.columns else "reward"
-        last = frame.sort_values("step").groupby("seed").tail(1)
+        # Stable sort by (seed, step): the pool order must not depend on the sort algorithm, because
+        # paths index into the pool. (An unstable sort on step alone made DMControl pools build-dependent.)
+        last = frame.sort_values(["seed", "step"], kind="stable").groupby("seed").tail(1)
         for _, r in last.iterrows():
             score = float(r[col]) if col == "success" else float(r[col]) / 1000.0
             rows.append({"task": task, "seed": int(r["seed"]), "score": float(np.clip(score, 0.0, 1.0))})
@@ -88,8 +91,24 @@ def aggregate_path(left: pd.DataFrame, right: pd.DataFrame, key: str = "task", n
 # ----------------------------------------------------------------------------
 
 
-def load_fresh() -> pd.DataFrame:
+def load_fresh(pool: str = "enlarged") -> pd.DataFrame:
+    """pool="original": the 480 runs of fresh_runs.csv (Breakout 40/30/30 seeds).
+    pool="enlarged": the same, except that every environment covered by an extra pool file
+    data/fresh/fresh_runs_*.csv (each retrained from seed 0 on one machine, e.g.
+    fresh_runs_breakout100.csv) takes its rows from the extra file with the most runs for it."""
     frame = pd.read_csv(FRESH)
+    if pool == "enlarged":
+        best: dict[str, pd.DataFrame] = {}
+        for path in sorted(FRESH.parent.glob("fresh_runs_*.csv")):
+            if path.name == "fresh_runs_quick.csv":
+                continue
+            extra = pd.read_csv(path)
+            extra = extra[extra["score"].notna()]
+            for env, rows in extra.groupby("env"):
+                if env not in best or len(rows) > len(best[env]):
+                    best[env] = rows
+        if best:
+            frame = pd.concat([frame[~frame["env"].isin(list(best))]] + list(best.values()), ignore_index=True)
     frame = frame[frame["score"].notna()]
     return frame
 
@@ -134,6 +153,8 @@ def main() -> None:
     ap.add_argument("--alpha", type=float, default=0.05)
     ap.add_argument("--prior-sd", type=float, default=1.0)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--fresh-pool", choices=("enlarged", "original"), default="enlarged")
+    ap.add_argument("--out", default="real_data_summary.json")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     alpha, cap = args.alpha, 200
@@ -163,7 +184,7 @@ def main() -> None:
 
         # --- Fresh runs ---
         if not args.skip_fresh and FRESH.exists():
-            fresh = load_fresh()
+            fresh = load_fresh(args.fresh_pool)
             summary_rows = fresh.groupby(["env", "agent"])["score"].agg(["count", "mean", "std"]).reset_index()
             print(summary_rows.to_string(index=False))
             for env in sorted(fresh["env"].unique()):
@@ -180,8 +201,8 @@ def main() -> None:
                     m = min(len(pools[left]), len(pools[right]))
                     settings.append(run_setting(f"fresh_{env}_{left}_vs_{right}_genuine", genuine_pair_path(pools[left], pools[right]), -1.0, 1.0, alpha, m, paths, args.prior_sd, pool, rng))
                     settings.append(run_setting(f"fresh_{env}_{left}_vs_{right}_bootstrap", bootstrap_pair_path(pools[left], pools[right]), -1.0, 1.0, alpha, cap, paths, args.prior_sd, pool, rng))
-    out = OUT / "real_data_summary.json"
-    out.write_text(json.dumps({"alpha": alpha, "cap": cap, "prior_sd": args.prior_sd, "settings": settings}, indent=1))
+    out = OUT / args.out
+    out.write_text(json.dumps({"alpha": alpha, "cap": cap, "prior_sd": args.prior_sd, "fresh_pool": args.fresh_pool, "settings": settings}, indent=1))
     print(f"wrote {out}  total {time.time() - t0:.0f}s")
 
 
