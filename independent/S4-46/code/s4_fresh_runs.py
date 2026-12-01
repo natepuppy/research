@@ -39,7 +39,8 @@ HERE = Path(__file__).resolve().parent  # code/
 PROJECT = HERE.parent
 sys.path.insert(0, str(HERE))
 
-ENV_STEPS = {"cartpole": 30000, "acrobot": 50000, "breakout": 100000, "space_invaders": 100000}
+ENV_STEPS = {"cartpole": 30000, "acrobot": 50000, "breakout": 100000, "space_invaders": 100000,
+             "asterix": 100000, "freeway": 100000, "seaquest": 100000}
 AGENT_SEEDS = {"dqn": 60, "ddqn": 40, "dqn_lr3e-4": 40}
 MINATAR_SEEDS = {"dqn": 40, "ddqn": 30, "dqn_lr3e-4": 30}
 MINATAR = ("breakout", "space_invaders", "asterix", "freeway", "seaquest")
@@ -108,7 +109,7 @@ def normalize(env_name: str, ret: float) -> float:
     return min(ret / 100.0, 1.0)
 
 
-def train(env_name: str, agent: str, seed: int, steps: int) -> dict:
+def train(env_name: str, agent: str, seed: int, steps: int, device: str = "cpu") -> dict:
     import torch
     import torch.nn as nn
 
@@ -124,7 +125,8 @@ def train(env_name: str, agent: str, seed: int, steps: int) -> dict:
     def mlp():
         return nn.Sequential(nn.Linear(env.obs_dim, hidden), nn.SiLU(), nn.Linear(hidden, hidden), nn.SiLU(), nn.Linear(hidden, env.n_actions))
 
-    q, q_targ = mlp(), mlp()
+    dev = torch.device(device)
+    q, q_targ = mlp().to(dev), mlp().to(dev)
     q_targ.load_state_dict(q.state_dict())
     opt = torch.optim.Adam(q.parameters(), lr=lr)
     buf_s = np.zeros((buf_cap, env.obs_dim), dtype=np.float32)
@@ -141,7 +143,7 @@ def train(env_name: str, agent: str, seed: int, steps: int) -> dict:
             a = int(rng.integers(0, env.n_actions))
         else:
             with torch.no_grad():
-                a = int(q(torch.from_numpy(s)[None]).argmax().item())
+                a = int(q(torch.from_numpy(s)[None].to(dev)).argmax().item())
         sp, r, term, trunc = env.step(a)
         ep_ret += r
         buf_s[ptr], buf_a[ptr], buf_r[ptr], buf_sp[ptr], buf_d[ptr] = s, a, r, sp, float(term)
@@ -156,7 +158,7 @@ def train(env_name: str, agent: str, seed: int, steps: int) -> dict:
         if n < warm:
             continue
         idx = rng.integers(0, n, size=batch_size)
-        bs, ba, br, bsp, bd = (torch.from_numpy(buf_s[idx]), torch.from_numpy(buf_a[idx]), torch.from_numpy(buf_r[idx]), torch.from_numpy(buf_sp[idx]), torch.from_numpy(buf_d[idx]))
+        bs, ba, br, bsp, bd = (torch.from_numpy(b[idx]).to(dev) for b in (buf_s, buf_a, buf_r, buf_sp, buf_d))
         with torch.no_grad():
             if double:
                 a_star = q(bsp).argmax(dim=1, keepdim=True)
@@ -184,7 +186,7 @@ def train(env_name: str, agent: str, seed: int, steps: int) -> dict:
                 a = int(rng.integers(0, eval_env.n_actions))
             else:
                 with torch.no_grad():
-                    a = int(q(torch.from_numpy(s)[None]).argmax().item())
+                    a = int(q(torch.from_numpy(s)[None].to(dev)).argmax().item())
             s, r, term, trunc = eval_env.step(a)
             ret += r
             done = term or trunc
@@ -202,10 +204,10 @@ def train(env_name: str, agent: str, seed: int, steps: int) -> dict:
 
 
 def _job(args):
-    env_name, agent, seed, steps = args
+    env_name, agent, seed, steps, device = args
     t0 = time.time()
     try:
-        out = train(env_name, agent, seed, steps)
+        out = train(env_name, agent, seed, steps, device)
     except Exception as exc:
         out = {"env": env_name, "agent": agent, "seed": seed, "steps": steps, "eval_return": float("nan"), "score": float("nan"), "last10_train_return": float("nan"), "error": repr(exc)}
     out["seconds"] = round(time.time() - t0, 1)
@@ -221,6 +223,7 @@ def main() -> None:
     ap.add_argument("--seed-start", type=int, default=None)
     ap.add_argument("--seed-stop", type=int, default=None)
     ap.add_argument("--out", default=None, help="output file name under data/fresh/ (appends)")
+    ap.add_argument("--device", default="cpu", help="torch device; every run in data/ used cpu")
     args = ap.parse_args()
     envs = args.envs.split(",")
     out_dir = PROJECT / "data" / "fresh"
@@ -242,7 +245,7 @@ def main() -> None:
             stop = (2 if args.quick else n_seeds) if args.seed_stop is None else args.seed_stop
             for seed in range(start, stop):
                 if (env_name, agent, seed) not in done:
-                    jobs.append((env_name, agent, seed, steps))
+                    jobs.append((env_name, agent, seed, steps, args.device))
     if args.out is not None:
         # Seed-major order, so an interrupted run leaves balanced pools.
         jobs.sort(key=lambda j: (j[2], j[0], j[1]))

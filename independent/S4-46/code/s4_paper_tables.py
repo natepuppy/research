@@ -22,7 +22,8 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 RES = PROJECT / "results"
 LABEL = {"dqn": "DQN", "ddqn": "Double DQN", "dqn_lr3e-4": r"lr \(3{\times}10^{-4}\)"}
-ENV = {"cartpole": "CartPole", "acrobot": "Acrobot", "breakout": "Breakout", "space_invaders": "Space Invaders"}
+ENV = {"cartpole": "CartPole", "acrobot": "Acrobot", "breakout": "Breakout", "space_invaders": "Space Invaders",
+       "asterix": "Asterix", "freeway": "Freeway", "seaquest": "Seaquest"}
 
 
 def fmt_n(s: dict, key: str, cap: int) -> str:

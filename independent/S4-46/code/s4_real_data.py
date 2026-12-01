@@ -41,8 +41,6 @@ from s4_extensions import OUT, run_setting  # noqa: E402
 
 TDMPC2 = PROJECT / "data" / "tdmpc2"
 FRESH = PROJECT / "data" / "fresh" / "fresh_runs.csv"
-FRESH_BREAKOUT = PROJECT / "data" / "fresh" / "fresh_runs_breakout100.csv"
-
 
 # ----------------------------------------------------------------------------
 # TD-MPC2
@@ -93,11 +91,22 @@ def aggregate_path(left: pd.DataFrame, right: pd.DataFrame, key: str = "task", n
 
 def load_fresh(pool: str = "enlarged") -> pd.DataFrame:
     """pool="original": the 480 runs of fresh_runs.csv (Breakout 40/30/30 seeds).
-    pool="enlarged": the same, with Breakout replaced by the 100-seed-per-agent pool of
-    fresh_runs_breakout100.csv (retrained from seed 0 on one machine) when that file exists."""
+    pool="enlarged": the same, except that every environment covered by an extra pool file
+    data/fresh/fresh_runs_*.csv (each retrained from seed 0 on one machine, e.g.
+    fresh_runs_breakout100.csv) takes its rows from the extra file with the most runs for it."""
     frame = pd.read_csv(FRESH)
-    if pool == "enlarged" and FRESH_BREAKOUT.exists():
-        frame = pd.concat([frame[frame["env"] != "breakout"], pd.read_csv(FRESH_BREAKOUT)], ignore_index=True)
+    if pool == "enlarged":
+        best: dict[str, pd.DataFrame] = {}
+        for path in sorted(FRESH.parent.glob("fresh_runs_*.csv")):
+            if path.name == "fresh_runs_quick.csv":
+                continue
+            extra = pd.read_csv(path)
+            extra = extra[extra["score"].notna()]
+            for env, rows in extra.groupby("env"):
+                if env not in best or len(rows) > len(best[env]):
+                    best[env] = rows
+        if best:
+            frame = pd.concat([frame[~frame["env"].isin(list(best))]] + list(best.values()), ignore_index=True)
     frame = frame[frame["score"].notna()]
     return frame
 

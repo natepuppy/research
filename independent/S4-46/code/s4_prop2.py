@@ -104,7 +104,7 @@ class Sources:
                 return aggregate_path(self.td(left, suite), self.td(right, suite), subset=subset)
         if base.startswith("fresh_"):
             rest = base.removeprefix("fresh_").rsplit("_", 1)[0]  # drop _genuine / _bootstrap
-            for env in ("cartpole", "acrobot", "breakout", "space_invaders"):
+            for env in ("cartpole", "acrobot", "breakout", "space_invaders", "asterix", "freeway", "seaquest"):
                 if rest.startswith(env + "_"):
                     left, right = rest.removeprefix(env + "_").split("_vs_")
                     return bootstrap_pair_path(fresh_pool(self.fresh, env, left), fresh_pool(self.fresh, env, right))
