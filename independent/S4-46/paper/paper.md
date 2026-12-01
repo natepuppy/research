@@ -124,15 +124,33 @@ The predictable plug-in EB confidence sequence of Waudby-Smith and Ramdas (2023,
 
 The proposition says the anytime version can only be cheaper, and that there is no analogue of the usual "price of peeking" within a test-martingale family. What it does not say is how much cheaper; Section 7.1 shows the answer is: not measurably, on our settings.
 
-**Proposition 2 (informal; seed count of a clipped bet).** Suppose the unit-scale differences have mean \(m_0 + \delta_u\) and variance \(\sigma_u^2\), and the plug-in wager is clipped at \(c\). The log-optimal wager is of order \(\lambda^\ast \approx \delta_u/\sigma_u^2\). If \(\lambda^\ast \gg c\) the clip binds, the per-observation growth of \(\log M_t\) is approximately \(c\,\delta_u - c^2\sigma_u^2/2 \approx c\,\delta_u\), and the number of observations to reach \(\log(1/\alpha)\) is
-
+**Proposition 2 (seed count of a clipped bet).** Let the paired differences be i.i.d. with mean \(\delta \ne 0\) and standard deviation \(\sigma\), supported in the declared interval \([-h, h]\). Write \(y = x/(2h) \in [-\tfrac12, \tfrac12]\) for the centred unit-scale difference (\(u - m_0\) with \(m_0 = 1/2\)), \(\delta_u = \delta/(2h)\), \(\sigma_u = \sigma/(2h)\), \(m_2 = \mathbb E y^2 = \sigma_u^2 + \delta_u^2\), \(a = \log(1/\alpha)\), \(c = 1.98\) the clip, and \(\tau\) the first \(n\) with \(M_n \ge 1/\alpha\). Define
 \[
-n_{\mathrm{bet}} \;\approx\; \frac{\log(1/\alpha)}{c\,\delta_u} \;=\; \frac{2h\,\log(1/\alpha)}{c\,\delta} \;\approx\; \frac{h \log(1/\alpha)}{\delta} \quad (c \approx 2,\ m_0 = 1/2),
+\kappa \;=\; \frac{\sigma^2 + \delta^2}{2h|\delta|}, \qquad n_0 \;=\; \frac{a}{c|\delta_u|} \;=\; \frac{2h\log(1/\alpha)}{c\,|\delta|}.
 \]
 
-where \(h\) is the declared half-width and \(\delta\) the raw-scale gap. The count is linear in the declared half-width and does not depend on the noise, whereas the t-test's count is \(\approx 7.85\,\sigma^2/\delta^2\) and does not depend on the bound. The ratio of the two is of order \(0.4\,\delta\,h/(c\,\sigma^2)\), which grows as the noise shrinks relative to the interval.
+1. *(When the clip binds.)* The plug-in wager converges almost surely to \(\lambda_\pi = \mathrm{sign}(\delta)\min(|\delta_u|/m_2,\ c)\). The clip binds in the limit if and only if
+\[
+h|\delta| \;>\; \tfrac{c}{2}\,(\sigma^2 + \delta^2) \qquad (\text{equivalently } \kappa < 1/c \approx 1/2),
+\]
+and then \(\lambda_i = \mathrm{sign}(\delta)\,c\) for all but finitely many \(i\), almost surely.
+2. *(Rate.)* Let \(g = \mathbb E\log(1 + \lambda_\pi y)\). If \(g > 0\), then \(\tau/\log(1/\alpha) \to 1/g\) almost surely as \(\alpha \to 0\). When the clip binds, with \(\beta = c\,\operatorname{ess\,sup}|y| \le 0.99\),
+\[
+c|\delta_u|\Big(1 - \frac{c\kappa/2}{(1-\beta)^2}\Big) \;\le\; g \;\le\; c|\delta_u|\Big(1 - \frac{c\kappa/2}{(1+\beta)^2}\Big),
+\]
+so the count is \(n_0\,(1 + O(\kappa))\): linear in \(h\), and independent of \(\sigma\) to first order.
+3. *(Lower bound for every clipped bet.)* For every predictable wager with \(|\lambda_i| \le c\) (the plug-in, an oracle that knows \(\delta\), either sign) and every \(n < n_0\),
+\[
+\mathbb P(\tau \le n) \;\le\; \frac{n\,c^2\sigma_u^2}{\big(a - c|\delta_u|\,n\big)^2}.
+\]
+Hence 80% power by \(n\) requires \(n \ge n_0 - (\sigma/|\delta|)\sqrt{1.25\,n_0}\) (one more for the plug-in, whose first wager is 0). A product-form martingale \(\prod(1 + \lambda_i(u_i - m_0))\) is nonnegative for every distribution on \([0,1]\) only if \(|\lambda_i| \le 1/\max(m_0, 1-m_0) = 2\), so for every such betting test \(n_0 \ge h\log(1/\alpha)/|\delta|\): no wager, however clever, gets the count below the declared half-width over the gap times \(\log(1/\alpha)\), up to a \(\sqrt{n_0}\,\sigma/\delta\) correction.
+4. *(Finite-\(\alpha\) approximation; informal.)* Treating \(\log M_n\) after the first observation as Brownian motion with drift \(g\) and variance \(s^2 = \mathrm{Var}\log(1 + \lambda_\pi y)\), \(n_{80} \approx 1 + q_{0.8}\), where \(q_{0.8}\) is the 0.8-quantile of the inverse-Gaussian first-passage time to \(a\). This ignores the plug-in's warm-up (undersized or wrong-sign wagers while \(\hat\mu\) is noisy), which matters when \(|\delta|/\sigma < 1\).
 
-*Derivation sketch.* \(\mathbb E\log(1 + \lambda(u - m_0)) \approx \lambda\delta_u - \lambda^2(\sigma_u^2 + \delta_u^2)/2\) by second-order expansion, maximized at \(\lambda^\ast = \delta_u/(\sigma_u^2 + \delta_u^2)\); with \(\lambda = c < \lambda^\ast\) the first term dominates. Appendix D compares the prediction to the measured \(n_{80}\): predicted 98 vs measured 111 on BBF−SPR aggregate, 22 vs 27, 23 vs 32, 26 vs 44 on the three beta settings. The gap is from the plug-in wager's warm-up and from the finite-sample slack in Ville's inequality; the trend is right.
+Parts 1–3 are theorems (proofs in Appendix D). Part 3 is the formal content of "the declared bound is the cost": in the tight-noise regime \(\sigma^2 \ll h|\delta|\), the lower bound and the rate of part 2 agree to leading order, so the count is pinned between them at \(\approx h\log(1/\alpha)/|\delta|\), whatever the noise. The t-test's count, \(\approx (z_{\alpha/2} + z_{0.2})^2\sigma^2/\delta^2 = 7.85\,\sigma^2/\delta^2\), does not depend on \(h\), so where the clip binds and neither count is at a small-sample floor the betting multiplier is
+\[
+\frac{n_{\mathrm{bet}}}{n_{t}} \;\approx\; \frac{2\log(1/\alpha)}{c\,(z_{\alpha/2} + z_{0.2})^2}\cdot\frac{h}{\sigma}\cdot\frac{|\delta|}{\sigma},
+\]
+the product of the bound-to-noise ratio and the standardized effect, not \(h/\sigma\) alone. Appendix D checks every part against every power setting in the paper.
 
 ---
 
@@ -532,22 +550,30 @@ Bootstrap nulls on the fresh pools (DQN vs itself, cap 200): peek t 0.377–0.43
 
 Single-game comparisons that no test resolved within 200 seeds: Qbert −SPR (gap −0.020, sd 0.165: one-look t rejected 45% at 200, betting 25%), Kangaroo −SPR (+0.041, 0.379: 43%, 18%), Frostbite −SPR (−0.058, 0.326: 65%, 38%).
 
-## Appendix D. Proposition 2 against the data
+## Appendix D. Proposition 2: proofs and check against the data
 
-| Setting | \(\delta\) | \(h\) | \(\delta_u = \delta/2h\) | \(\sigma_u^2\) | \(\lambda^\ast = \delta_u/\sigma_u^2\) | clip \(c\) | predicted \(\log(20)/(c\delta_u - c^2\sigma_u^2/2)\) | measured betting \(n_{80}\) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| beta conc. 8 | 0.140 | 1 | 0.070 | 0.0137 | 5.1 | 1.98 | 27 | 42 |
-| beta conc. 24 | 0.142 | 1 | 0.071 | 0.0050 | 14 | 1.98 | 23 | 32 |
-| beta conc. 80 | 0.139 | 1 | 0.070 | 0.0015 | 47 | 1.98 | 22 | 27 |
-| beta conc. 80, \(h = 0.5\) | 0.141 | 0.5 | 0.141 | 0.0061 | 23 | 1.98 | 11 | 16 |
-| BBF−SPR agg. | 0.031 | 1 | 0.0155 | 0.00021 | 74 | 1.98 | 98 | 111 |
-| BBF−SPR agg., \(h = 0.5\) | 0.031 | 0.5 | 0.031 | 0.0009 | 34 | 1.98 | 49 | 60 |
-| BBF−SPR agg., \(h = 0.25\) | 0.031 | 0.25 | 0.062 | 0.0034 | 18 | 1.98 | 25 | 34 |
-| BBF−Resets agg. | 0.102 | 1 | 0.051 | 0.00021 | 243 | 1.98 | 30 | 34 |
-| BBF+sticky agg. | 0.027 | 1 | 0.0135 | 0.00021 | 64 | 1.98 | 114 | 126 |
-| RR2 vs RR8 agg. | 0.030 | 1 | 0.015 | 0.00020 | 75 | 1.98 | 102 | 114 |
+### D.1 Proofs
 
-The prediction is 10–26% low on the aggregates and 19–36% low on the beta settings, where \(\lambda^\ast\) is only 2.6× the clip and the second-order term matters. The two trends it predicts hold: the count scales with \(h\) (98, 49, 25 predicted; 111, 60, 34 measured) and is nearly flat in the noise at fixed \(\delta_u\) (22–27 predicted; 27–42 measured).
+Notation as in Section 4.8. The observations \(y_1, y_2, \ldots\) are i.i.d. on \([-\tfrac12, \tfrac12]\) with mean \(\delta_u \ne 0\), variance \(\sigma_u^2\), second moment \(m_2 = \sigma_u^2 + \delta_u^2 > 0\); \(\mathcal F_{i}\) is generated by \(y_1, \ldots, y_i\); a wager \(\lambda_i\) is predictable if it is \(\mathcal F_{i-1}\)-measurable; \(\log M_n = \sum_{i \le n}\log(1 + \lambda_i y_i)\). With \(|\lambda_i| \le c = 1.98\), every factor is at least \(1 - c/2 = 0.01\), so every \(\log\) is finite.
+
+*Part 1.* The plug-in wager is \(\lambda_i = \mathrm{clip}(\hat\mu_{i-1}/\hat v_{i-1}, \pm c)\), with \(\hat\mu_{i-1}\) and \(\hat v_{i-1}\) the running mean of \(y\) and of \(y^2\) (equivalently, of \(u - m_0\) and \((u - m_0)^2\)). By the strong law, \(\hat\mu_{i-1} \to \delta_u\) and \(\hat v_{i-1} \to m_2 > 0\) almost surely, so the unclipped ratio converges to \(\delta_u/m_2\) and, the clip being continuous, \(\lambda_i \to \lambda_\pi\). If \(|\delta_u|/m_2 > c\), the unclipped ratio has absolute value above \(c\) and the sign of \(\delta_u\) for all large \(i\), so \(\lambda_i = \mathrm{sign}(\delta_u)\,c\) eventually. If \(|\delta_u|/m_2 < c\), the clip is eventually inactive. Finally \(|\delta_u|/m_2 = 2h|\delta|/(\sigma^2 + \delta^2) = 1/\kappa\). \(\square\)
+
+*Part 2.* On \(\lambda \in [-c, c]\), \(y \in [-\tfrac12, \tfrac12]\), the map \(\lambda \mapsto \log(1 + \lambda y)\) is Lipschitz with constant \(\tfrac12/(1 - c/2) = 50\). Hence \(\big|\tfrac1n\log M_n - \tfrac1n\sum_{i\le n}\log(1 + \lambda_\pi y_i)\big| \le \tfrac{50}{n}\sum_{i \le n}|\lambda_i - \lambda_\pi| \to 0\) by Part 1 and Cesàro, and the second average tends to \(g\) by the strong law. So \(\tfrac1n\log M_n \to g > 0\) almost surely; in particular \(\tau = \tau_\alpha < \infty\). As \(\alpha \to 0\), \(a = \log(1/\alpha) \to \infty\) and \(\tau_\alpha \to \infty\), because \(\max_{n \le N}\log M_n\) is finite for each \(N\). By definition \(\log M_{\tau - 1} < a \le \log M_\tau\); dividing by \(\tau\), both \(\log M_{\tau-1}/\tau\) and \(\log M_\tau/\tau\) tend to \(g\), so \(a/\tau_\alpha \to g\). For the bracket on \(g\): when the clip binds, \(z = \lambda_\pi y = c\,\mathrm{sign}(\delta_u)\,y\) satisfies \(|z| \le \beta\), \(\mathbb E z = c|\delta_u|\), \(\mathbb E z^2 = c^2 m_2\). Taylor's theorem with Lagrange remainder gives \(\log(1+z) = z - z^2/(2(1+\xi)^2)\) for some \(\xi\) between 0 and \(z\), and \((1+\xi) \in [1-\beta, 1+\beta]\), so
+\(c|\delta_u| - c^2 m_2/(2(1-\beta)^2) \le g \le c|\delta_u| - c^2 m_2/(2(1+\beta)^2)\). Since \(c^2 m_2/(2 c|\delta_u|) = c\kappa/2\), this is the stated bracket. \(\square\)
+
+*Part 3.* Since \(\log(1 + z) \le z\),
+\[
+\log M_t \;\le\; \sum_{i \le t}\lambda_i y_i \;=\; \delta_u\sum_{i\le t}\lambda_i + Z_t, \qquad Z_t = \sum_{i \le t}\lambda_i (y_i - \delta_u).
+\]
+\(Z_t\) is a martingale (each \(\lambda_i\) is predictable and \(y_i\) is independent of \(\mathcal F_{i-1}\)) with \(\mathbb E Z_n^2 = \sigma_u^2\sum_{i \le n}\mathbb E\lambda_i^2 \le n c^2\sigma_u^2\), and \(\delta_u\sum_{i \le t}\lambda_i \le c|\delta_u|\,t \le c|\delta_u|\,n\) for \(t \le n\). Therefore \(\{\tau \le n\} = \{\max_{t \le n}\log M_t \ge a\} \subseteq \{\max_{t \le n} Z_t \ge a - c|\delta_u| n\}\), and for \(n < n_0\) Doob's \(L^2\) maximal inequality gives \(\mathbb P(\tau \le n) \le n c^2\sigma_u^2/(a - c|\delta_u| n)^2\). The fixed-\(n\) reading \(\{M_n \ge 1/\alpha\}\) is a subset of \(\{\tau \le n\}\), so the bound covers it too. If \(\mathbb P(\tau \le n) \ge 0.8\) then \(a - c|\delta_u| n \le c\sigma_u\sqrt{n/0.8}\); dividing by \(c|\delta_u|\) and using \(n \le n_0\) under the square root, \(n \ge n_0 - (\sigma_u/|\delta_u|)\sqrt{1.25\,n_0}\), and \(\sigma_u/|\delta_u| = \sigma/|\delta|\). The plug-in's first wager is 0, so it places \(n - 1\) bets in \(n\) observations. For the last claim: if \(\lambda > 1/m_0\) or \(\lambda < -1/(1 - m_0)\), the factor \(1 + \lambda(u - m_0)\) is negative at \(u = 0\) or \(u = 1\), which a distribution on \([0,1]\) may put mass on. The bound is increasing in \(c\), so it holds with \(c = 2\) for every admissible wager, giving \(n_0 \ge h\log(1/\alpha)/|\delta|\). \(\square\)
+
+Part 3 uses only \(\log(1+z) \le z\), so it is loose where the second-order term matters (\(\kappa\) not small) and tight where the clip binds hard. It needs i.i.d. observations; a five-task slice, whose tasks are drawn once per path, is i.i.d. only conditionally on the slice, and there the bound is applied per slice and averaged.
+
+### D.2 Check against every power setting
+
+`code/s4_prop2.py` rebuilds each power setting's paired-difference distribution with the same draw functions the tests were run on (100,000 draws; 200 sampled slices for the five-task settings), computes every quantity in Proposition 2, and compares it with the measured betting \(n_{80}\) (`results/prop2_check.json`, per-row table in `results/paper_tables.md`, Section D).
+
+PROP2_TABLE_PLACEHOLDER
 
 ## Appendix E. Sensitivity to the e-process prior
 

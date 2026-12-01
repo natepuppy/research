@@ -16,8 +16,10 @@ Reuses the tests and the `run_setting` driver of s4_extensions.py on:
        * genuine null streams: random disjoint pairing of an agent's seeds with itself.
      Bootstrap pools of the same data are also run to cap 200 for comparability with BBF.
 
-    python code/s4_real_data.py [--quick] [--skip-fresh]
-Writes results/real_data_summary.json.
+    python code/s4_real_data.py [--quick] [--skip-fresh] [--fresh-pool enlarged|original] [--out NAME]
+Writes results/real_data_summary.json (enlarged Breakout pool, the default). The original 30-40-seed
+Breakout pool is kept as a replicate:
+    python code/s4_real_data.py --fresh-pool original --out real_data_summary_pool_original.json
 """
 
 from __future__ import annotations
@@ -39,6 +41,7 @@ from s4_extensions import OUT, run_setting  # noqa: E402
 
 TDMPC2 = PROJECT / "data" / "tdmpc2"
 FRESH = PROJECT / "data" / "fresh" / "fresh_runs.csv"
+FRESH_BREAKOUT = PROJECT / "data" / "fresh" / "fresh_runs_breakout100.csv"
 
 
 # ----------------------------------------------------------------------------
@@ -88,8 +91,13 @@ def aggregate_path(left: pd.DataFrame, right: pd.DataFrame, key: str = "task", n
 # ----------------------------------------------------------------------------
 
 
-def load_fresh() -> pd.DataFrame:
+def load_fresh(pool: str = "enlarged") -> pd.DataFrame:
+    """pool="original": the 480 runs of fresh_runs.csv (Breakout 40/30/30 seeds).
+    pool="enlarged": the same, with Breakout replaced by the 100-seed-per-agent pool of
+    fresh_runs_breakout100.csv (retrained from seed 0 on one machine) when that file exists."""
     frame = pd.read_csv(FRESH)
+    if pool == "enlarged" and FRESH_BREAKOUT.exists():
+        frame = pd.concat([frame[frame["env"] != "breakout"], pd.read_csv(FRESH_BREAKOUT)], ignore_index=True)
     frame = frame[frame["score"].notna()]
     return frame
 
@@ -134,6 +142,8 @@ def main() -> None:
     ap.add_argument("--alpha", type=float, default=0.05)
     ap.add_argument("--prior-sd", type=float, default=1.0)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--fresh-pool", choices=("enlarged", "original"), default="enlarged")
+    ap.add_argument("--out", default="real_data_summary.json")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     alpha, cap = args.alpha, 200
@@ -163,7 +173,7 @@ def main() -> None:
 
         # --- Fresh runs ---
         if not args.skip_fresh and FRESH.exists():
-            fresh = load_fresh()
+            fresh = load_fresh(args.fresh_pool)
             summary_rows = fresh.groupby(["env", "agent"])["score"].agg(["count", "mean", "std"]).reset_index()
             print(summary_rows.to_string(index=False))
             for env in sorted(fresh["env"].unique()):
@@ -180,8 +190,8 @@ def main() -> None:
                     m = min(len(pools[left]), len(pools[right]))
                     settings.append(run_setting(f"fresh_{env}_{left}_vs_{right}_genuine", genuine_pair_path(pools[left], pools[right]), -1.0, 1.0, alpha, m, paths, args.prior_sd, pool, rng))
                     settings.append(run_setting(f"fresh_{env}_{left}_vs_{right}_bootstrap", bootstrap_pair_path(pools[left], pools[right]), -1.0, 1.0, alpha, cap, paths, args.prior_sd, pool, rng))
-    out = OUT / "real_data_summary.json"
-    out.write_text(json.dumps({"alpha": alpha, "cap": cap, "prior_sd": args.prior_sd, "settings": settings}, indent=1))
+    out = OUT / args.out
+    out.write_text(json.dumps({"alpha": alpha, "cap": cap, "prior_sd": args.prior_sd, "fresh_pool": args.fresh_pool, "settings": settings}, indent=1))
     print(f"wrote {out}  total {time.time() - t0:.0f}s")
 
 
