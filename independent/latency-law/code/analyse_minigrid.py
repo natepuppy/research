@@ -153,7 +153,7 @@ def main():
         lines += out
     (RES / "analysis.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
-    figure({t: v for t, v in results.items() if not t.startswith("diag")})
+    figure({t: v for t, v in results.items() if not (t.startswith("diag") or t.endswith(("_mgreward", "_warm")))})
 
 
 if __name__ == "__main__":

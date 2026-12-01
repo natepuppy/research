@@ -104,5 +104,20 @@ Source: `results/minigrid/analysis.txt` (written by `python code/analyse_minigri
 | 8×8 MiniGrid reward: post hoc | a 0.832, b 2.25, c 9333, R² 0.951 | `cpu8_mgreward` post hoc |
 | 8×8 MiniGrid reward: greedy before path front | 20 of 26 runs | `cpu8_mgreward` |
 | wall time 8×8 binary / MiniGrid reward | 475 s / 386 s, 4 processes | `<tag>/config.txt` |
+| 10×10: path front vs law | slope 1.129, intercept 15177, R² 0.935, 27/27 runs reached the start | `cpu10` `path_post`; `results/tables.md` size table |
+| 10×10: post hoc | a 0.957, b 2.92, c 11986, R² 0.971 | `cpu10` post hoc |
+| 10×10: greedy vs law | slope 2.420, R² 0.930; before path front in 15/24 runs | `cpu10` |
+| 10×10: goal-adjacent Q within 0.005 of start Q | 51/4417 evaluations | `cpu10` diagnostics line |
+| 12×12: path front vs law | slope 1.244, intercept 22686, R² 0.934; 20/27 runs reached the start | `cpu12` `path_post` |
+| 12×12: post hoc | a 1.068, b 3.81, c 18597, R² 0.964 | `cpu12` post hoc |
+| 12×12: greedy vs law | slope 0.794, R² 0.285; before path front in 12/17 runs | `cpu12` |
+| 12×12: failures | 7 runs, all seed 7001, all with first reward after warm-up; 18/18 runs with first reward during warm-up arrived, 2/9 others | `cpu12` warm-up line; `cpu12/runs.csv` |
+| 8–12 rooms: runs with reward during warm-up that reached the start | 72/72 (27 + 27 + 18) | warm-up lines of `cpu8`, `cpu10`, `cpu12` |
+| 16×16: path front reached the start | 0/27 runs; front moved at all in 8/27; max 0.195 hops per sync; K = 4000, n = 1 final path fronts 12, 10, 7 | `cpu16` |
+| 16×16, K = 250 diagnostics (scaled grid) | goal-adjacent Q within 0.005 of start Q in 773/776 evaluations; final max Q at distance 1 median 0.283 | `diag16` |
+| 16×16, K = 250 diagnostics (one-hot cells) | 776/776; final max Q at distance 1 median 0.300 | `diag16_onehot` |
+| 16×16, warm-up 20,000, K ∈ {250, 1000} | 0/12 reached the start; front moved in 2/12; 2271/2640 evaluations within 0.005 | `cpu16_warm` |
+| wall times 10×10 / 12×12 / 16×16 / 16×16 warm-up | 802 s / 1267 s / 2742 s / 794 s; diag16 215 s, diag16_onehot 513 s | `<tag>/config.txt` |
+| CPU speed per process | 10×10 2.5 ms/update, 16×16 4.1 ms/update (median over runs) | `seconds / updates` in `cpu10/runs.csv`, `cpu16/runs.csv` |
 
 Commands are in each `results/minigrid/<tag>/config.txt`.

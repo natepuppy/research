@@ -33,6 +33,7 @@
 | 10×10 (cpu10) | 15 | 27 | 27/27 | 1.13·law + 15,177 | 0.93 | 0.96·law + 2.92·K + 11,986 |
 | 12×12 (cpu12) | 19 | 27 | 20/27 | 1.24·law + 22,686 | 0.93 | 1.07·law + 3.81·K + 18,597 |
 | 16×16 (cpu16) | 27 | 27 | 0/27 | no cell arrived | – | – |
+| 16×16 (cpu16_warm) | 27 | 12 | 0/12 | no cell arrived | – | – |
 
 ## MiniGrid cpu8: median updates after the first reward (runs arrived)
 
@@ -103,3 +104,14 @@
 | 4000 | 1 | 104,000 | not reached (0/3) | not reached (0/3) | not reached (0/3) | 21,013 (3/3) |
 | 4000 | 3 | 32,000 | not reached (0/3) | not reached (0/3) | not reached (0/3) | not reached (0/3) |
 | 4000 | 10 | 8,000 | not reached (0/3) | not reached (0/3) | not reached (0/3) | not reached (1/3) |
+
+## MiniGrid cpu16_warm: median updates after the first reward (runs arrived)
+
+| K | n | law | path front | start state | all-state front | greedy success |
+|---:|---:|---:|---:|---:|---:|---:|
+| 250 | 1 | 6,500 | not reached (0/2) | not reached (0/2) | not reached (0/2) | not reached (0/2) |
+| 250 | 3 | 2,000 | not reached (0/2) | not reached (0/2) | not reached (0/2) | not reached (0/2) |
+| 250 | 10 | 500 | not reached (0/2) | not reached (0/2) | not reached (0/2) | not reached (0/2) |
+| 1000 | 1 | 26,000 | not reached (0/2) | not reached (0/2) | not reached (0/2) | not reached (0/2) |
+| 1000 | 3 | 8,000 | not reached (0/2) | not reached (0/2) | not reached (0/2) | not reached (0/2) |
+| 1000 | 10 | 2,000 | not reached (0/2) | not reached (0/2) | not reached (0/2) | not reached (0/2) |

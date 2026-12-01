@@ -9,7 +9,7 @@
 - Tabular pilots (component folders below): the three laws, R² 0.97–0.999.
 - Online one-hot DQN corridor: RTX 3080 run (`results/gpu/`, L = 40, 4 seeds) and a CPU extension (`results/dqn_cpu/`, L = 40 and 80, 8 seeds). Hops per sync are close to one at both lengths.
 - Neural actor-critic with GAE on a fork task, D up to 128 (`results/gae_neural/`). The (1 − λ) term holds for the value front with a slope near 1 for a strong critic and near 1.9 for CleanRL's default critic budget. The policy decision follows the value with a lag. The paper states the GAE law at that strength.
-- MiniGrid-Empty-8x8 DQN, K × n grid on CPU (`results/minigrid/`). The value front along the path follows the hard-target law with slope near 1 on top of a fixed cost; greedy success does not follow it. The 16×16 room is run at reduced scale on CPU and at full scale on the 3080 (below).
+- MiniGrid-Empty DQN, K × n grid on CPU at 8×8, 10×10, 12×12 and 16×16 (`results/minigrid/`). Up to 12×12 the value front along the path follows the hard-target law with slope 1.05–1.24 on top of a fixed cost that grows with the room; greedy success does not follow it. At 16×16 the network never separated the states within 2·law + 40,000 updates and no front reached the start, so the law could not be read there. The 3080 run below raises that budget.
 
 Not run: MinAtar, MuJoCo, long-horizon PPO on a standard benchmark.
 
@@ -58,12 +58,17 @@ python code/gae_neural.py --tag strong --Ds 32,64,128 --lams 0.5,0.8,0.9,0.95,0.
 python code/analyse_gae_neural.py
 python code/minigrid_dqn.py --tag cpu8 --size 8 --seeds 3 --procs 4                    # 475 s
 python code/minigrid_dqn.py --tag cpu8_mgreward --size 8 --seeds 3 --reward minigrid --procs 4  # 386 s
-python code/minigrid_dqn.py --tag cpu16 --size 16 --seeds 3 --procs 4                  # see results/minigrid/cpu16/config.txt
-python code/analyse_minigrid.py cpu8 cpu8_mgreward cpu16
+python code/minigrid_dqn.py --tag cpu10 --size 10 --seeds 3 --procs 4                  # 802 s
+python code/minigrid_dqn.py --tag cpu12 --size 12 --seeds 3 --procs 4                  # 1267 s
+python code/minigrid_dqn.py --tag cpu16 --size 16 --seeds 3 --procs 4                  # 2742 s
+python code/minigrid_dqn.py --tag cpu16_warm --size 16 --Ks 250,1000 --seeds 2 --warmup 20000 --procs 4   # 794 s
+python code/minigrid_dqn.py --tag diag16 --size 16 --Ks 250 --ns 1,3 --seeds 2 --procs 4                 # 215 s
+python code/minigrid_dqn.py --tag diag16_onehot --size 16 --Ks 250 --ns 1,3 --seeds 2 --obs onehot --procs 4   # 513 s
+python code/analyse_minigrid.py cpu8 cpu8_mgreward cpu10 cpu12 cpu16 cpu16_warm diag16 diag16_onehot
 python code/make_tables.py
 ```
 
-`results/minigrid/cpu8_mgreward/` was produced under the tag `cpu8` before the `--reward` flag existed; its `config.txt` records this.
+`results/minigrid/cpu8_mgreward/` was produced under the tag `cpu8` before the `--reward` flag existed; its `config.txt` records this. `cpu8` and `cpu16` predate the per-evaluation Q diagnostics column in `fronts.csv`; the later runs have it.
 
 ## GPU runs to do on the 3080
 
@@ -71,27 +76,28 @@ All commands are in `code/gpu_runs.sh`; run it from this folder.
 
 **Versions.** `code/minigrid_dqn.py` uses only PyTorch APIs available in 1.8 (no `torch.compile`, no `torch.func`, no `inference_mode`). It was tested here with torch 2.x CPU, minigrid 3.2.0 and gymnasium 1.4.0. On Python 3.8 with PyTorch 1.8 + CUDA 11.1, install `minigrid==2.3.1 gymnasium==0.29.1`. The script asserts that its own state encoding matches `FullyObsWrapper`'s observation at start-up, so a version difference that changes observations fails at once rather than silently. With `--device cuda` it uses a spawn process pool; 4 processes share the GPU.
 
-**Run 1 — MiniGrid-Empty-16x16, binary reward, 10 seeds (main).**
+**Run 1 — MiniGrid-Empty-16x16, binary reward, 5 seeds, larger budget (main).**
 
 ```bash
-python code/minigrid_dqn.py --tag gpu16 --size 16 --seeds 10 --device cuda --procs 4
+python code/minigrid_dqn.py --tag gpu16 --size 16 --seeds 5 --slack 300000 --device cuda --procs 4
 ```
 
-K ∈ {250, 1000, 4000} × n ∈ {1, 3, 10}, seeds 7000–7009, 90 runs. Fills the 16×16 row of Table 6 and the 16×16 paragraph of Section 7.4, and the MiniGrid sentence of the abstract and Section 12 (which now say 16×16 is reduced-scale only). Expected runtime: GPU_RUNTIME_PLACEHOLDER
+K ∈ {250, 1000, 4000} × n ∈ {1, 3, 10}, seeds 7000–7004, 45 runs, update cap 2·law + 300,000 (the CPU run used + 40,000 and no run's value reached the start). It decides the 16×16 row of Table 7 and the 16×16 paragraph of Section 7.4, and the 16×16 sentences of the abstract, Section 10 (DQN-style), Section 12 and Section 13. If fronts form, report their fit on the law; if not, the paper's statement that the law could not be read at 16×16 stands with 7.5 times the slack. Expected runtime: at most 15.4 M updates in total if every run hits its cap. On this machine's CPU a 16×16 update costs 4.1 ms per process, so the upper bound is about 4.4 h with 4 processes at CPU speed. Runs stop early once all four measurements arrive. GPU speed per update was not measured here (no GPU).
 
-**Run 2 — same grid, MiniGrid's own reward, 5 seeds.**
+**Run 2 — 10×10 and 12×12 at 10 seeds.**
 
 ```bash
-python code/minigrid_dqn.py --tag gpu16_mgreward --size 16 --seeds 5 --reward minigrid --device cuda --procs 4
+python code/minigrid_dqn.py --tag gpu10 --size 10 --seeds 10 --device cuda --procs 4
+python code/minigrid_dqn.py --tag gpu12 --size 12 --seeds 10 --device cuda --procs 4
 ```
 
-45 runs. Fills the reward-variant sentence of Section 7.4. On CPU this reward stalled the 16×16 path front well short of the start; this run says whether that holds with more seeds. Expected runtime: about half of Run 1, plus runs that hit the update cap.
+Seeds 7000–7009, 90 runs each. Fills the 10×10 and 12×12 rows of Table 7 with more seeds and tests whether the slope really rises with room size (1.13 and 1.24 at 3 seeds) and how often 12×12 fails (7 of 27 runs at 3 seeds). Expected runtime: the 3-seed CPU runs took 802 s and 1,267 s on 4 processes, so roughly 45 min and 70 min at CPU speed.
 
 **Then** (CPU, seconds):
 
 ```bash
-python code/analyse_minigrid.py cpu8 cpu16 gpu16 gpu16_mgreward
+python code/analyse_minigrid.py cpu8 cpu10 cpu12 cpu16 gpu10 gpu12 gpu16
 python code/make_tables.py
 ```
 
-Copy the new numbers from `results/minigrid/analysis.txt` and `results/tables.md` into Section 7.4 and `results/ledger.md`.
+`make_tables.py` adds the gpu rows to the room-size table when their results exist. Copy the new numbers from `results/minigrid/analysis.txt` and `results/tables.md` into Section 7.4 (Table 7) and `results/ledger.md`.
