@@ -9,7 +9,7 @@ which depends on the step count, which the observation does not contain. Truncat
 bootstraps.
 
 Learner: DQN, MLP 2x256 on the flattened grid scaled by 1/10, Adam, Huber loss, batch 32, replay
-100,000, one gradient update per environment step after 1,000 warm-up steps, epsilon linear from
+100,000, one gradient update per environment step after --warmup (default 1,000) uniform-random steps, epsilon linear from
 1 to 0.1 over the first 10,000 updates, uncorrected n-step returns, hard target every K updates.
 
 Clock: gradient updates. Measured per run:
@@ -254,7 +254,7 @@ def run(cfg):
             obs, _ = env.reset()
         else:
             obs = o2
-        if steps < 1000:
+        if steps < cfg.get("warmup", 1000):
             continue
         o_b, a_b, r_b, o2_b, d_b = buf.sample(32, rng)
         with torch.no_grad():
@@ -284,7 +284,7 @@ def run(cfg):
                 break
     cap = lambda t: t if t > 0 else max_u
     row = dict(size=size, D=D, K=K, n=n, seed=seed, lr=cfg["lr"], reward="binary" if binary else "minigrid",
-               obs=cfg.get("obs", "scaled"),
+               obs=cfg.get("obs", "scaled"), warmup=cfg.get("warmup", 1000),
                law=(math.ceil(D / n) - 1) * K, t_disc=t_disc,
                t_greedy=cap(t_greedy), t_front=cap(t_front), t_path=cap(t_path), t_start=cap(t_start),
                greedy_hit=int(t_greedy > 0), front_hit=int(t_front > 0), path_hit=int(t_path > 0),
@@ -309,6 +309,7 @@ def main():
     ap.add_argument("--reward", default="binary", choices=["binary", "minigrid"])
     ap.add_argument("--obs", default="scaled", choices=["scaled", "onehot"],
                     help="scaled: grid codes / 10; onehot: one-hot object per cell plus one-hot heading")
+    ap.add_argument("--warmup", type=int, default=1000, help="uniform-random environment steps before the first update")
     ap.add_argument("--eval-every", type=int, default=250)
     ap.add_argument("--slack", type=int, default=40_000, help="max updates = 2 * law + slack")
     ap.add_argument("--device", default="cuda", help="falls back to cpu when CUDA is unavailable")
@@ -323,7 +324,7 @@ def main():
     for K, n, sd in itertools.product([int(x) for x in args.Ks.split(",")], [int(x) for x in args.ns.split(",")],
                                       range(args.seeds)):
         law = (math.ceil(D / n) - 1) * K
-        cfgs.append(dict(size=args.size, K=K, n=n, seed=args.seed_base + sd, lr=args.lr, reward=args.reward, obs=args.obs,
+        cfgs.append(dict(size=args.size, K=K, n=n, seed=args.seed_base + sd, lr=args.lr, reward=args.reward, obs=args.obs, warmup=args.warmup,
                          max_updates=2 * law + args.slack, eval_every=args.eval_every, device=args.device))
     cfgs.sort(key=lambda c: -c["max_updates"])
     out = OUT / args.tag

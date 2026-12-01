@@ -84,6 +84,10 @@ def analyse(tag):
         out.append("cells with law >= 20000, ratio of median post-discovery time to law: "
                    + "; ".join(f"K={s['K']} n={s['n']}: path {s['path_post'] / s['law']:.2f}, start {s['start_post'] / s['law']:.2f}, "
                                f"greedy {s['greedy_post'] / s['law']:.2f}" for s in big))
+    early_d = [r for r in rows if r["t_disc"] == 0]
+    late_d = [r for r in rows if r["t_disc"] != 0]
+    out.append(f"path front reached the start in {sum(r['path_hit'] for r in early_d)}/{len(early_d)} runs whose first reward "
+               f"came during warm-up and {sum(r['path_hit'] for r in late_d)}/{len(late_d)} of the others")
     miss = [r for r in rows if not r["path_hit"]]
     if miss:
         rate = [r["final_path_front"] / r["n"] / ((r["updates"] - max(r["t_disc"], 0)) / r["K"]) for r in miss]
