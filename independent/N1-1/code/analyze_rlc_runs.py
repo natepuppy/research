@@ -23,7 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from analyze_deep_envs import col, finite, onset_index
+from analyze_deep_envs import col, finite, onset_index, pre_divergence
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
@@ -64,7 +64,28 @@ def common(rs: list[dict], product_key: str = "lr_times_sharpness") -> dict:
             last_vals.append(float(lv[-1]))
     measurable = [r for r in rs if len(finite(col(r, "lam_max_S")))]
     per_run_med = [float(np.nanmedian(col(r, product_key))) for r in measurable]
+    pre = [p for p in (pre_divergence(r, product_key) for r in div) if p is not None]
+    pre_raw = [p for p in (pre_divergence(r) for r in div) if p is not None]
+    # whole finite trace before divergence (for runs that die before the 1,000-step window has data)
+    trace_prod, trace_growth = [], []
+    for r in div:
+        q, v = col(r, "q_abs"), col(r, product_key)
+        ok = np.isfinite(q) & (q < 1e4) & np.isfinite(v)
+        if ok.sum() >= 2:
+            trace_prod.append(float(np.median(v[ok][:-1])))
+            trace_growth.append(float(q[ok][-1] / max(q[ok][0], 1e-6)))
     return {
+        "trace_product_excl_last_median": _med(trace_prod),
+        "trace_product_excl_last_range": _rng(trace_prod),
+        "trace_growth_median": _med(trace_growth),
+        "trace_growth_range": _rng(trace_growth),
+        "pre_div_product": [p["product"] for p in pre],
+        "pre_div_product_median": _med([p["product"] for p in pre]),
+        "pre_div_product_range": _rng([p["product"] for p in pre]),
+        "pre_div_raw_lr_sharp_median": _med([p["product"] for p in pre_raw]),
+        "pre_div_growth": [p["growth"] for p in pre],
+        "pre_div_growth_median": _med([p["growth"] for p in pre]),
+        "pre_div_growth_range": _rng([p["growth"] for p in pre]),
         "n": len(rs),
         "seeds": sorted(r["seed"] for r in rs),
         "diverged": len(div),
@@ -130,7 +151,7 @@ def main() -> None:
         summary["long"].append(s)
         print(f"LONG {env:12s} lr {lr:g}: div {s['diverged']}/{s['n']} |Q| fin {s['q_final_median']:.1f} {s['q_final_range']} max {s['q_max_range']} "
               f"lr*sh run med {s['product_run_median']:.2f} {s['product_per_run_median_range']} 2nd half {s['lr_sharp_second_half_median']:.2f} "
-              f"frac>2 {s['frac_measurements_above_2_median']:.2f} lam>0 {s['lam_pos_runs']}/{s['n_measurable']} ret {s['final_return_median']:.0f}")
+              f"frac>2 {s['frac_measurements_above_2_median']:.2f} lam>0 {s['lam_pos_runs']}/{s['n_measurable']} ret {s['final_return_median']:.0f} div_at {s['diverged_at']} pre {s['pre_div_product_range']} growth {s['pre_div_growth_range']}")
     long_groups = groups
 
     groups = collections.defaultdict(list)
@@ -141,7 +162,7 @@ def main() -> None:
         summary["adam"].append(s)
         print(f"ADAM {env:14s} lr {lr:g} tau {tau:g}: div {s['diverged']}/{s['n']} onset {s['growth_onset_step_median']} div_at {s['diverged_at'][:3]}.. "
               f"lr*P-sharp@onset {s['product_at_onset_median']} {s['product_at_onset_range']} raw {s['raw_lr_sharp_at_onset_median']} "
-              f"run med {s['product_run_median']} {s['product_per_run_median_range']} |Q| {s['q_final_median']} ret {s['final_return_median']} lam>0 {s['lam_pos_runs']}/{s['n_measurable']}")
+              f"run med {s['product_run_median']} {s['product_per_run_median_range']} |Q| {s['q_final_median']} ret {s['final_return_median']} lam>0 {s['lam_pos_runs']}/{s['n_measurable']} | pre-div {s['pre_div_product_median']} {s['pre_div_product_range']} raw {s['pre_div_raw_lr_sharp_median']} growth {s['pre_div_growth_median']} {s['pre_div_growth_range']}")
     adam_groups = groups
 
     groups = collections.defaultdict(list)
@@ -151,7 +172,7 @@ def main() -> None:
         s = {"env": env, "lr": lr, "measure_every": 10, **common(rs)}
         summary["fine"].append(s)
         print(f"FINE {env:14s} lr {lr:g}: div {s['diverged']}/{s['n']} at {s['diverged_at'][:5]} onset step {s['growth_onset_step_median']} "
-              f"lr*sh@onset {s['product_at_onset_median']} {s['product_at_onset_range']} last {s['product_last_finite_median']} lam>0 {s['lam_pos_runs']}/{s['n_measurable']}")
+              f"lr*sh@onset {s['product_at_onset_median']} {s['product_at_onset_range']} last {s['product_last_finite_median']} pre-div {s['pre_div_product_median']} {s['pre_div_product_range']} growth {s['pre_div_growth_median']} {s['pre_div_growth_range']} lam>0 {s['lam_pos_runs']}/{s['n_measurable']}")
     (RES / "rlc_runs_summary.json").write_text(json.dumps(summary, indent=1))
 
     FIG.mkdir(parents=True, exist_ok=True)
@@ -180,17 +201,17 @@ def main() -> None:
         for r in rs:
             jit = 0.03 * np.random.default_rng(r["seed"]).normal()
             if r.get("diverged_at") is not None:
-                i = onset_index(r)
-                if i is None:
+                p = pre_divergence(r, "lr_times_precond_sharpness")
+                if p is None:
                     continue
-                ax.scatter(x + jit, max(col(r, "lr_times_precond_sharpness")[i], 1e-4), c="tab:red", s=12)
+                ax.scatter(x + jit, max(p["product"], 1e-4), c="tab:red", s=12)
             else:
                 ax.scatter(x + jit, max(np.nanmedian(col(r, "lr_times_precond_sharpness")), 1e-4), c="tab:gray", s=12)
     ax.axhline(ADAM_THRESHOLD, ls="--", c="k", lw=1)
     ax.set_yscale("log")
     ax.set_xticks([i + d * 0.25 for i in range(3) for d in (-1, 0, 1)])
     ax.set_xticklabels([f"{e[:5]}\n{lr:g}" for e in envs for lr in lrs], fontsize=6)
-    ax.set_title("Adam, no target: lr × preconditioned sharpness\nred = at growth onset, gray = run median; dashed = 38", fontsize=8)
+    ax.set_title("Adam, no target: lr × preconditioned sharpness\nred = 1,000 steps before divergence, gray = run median; dashed = 38", fontsize=8)
     ax = axes[3]
     for env, c in zip(envs, ("tab:green", "tab:purple", "tab:brown")):
         xs, ys = [], []

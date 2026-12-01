@@ -131,19 +131,26 @@ def diagnostic_run(
     eps_decay: int | None = None,
     adam_betas: tuple[float, float] = (0.9, 0.999),
     adam_eps: float = 1e-8,
+    device: str = "cpu",
+    arch: str = "mlp",
 ) -> dict:
     """optimizer "adam" logs, besides the raw sharpness, the preconditioned sharpness: the top eigenvalue
     of P^-1/2 sym(Dg) P^-1/2 with P = diag(sqrt(v_hat) + eps) the current Adam denominator.
-    eps_decay: steps over which epsilon-greedy anneals 1.0 -> 0.05 (default steps / 2)."""
+    eps_decay: steps over which epsilon-greedy anneals 1.0 -> 0.05 (default steps / 2).
+    arch "minatar_cnn" is the MinAtar reference network (conv 16x3x3, FC 128); device "cuda" for GPU runs."""
     import torch
 
-    from lib.nets import FuncMLP
+    from lib.nets import FuncMinAtarCNN, FuncMLP
 
     torch.set_num_threads(1)
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     env = make_env(env_name, seed)
-    net = FuncMLP([env.obs_dim, hidden, hidden, env.n_actions], torch.device("cpu"), seed=seed)
+    dev = torch.device(device)
+    if arch == "minatar_cnn":
+        net = FuncMinAtarCNN(env.env.state_shape(), env.n_actions, dev, seed=seed)
+    else:
+        net = FuncMLP([env.obs_dim, hidden, hidden, env.n_actions], dev, seed=seed)
     theta = net.theta.detach().clone()
     target = theta.clone()
     cap = 20000
@@ -155,23 +162,23 @@ def diagnostic_run(
     n, ptr = 0, 0
     s = env.reset(rng)
     ep_ret, returns = 0.0, []
-    modes = [torch.randn(theta.numel()) for _ in range(max(damp_k, 1))]
+    modes = [torch.randn(theta.numel(), device=dev) for _ in range(max(damp_k, 1))]
     lams = [0.0] * max(damp_k, 1)
-    sigma_vec = torch.randn(theta.numel())
+    sigma_vec = torch.randn(theta.numel(), device=dev)
     log = []
     diverged_at = None
     decay = 0.5 * steps if eps_decay is None else float(eps_decay)
-    adam_m = torch.zeros(theta.numel())
-    adam_v = torch.zeros(theta.numel())
+    adam_m = torch.zeros(theta.numel(), device=dev)
+    adam_v = torch.zeros(theta.numel(), device=dev)
     n_updates = 0
 
     def make_batch(idx):
         return (
-            torch.tensor(buf_s[idx]),
-            torch.tensor(buf_a[idx]),
-            torch.tensor(buf_r[idx]),
-            torch.tensor(buf_sp[idx]),
-            torch.tensor(buf_d[idx]),
+            torch.tensor(buf_s[idx], device=dev),
+            torch.tensor(buf_a[idx], device=dev),
+            torch.tensor(buf_r[idx], device=dev),
+            torch.tensor(buf_sp[idx], device=dev),
+            torch.tensor(buf_d[idx], device=dev),
         )
 
     for t in range(steps):
@@ -180,7 +187,7 @@ def diagnostic_run(
             a = int(rng.integers(0, env.n_actions))
         else:
             with torch.no_grad():
-                q = net.forward(theta, torch.tensor(s, dtype=torch.float32)[None])
+                q = net.forward(theta, torch.tensor(s, dtype=torch.float32, device=dev)[None])
             a = int(q.argmax().item())
         sp, r, done, trunc = env.step(a)
         ep_ret += r
@@ -231,7 +238,7 @@ def diagnostic_run(
                 q_abs = float(net.forward(theta, batch[0]).abs().mean())
             big = make_batch(rng.integers(0, n, size=256))
             apply_big = n1._cartpole_apply_factory(net, theta, big, gamma)
-            _, lam_list, _ = n1.unstable_modes_from_loss_jacobian(apply_big, theta.numel(), 1, iters=10)
+            _, lam_list, _ = n1.unstable_modes_from_loss_jacobian(apply_big, theta.numel(), 1, iters=10, device=dev)
             sharpness = n1.unstable_modes_from_loss_jacobian.last_sharpness
             cf = n1._cartpole_curl_fraction(net, theta, big, gamma)
             bad = (not np.isfinite(q_abs)) or q_abs > 1e4 or not torch.isfinite(theta).all()
@@ -249,7 +256,7 @@ def diagnostic_run(
             if optimizer == "adam" and n_updates > 0:
                 inv_sqrt_p = denom.rsqrt()
                 if bool(torch.isfinite(inv_sqrt_p).all()) and not bad:
-                    n1.unstable_modes_from_loss_jacobian(lambda v: inv_sqrt_p * apply_big(inv_sqrt_p * v), theta.numel(), 0, iters=10)
+                    n1.unstable_modes_from_loss_jacobian(lambda v: inv_sqrt_p * apply_big(inv_sqrt_p * v), theta.numel(), 0, iters=10, device=dev)
                     pre = n1.unstable_modes_from_loss_jacobian.last_sharpness
                 else:
                     pre = float("nan")
@@ -269,6 +276,7 @@ def diagnostic_run(
         "damp_k": damp_k,
         "gamma": gamma,
         "optimizer": optimizer,
+        "arch": arch,
         "steps": steps,
         "diverged_at": diverged_at,
         "log": log,

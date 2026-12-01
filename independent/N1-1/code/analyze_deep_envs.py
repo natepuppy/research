@@ -58,6 +58,29 @@ def onset_index(r: dict) -> int | None:
     return int(idx[0]) if idx.size else None
 
 
+def pre_divergence(r: dict, key: str = "lr_times_sharpness", window: int = 1000, tail: int = 100) -> dict | None:
+    """For a diverged run: median of `key` over finite measurements with step in [T - window, T - tail),
+    and the |Q| growth factor q(T - tail) / q(T - window) (nearest measurements at or before those steps,
+    the first measurement if T - window precedes it). T = divergence step. Excluding the last `tail` steps
+    removes the terminal blow-up, which looks alike under both mechanisms; both numbers are stable under a
+    change of measurement interval from 100 to 10 steps, unlike the earlier growth-onset rule."""
+    if r.get("diverged_at") is None:
+        return None
+    t_div = r["diverged_at"]
+    st, q, v = col(r, "step"), col(r, "q_abs"), col(r, key)
+    sel = (st >= t_div - window) & (st < t_div - tail) & np.isfinite(v)
+    if not sel.any():
+        sel = (st < t_div - tail) & np.isfinite(v)
+    if not sel.any():
+        return None
+
+    def q_at(s):
+        idx = np.flatnonzero((st <= s) & np.isfinite(q))
+        return float(q[idx[-1]]) if idx.size else float(q[np.isfinite(q)][0])
+
+    return {"product": float(np.median(v[sel])), "growth": q_at(t_div - tail) / max(q_at(t_div - window), 1e-6)}
+
+
 def group_stats(rs: list[dict]) -> dict:
     out: dict = {"n": len(rs)}
     div = [r for r in rs if r.get("diverged_at") is not None]
@@ -98,6 +121,13 @@ def group_stats(rs: list[dict]) -> dict:
         last_ls.append(float(finite(ls)[-1]) if len(finite(ls)) else float("nan"))
     out["lr_sharp_at_growth_onset"] = onset_ls
     out["lr_sharp_last_finite"] = last_ls
+    pre = [p for p in (pre_divergence(r) for r in div) if p is not None]
+    out["pre_div_product"] = [p["product"] for p in pre]
+    out["pre_div_growth"] = [p["growth"] for p in pre]
+    out["pre_div_product_median"] = float(np.median(out["pre_div_product"])) if pre else None
+    out["pre_div_product_range"] = [float(min(out["pre_div_product"])), float(max(out["pre_div_product"]))] if pre else None
+    out["pre_div_growth_median"] = float(np.median(out["pre_div_growth"])) if pre else None
+    out["pre_div_growth_range"] = [float(min(out["pre_div_growth"])), float(max(out["pre_div_growth"]))] if pre else None
     return out
 
 
@@ -119,6 +149,8 @@ def main() -> None:
             f" | lr*sh med {s['lr_sharp_median_over_runs']:.3f}"
             f" | at growth onset {np.median(onset) if onset else float('nan'):.2f} [{min(onset) if onset else float('nan'):.2f},{max(onset) if onset else float('nan'):.2f}]"
             f" | last finite {np.median(last) if last else float('nan'):.2f}"
+            f" | pre-div {s['pre_div_product_median'] if s['pre_div_product_median'] is None else round(s['pre_div_product_median'], 3)} {s['pre_div_product_range']}"
+            f" growth {s['pre_div_growth_median'] if s['pre_div_growth_median'] is None else round(s['pre_div_growth_median'], 2)}"
             f" | lam>0 {s['lam_pos_runs']}/{s['n']} | ret {s['final_return_median']:.1f}"
         )
     totals = {
@@ -135,28 +167,28 @@ def main() -> None:
     # Figure: per environment, lr x sharpness at growth onset (diverging, no-target, k=0 runs) and the
     # full distribution of lr x sharpness in non-diverging no-target runs, against the threshold 2.
     FIG.mkdir(parents=True, exist_ok=True)
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))
+    fig, axes = plt.subplots(1, 3, figsize=(16, 4.0))
     envs = ["cartpole", "acrobot", "mountaincar", "breakout", "space_invaders"]
+    env_colors = dict(zip(envs, ("tab:green", "tab:blue", "tab:orange", "tab:purple", "tab:brown")))
     ax = axes[0]
     xs, ys, cs = [], [], []
+    plane = collections.defaultdict(list)
     for i, env in enumerate(envs):
         for key, rs in groups.items():
             if key[0] != env or key[2] != 1.0 or key[3] != 0.99 or key[4] != 0:
                 continue
             for r in rs:
-                q = col(r, "q_abs")
-                ls = col(r, "lr_times_sharpness")
-                ok = np.isfinite(q)
-                if not ok.any():
+                if not np.isfinite(col(r, "q_abs")).any():
                     continue
                 diverged = r.get("diverged_at") is not None
                 if diverged:
-                    idx = np.flatnonzero(ok & (q > 3 * max(q[ok][0], 1e-3)))
-                    if not idx.size:
+                    p = pre_divergence(r)
+                    if p is None:
                         continue
-                    val = ls[idx[0]]
+                    val = p["product"]
+                    plane[(env, key[1])].append((p["product"], p["growth"]))
                 else:
-                    val = np.nanmedian(ls)
+                    val = np.nanmedian(col(r, "lr_times_sharpness"))
                 xs.append(i + (0.15 if diverged else -0.15) + 0.04 * np.random.default_rng(r["seed"]).normal())
                 ys.append(max(val, 1e-4))
                 cs.append("tab:red" if diverged else "tab:gray")
@@ -166,8 +198,22 @@ def main() -> None:
     ax.set_xticks(range(len(envs)))
     ax.set_xticklabels(["CartPole", "Acrobot", "MountainCar", "Breakout", "SpaceInv."], fontsize=8)
     ax.set_ylabel("lr × sharpness")
-    ax.set_title("no target net, γ=0.99: red = at growth onset (diverging)\ngray = median over run (stable); dashed = 2", fontsize=8)
+    ax.set_title("SGD, no target, γ=0.99. red: median over the 1,000 steps before divergence\n(last 100 excluded); gray: run median of stable runs; dashed = 2", fontsize=8)
     ax = axes[1]
+    for (env, lr), pts in sorted(plane.items()):
+        lrs_env = sorted({k[1] for k in plane if k[0] == env})
+        mk = "o^s"[lrs_env.index(lr)]
+        p = np.array(pts)
+        ax.scatter(p[:, 0], p[:, 1], c=env_colors[env], marker=mk, s=16, alpha=0.75, label=f"{env} lr {lr:g}")
+    ax.axvline(2.0, ls="--", c="k", lw=1)
+    ax.axhline(1.0, ls=":", c="k", lw=1)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlabel("pre-divergence lr × sharpness")
+    ax.set_ylabel("|Q| growth over the same window")
+    ax.set_title("diverging runs: outward field (low product, sustained growth)\nvs overshoot (product near 2, no growth until the blow-up)", fontsize=8)
+    ax.legend(fontsize=6)
+    ax = axes[2]
     labels, divs, qs = [], [], []
     for env in envs:
         for key, rs in sorted(groups.items()):

@@ -13,8 +13,11 @@ Parts:
          and a Polyak target (tau 0.005) at lr 1e-3; seeds 0-9, 10,000 steps -> results/adam_runs.json
   fine   Growth-onset measurement every 10 steps instead of 100: Space Invaders lr 3e-2 seeds 0-19, Breakout
          lr 3e-2 seeds 0-9 (no target, SGD) -> results/fine_onset_runs.json
+  adam_long  Adam, no target, lr 1e-3 and 3e-4, CartPole / Breakout / Space Invaders, seeds 0-9, 100,000 steps
+         (epsilon over the first 5,000), measurement every 500 steps -> results/adam_long_runs.json
 
     python code/n1_rlc_runs.py --parts long,seeds,adam,fine --workers 4
+    python code/n1_rlc_runs.py --parts adam_long --workers 4
 
 Each output file is rewritten after every finished run, so an interrupted sweep keeps what it has;
 --resume skips runs already present.
@@ -43,6 +46,7 @@ OUT_FILES = {
     "deep_extra": RES / "deep_envs_runs_extra.json",
     "adam": RES / "adam_runs.json",
     "fine": RES / "fine_onset_runs.json",
+    "adam_long": RES / "adam_long_runs.json",
 }
 MINATAR = ("breakout", "space_invaders")
 
@@ -74,6 +78,11 @@ def build_jobs(parts: list[str]) -> list[tuple[str, str, dict]]:
             for lr, tau in ((1e-3, 1.0), (3e-4, 1.0), (1e-4, 1.0), (1e-3, 0.005)):
                 for seed in range(10):
                     jobs.append(("adam", "deep", dict(env_name=env, seed=seed, lr=lr, tau=tau, damp_k=0, gamma=0.99, steps=10_000, optimizer="adam")))
+    if "adam_long" in parts:
+        for env in ("cartpole", "breakout", "space_invaders"):
+            for lr in (1e-3, 3e-4):
+                for seed in range(10):
+                    jobs.append(("adam_long", "deep", dict(env_name=env, seed=seed, lr=lr, tau=1.0, damp_k=0, gamma=0.99, steps=100_000, eps_decay=5000, optimizer="adam", measure_every=500)))
     if "fine" in parts:
         for env, seeds in (("space_invaders", range(20)), ("breakout", range(10))):
             for seed in seeds:

@@ -481,7 +481,7 @@ def summarize_linear(result: dict) -> list[dict]:
 # ----------------------------------------------------------------------------
 
 
-def unstable_modes_from_loss_jacobian(apply_s_grad, dim: int, k: int, iters: int, warm=None, sigma_warm=None):
+def unstable_modes_from_loss_jacobian(apply_s_grad, dim: int, k: int, iters: int, warm=None, sigma_warm=None, device=None):
     """Return (modes, field_eigenvalues, sigma_vec). field_eigenvalue > 0 means unstable.
 
     apply_s_grad(v) must return sym(Dg) v for the loss-gradient field g. We first
@@ -491,7 +491,7 @@ def unstable_modes_from_loss_jacobian(apply_s_grad, dim: int, k: int, iters: int
     """
     import torch
 
-    v = torch.randn(dim) if sigma_warm is None else sigma_warm.clone()
+    v = torch.randn(dim, device=device) if sigma_warm is None else sigma_warm.clone()
     v = v / v.norm()
     sigma = 0.0
     for _ in range(iters):
@@ -502,7 +502,7 @@ def unstable_modes_from_loss_jacobian(apply_s_grad, dim: int, k: int, iters: int
     sigma = max(abs(sigma), 1e-6) * 1.05
     modes, lams = [], []
     for i in range(k):
-        u = torch.randn(dim) if warm is None else warm[i].clone()
+        u = torch.randn(dim, device=device) if warm is None else warm[i].clone()
         u = u / u.norm()
         top = 0.0
         for _ in range(iters):
