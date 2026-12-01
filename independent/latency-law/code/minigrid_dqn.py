@@ -3,8 +3,10 @@
 Environment: gymnasium.make("MiniGrid-Empty-{size}x{size}-v0") with minigrid's FullyObsWrapper and
 ImgObsWrapper (full grid, object/colour/state channels). Actions restricted to left, right, forward.
 The agent starts at (1, 1) facing east and the goal is the opposite corner, so the decision is
-D = 2*(size-3) + 1 actions from the reward (11 for 8x8, 27 for 16x16). MiniGrid's own reward,
-1 - 0.9*steps/max_steps, paid only on reaching the goal. Truncation at max_steps bootstraps.
+D = 2*(size-3) + 1 actions from the reward (11 for 8x8, 27 for 16x16). Reward (--reward):
+"binary" (default) pays 1 on reaching the goal; "minigrid" is MiniGrid's own 1 - 0.9*steps/max_steps,
+which depends on the step count, which the observation does not contain. Truncation at max_steps
+bootstraps.
 
 Learner: DQN, MLP 2x256 on the flattened grid scaled by 1/10, Adam, Huber loss, batch 32, replay
 100,000, one gradient update per environment step after 1,000 warm-up steps, epsilon linear from
@@ -15,7 +17,8 @@ Clock: gradient updates. Measured per run:
   t_greedy first evaluation (every --eval-every updates) at which the greedy policy from the start
            reaches the goal within 4D steps
   front    largest d such that every state (cell, heading) at action distance <= d from the goal has
-           max_a Q >= 0.5 * gamma**(d-1) * r_min, r_min = 1 - 0.9*D/max_steps (capped at D)
+           max_a Q >= 0.5 * gamma**(d-1) * r_min (capped at D); r_min = 1 for the binary reward and
+           1 - 0.9*D/max_steps for the minigrid reward
   t_front  first evaluation at which front >= D, i.e. the value front over all states reaches the start
   t_path   the same front read only on the start's own shortest path (east along the top row, turn,
            south): the corridor measurement of the paper, inside the room
@@ -163,7 +166,8 @@ def run(cfg):
     assert dist[start] == D, (dist[start], D)
     states = sorted(dist)
     dvec = np.array([dist[s] for s in states], np.float64)
-    r_min = 1 - 0.9 * D / u.max_steps
+    binary = cfg.get("reward", "binary") == "binary"
+    r_min = 1.0 if binary else 1 - 0.9 * D / u.max_steps
     thresh = torch.as_tensor(0.5 * GAMMA ** (dvec - 1) * r_min, dtype=torch.float32, device=dev)
     S_obs = torch.as_tensor(state_obs(env, states), device=dev).float().flatten(1) / 10.0
     probe = state_obs(env, [start])[0]
@@ -220,6 +224,8 @@ def run(cfg):
             with torch.no_grad():
                 a = int(online(enc(obs[None])).argmax(1))
         o2, r, term, trunc, _ = env.step(a)
+        if binary:
+            r = 1.0 if term else 0.0
         buf.add(obs, a, r, o2, term, trunc)
         steps += 1
         if term and t_disc < 0:
@@ -258,7 +264,7 @@ def run(cfg):
             if min(t_greedy, t_front, t_path, t_start) > 0:
                 break
     cap = lambda t: t if t > 0 else max_u
-    row = dict(size=size, D=D, K=K, n=n, seed=seed, lr=cfg["lr"],
+    row = dict(size=size, D=D, K=K, n=n, seed=seed, lr=cfg["lr"], reward="binary" if binary else "minigrid",
                law=(math.ceil(D / n) - 1) * K, t_disc=t_disc,
                t_greedy=cap(t_greedy), t_front=cap(t_front), t_path=cap(t_path), t_start=cap(t_start),
                greedy_hit=int(t_greedy > 0), front_hit=int(t_front > 0), path_hit=int(t_path > 0),
@@ -280,6 +286,7 @@ def main():
     ap.add_argument("--seeds", type=int, default=3)
     ap.add_argument("--seed-base", type=int, default=7000)
     ap.add_argument("--lr", type=float, default=5e-4)
+    ap.add_argument("--reward", default="binary", choices=["binary", "minigrid"])
     ap.add_argument("--eval-every", type=int, default=250)
     ap.add_argument("--slack", type=int, default=40_000, help="max updates = law + slack")
     ap.add_argument("--device", default="cuda", help="falls back to cpu when CUDA is unavailable")
@@ -294,7 +301,7 @@ def main():
     for K, n, sd in itertools.product([int(x) for x in args.Ks.split(",")], [int(x) for x in args.ns.split(",")],
                                       range(args.seeds)):
         law = (math.ceil(D / n) - 1) * K
-        cfgs.append(dict(size=args.size, K=K, n=n, seed=args.seed_base + sd, lr=args.lr,
+        cfgs.append(dict(size=args.size, K=K, n=n, seed=args.seed_base + sd, lr=args.lr, reward=args.reward,
                          max_updates=2 * law + args.slack, eval_every=args.eval_every, device=args.device))
     cfgs.sort(key=lambda c: -c["max_updates"])
     out = OUT / args.tag

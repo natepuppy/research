@@ -31,7 +31,7 @@ def analyse(tag):
     rows = list(csv.DictReader(open(RES / tag / "runs.csv")))
     for r in rows:
         for k in r:
-            if k != "lr":
+            if k not in ("lr", "reward"):
                 r[k] = int(float(r[k]))
     D, size = rows[0]["D"], rows[0]["size"]
     cells = sorted({(r["K"], r["n"]) for r in rows})
@@ -50,7 +50,8 @@ def analyse(tag):
         w = csv.DictWriter(fh, fieldnames=list(S[0].keys()))
         w.writeheader()
         w.writerows(S)
-    out = [f"== {tag}: MiniGrid-Empty-{size}x{size}, D = {D}, {len(rows)} runs, {len(cells)} cells. "
+    out = [f"== {tag}: MiniGrid-Empty-{size}x{size}, D = {D}, reward {rows[0].get('reward', 'minigrid')}, "
+           f"{len(rows)} runs, {len(cells)} cells. "
            "Medians of updates after the first reward (hits of seeds)."]
     out.append("K     n   law      disc   path-front     start          all-front      greedy")
     for s in S:
