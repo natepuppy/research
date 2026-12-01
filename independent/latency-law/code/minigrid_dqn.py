@@ -210,10 +210,13 @@ def run(cfg):
         f_all = int(min(bad.min() - 1, D)) if bad.size else D
         okp = ok[path_idx]
         f_path = int(np.argmin(okp)) if not okp.all() else D
+        qn = q.cpu().numpy()
+        diag.append("%.3f/%.3f/%d" % (qn[d1_idx].max(), qn[start_idx], int(np.sum(buf.disc[:buf.size] == 0))))
         return f_all, f_path, bool(ok[start_idx])
 
     t_disc = t_greedy = t_front = t_path = t_start = -1
-    fronts, pfronts = [], []
+    fronts, pfronts, diag = [], [], []
+    d1_idx = np.flatnonzero(dvec == 1)
     steps, upd, episodes = 0, 0, 0
     t0 = time.time()
     while upd < max_u:
@@ -274,7 +277,7 @@ def run(cfg):
     print(f"size={size} K={K} n={n} seed={seed} law={row['law']} disc={t_disc} greedy={row['t_greedy']} "
           f"path={row['t_path']} start={row['t_start']} front={row['t_front']} ({row['final_front']}/{D}) "
           f"{row['seconds']}s", flush=True)
-    return row, (fronts, pfronts)
+    return row, (fronts, pfronts, diag)
 
 
 def main():
@@ -288,7 +291,7 @@ def main():
     ap.add_argument("--lr", type=float, default=5e-4)
     ap.add_argument("--reward", default="binary", choices=["binary", "minigrid"])
     ap.add_argument("--eval-every", type=int, default=250)
-    ap.add_argument("--slack", type=int, default=40_000, help="max updates = law + slack")
+    ap.add_argument("--slack", type=int, default=40_000, help="max updates = 2 * law + slack")
     ap.add_argument("--device", default="cuda", help="falls back to cpu when CUDA is unavailable")
     ap.add_argument("--procs", type=int, default=os.cpu_count())
     args = ap.parse_args()
@@ -316,7 +319,8 @@ def main():
     for row, fronts in it:
         rows.append(row)
         fr_rows.append(dict(K=row["K"], n=row["n"], seed=row["seed"], fronts=" ".join(map(str, fronts[0])),
-                            path_fronts=" ".join(map(str, fronts[1]))))
+                            path_fronts=" ".join(map(str, fronts[1])),
+                            q1_qstart_goalcount=" ".join(fronts[2])))
         key = lambda r: (r["K"], r["n"], r["seed"])
         save_csv(out / "runs.csv", sorted(rows, key=key))
         save_csv(out / "fronts.csv", sorted(fr_rows, key=key))
