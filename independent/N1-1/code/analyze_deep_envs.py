@@ -37,12 +37,25 @@ def finite(a: np.ndarray) -> np.ndarray:
 
 
 def load() -> list[dict]:
+    """Original runs plus the extra seeds from n1_rlc_runs.py --parts seeds (same code paths, 10,000 steps, SGD)."""
     runs = []
-    cp = json.load(open(RES / "cartpole_runs.json"))["runs"]
-    for r in cp:
-        runs.append({**r, "env": "cartpole"})
-    runs += json.load(open(RES / "deep_envs_runs.json"))["runs"]
-    return runs
+    for name in ("cartpole_runs.json", "cartpole_runs_extra.json"):
+        if (RES / name).exists():
+            runs += [{**r, "env": "cartpole"} for r in json.load(open(RES / name))["runs"]]
+    for name in ("deep_envs_runs.json", "deep_envs_runs_extra.json"):
+        if (RES / name).exists():
+            runs += json.load(open(RES / name))["runs"]
+    return [r for r in runs if "error" not in r]
+
+
+def onset_index(r: dict) -> int | None:
+    """First measurement where mean |Q| exceeds 3x its first finite value."""
+    q = col(r, "q_abs")
+    ok = np.isfinite(q)
+    if ok.sum() == 0:
+        return None
+    idx = np.flatnonzero(ok & (q > 3 * max(q[ok][0], 1e-3)))
+    return int(idx[0]) if idx.size else None
 
 
 def group_stats(rs: list[dict]) -> dict:
@@ -56,9 +69,18 @@ def group_stats(rs: list[dict]) -> dict:
         q_final.append(q[-1] if len(q) else np.nan)
     out["q_final_median"] = float(np.nanmedian(q_final))
     out["q_final_max"] = float(np.nanmax(q_final))
-    ls_median = [float(np.nanmedian(col(r, "lr_times_sharpness"))) for r in rs]
-    out["lr_sharp_median_over_runs"] = float(np.nanmedian(ls_median))
-    out["lam_pos_runs"] = int(sum(1 for r in rs if np.nanmax(col(r, "lam_max_S")) > 0))
+    measurable = [r for r in rs if len(finite(col(r, "lam_max_S")))]
+    out["n_measurable"] = len(measurable)
+    out["seeds"] = sorted(r["seed"] for r in rs)
+    ls_median = [float(np.nanmedian(col(r, "lr_times_sharpness"))) for r in measurable]
+    out["lr_sharp_median_over_runs"] = float(np.nanmedian(ls_median)) if ls_median else float("nan")
+    out["lr_sharp_per_run_median_range"] = [float(np.nanmin(ls_median)), float(np.nanmax(ls_median))] if ls_median else None
+    out["lam_pos_runs"] = int(sum(1 for r in measurable if np.nanmax(col(r, "lam_max_S")) > 0))
+    out["lam_pos_first_measurement"] = int(sum(1 for r in measurable if finite(col(r, "lam_max_S"))[0] > 0))
+    out["lam_per_run_median_range"] = [float(np.nanmin([np.nanmedian(col(r, "lam_max_S")) for r in measurable])), float(np.nanmax([np.nanmedian(col(r, "lam_max_S")) for r in measurable]))] if measurable else None
+    out["q_final_range"] = [float(np.nanmin(q_final)), float(np.nanmax(q_final))]
+    rets = [r["final_return"] for r in rs]
+    out["final_return_range"] = [float(np.nanmin(rets)), float(np.nanmax(rets))]
     out["lam_median"] = float(np.nanmedian([np.nanmedian(col(r, "lam_max_S")) for r in rs]))
     out["curl_median"] = float(np.nanmedian([np.nanmedian(col(r, "curl_fraction")) for r in rs]))
     out["final_return_median"] = float(np.nanmedian([r["final_return"] for r in rs]))
@@ -99,7 +121,16 @@ def main() -> None:
             f" | last finite {np.median(last) if last else float('nan'):.2f}"
             f" | lam>0 {s['lam_pos_runs']}/{s['n']} | ret {s['final_return_median']:.1f}"
         )
-    (RES / "deep_envs_summary.json").write_text(json.dumps(summary, indent=1))
+    totals = {
+        "runs": len(runs),
+        "measurable": sum(s["n_measurable"] for s in summary),
+        "lam_pos_some_measurement": sum(s["lam_pos_runs"] for s in summary),
+        "lam_pos_first_measurement": sum(s["lam_pos_first_measurement"] for s in summary),
+        "by_env_runs": {e: sum(s["n"] for s in summary if s["env"] == e) for e in sorted({s["env"] for s in summary})},
+        "by_env_lam_pos": {e: [sum(s["lam_pos_runs"] for s in summary if s["env"] == e), sum(s["n_measurable"] for s in summary if s["env"] == e)] for e in sorted({s["env"] for s in summary})},
+    }
+    print("totals", totals)
+    (RES / "deep_envs_summary.json").write_text(json.dumps({"totals": totals, "groups": summary}, indent=1))
 
     # Figure: per environment, lr x sharpness at growth onset (diverging, no-target, k=0 runs) and the
     # full distribution of lr x sharpness in non-diverging no-target runs, against the threshold 2.
