@@ -9,6 +9,7 @@ Sections:
   D  Proposition 2, per-row detail
   E  Breakout pools: original (40/30/30 seeds) against the enlarged pool (100 per agent)
   F  TD-MPC2 power rows, bound sweep, nulls; fresh bootstrap nulls
+  G  every number quoted in the prose, with the rule that produced it
 """
 
 from __future__ import annotations
@@ -183,6 +184,123 @@ def tdmpc2_tables(settings: dict, prop2: dict) -> list[str]:
     return out
 
 
+def span(values, fmt: str = "{:.0f}") -> str:
+    values = [v for v in values if v is not None]
+    lo, hi = min(values), max(values)
+    return fmt.format(lo) if fmt.format(lo) == fmt.format(hi) else f"{fmt.format(lo)}–{fmt.format(hi)}"
+
+
+def quoted_numbers(settings: dict, rows: list[dict]) -> list[str]:
+    """Every number the paper's prose quotes, with the rule that produced it."""
+    main = [r for r in rows if r["file"] == "real_data_summary.json" or r["file"] == "extensions_summary.json"]
+    by = {r["name"]: r for r in main}
+    res = [r for r in main if r["measured_n80"] is not None]
+    unres = [r for r in main if r["measured_n80"] is None]
+    q: list[tuple[str, str, str]] = []
+    add = lambda k, v, how: q.append((k, v, how))  # noqa: E731
+
+    add("P2_RESOLVED", str(len(res)), "power settings where the betting test reaches 80% power within its cap")
+    add("P2_BINDS_RESOLVED", str(sum(r["binds"] for r in res)), "of those, clip binds (lambda* > c)")
+    add("P2_UNRESOLVED", str(len(unres)), "unresolved power settings")
+    add("P2_LB_VIOLATIONS", str(sum(r["measured_n80"] < r["n_lower"] for r in res)), "resolved settings with measured n80 below the lower bound")
+    add("P2_LB_ABOVE_CAP", str(sum(r["n_lower"] > r["cap"] for r in unres)), "unresolved settings whose lower bound exceeds the cap")
+    add("P2_POWER_ABOVE_BOUND", str(sum(r["measured_reject_rate"] > r["power_bound_at_cap"] + 0.03 for r in unres)),
+        "unresolved settings rejecting more often at the cap than the part-3 bound allows (+0.03 Monte Carlo slack)")
+    add("P2_LAMSTAR_RANGE", span([r["lambda_star"] for r in res], "{:.1f}"), "lambda* = |delta_u|/m2 over resolved settings")
+    small = [r for r in res if r["kappa"] < 0.1]
+    add("P2_LAW_SMALLKAPPA", f"{max((r['measured_n80'] - r['n_law']) / r['measured_n80'] for r in small):.0%}",
+        f"max relative under-prediction of the leading term n0 on the {len(small)} resolved settings with kappa < 0.1")
+    add("P2_LAW_MAXRATIO", f"{max(r['measured_n80'] / r['n_law'] for r in res):.1f}", "max measured / n0 over resolved settings")
+    add("P2_LOWER_LOOSE", f"{max(r['measured_n80'] / r['n_lower'] for r in res):.1f}", "max measured / lower bound over resolved settings")
+    strong = [r for r in res if r["delta_over_sd"] >= 1.0]
+    weak = [r for r in res if r["delta_over_sd"] < 1.0]
+    add("P2_FP_STRONG_ROWS", str(len(strong)), "resolved settings with |delta|/sd >= 1")
+    add("P2_FP_STRONG_MAXSEEDS", str(max(abs(r["measured_n80"] - r["n_fp"]) for r in strong)), "max |measured - first-passage| on those, seeds")
+    add("P2_FP_STRONG_WITHIN10", str(sum(abs(r["measured_n80"] - r["n_fp"]) <= 0.1 * r["measured_n80"] for r in strong)), "of those, within 10%")
+    add("P2_FP_STRONG_MED", f"{np.median([r['measured_n80'] - r['n_fp'] for r in strong]):.0f}", "median measured - first-passage on those, seeds")
+    add("P2_FP_WEAK_ROWS", str(len(weak)), "resolved settings with |delta|/sd < 1")
+    add("P2_FP_WEAK_MED", f"{np.median([(r['measured_n80'] - r['n_fp']) / r['measured_n80'] for r in weak]):.0%}",
+        "median relative under-prediction of first-passage on those")
+    add("P2_FP_WEAK_MAX", f"{max((r['measured_n80'] - r['n_fp']) / r['measured_n80'] for r in weak):.0%}", "max relative under-prediction on those")
+    td = [r for r in res if r["name"].startswith(("dmcontrol", "metaworld")) and r["name"].endswith("aggregate")]
+    add("P2_TD_GAP", span([r["measured_n80"] - r["n_lower"] for r in td]), "TD-MPC2 aggregates, h = 1: measured - lower bound, seeds")
+    add("P2_TD_FP_GAP", span([r["measured_n80"] - r["n_fp"] for r in td]), "TD-MPC2 aggregates, h = 1: measured - first-passage, seeds")
+
+    from scipy import stats as st
+    c = 0.99 / 0.5
+    const = 2.0 * np.log(20.0) / (c * (st.norm.isf(0.025) + st.norm.isf(0.2)) ** 2)
+    add("P2_MULT_CONST", f"{const:.2f}", "2 log(1/alpha) / (c (z_{0.975} + z_{0.8})^2)")
+    off = [r for r in res if r["t_n80"] is not None and r["t_n80"] >= 8 and r["h"] == 1.0]
+    ratio = {r["name"]: (r["measured_n80"] / r["t_n80"]) / (const * r["h_over_sd"] * r["delta_over_sd"]) for r in off}
+    off_small = [r for r in off if r["kappa"] < 0.1]
+    add("P2_MULT_ROWS_SMALLKAPPA", str(len(off_small)), "settings with one-look t n80 >= 8, h = 1, kappa < 0.1")
+    add("P2_MULT_SMALLKAPPA", span([ratio[r["name"]] for r in off_small], "{:.2f}"), "measured / predicted multiplier on those")
+    add("P2_MULT_ROWS", str(len(off)), "settings with one-look t n80 >= 8, h = 1")
+    add("P2_MULT_MAX", f"{max(ratio.values()):.1f}", "max measured / predicted multiplier on those")
+    sweep = ["", "_bound0.5", "_bound0.25", "_bound0.1", "_bound0.05"]
+    add("SWEEP_FP", " / ".join(str(by[f"bbf_vs_RR2_BBF-SPR_aggregate{s}"]["n_fp"]) for s in sweep), "BBF-SPR aggregate bound sweep, first-passage")
+    add("SWEEP_LOWER", " / ".join(str(by[f"bbf_vs_RR2_BBF-SPR_aggregate{s}"]["n_lower"]) for s in sweep), "BBF-SPR aggregate bound sweep, lower bound")
+
+    nulls = [s for n, s in settings.items() if n.startswith("null_fresh") and n.endswith("genuine")]
+    add("FRESH_NULLS", str(len(nulls)), "fresh genuine nulls")
+    add("FRESH_NULL_PAIRS", span([s["cap"] for s in nulls]), "pairs per path")
+    add("PEEK_FRESH", span([100 * s["t_peek"]["reject_rate"] for s in nulls]) + "%", "peeking t-test rejection, fresh genuine nulls")
+    for k, lab in (("gs_pocock", "POCOCK"), ("gs_obf", "OBF"), ("seq_t", "SEQT"), ("bet_plugin", "BET"), ("eb_cs", "EB")):
+        add(f"FRESH_NULL_{lab}", span([s[k]["reject_rate"] for s in nulls], "{:.3f}"), f"{k} rejection, fresh genuine nulls")
+    add("FRESH_NULL_T10", span([s["t_fixed"]["reject_rate_curve"][9] for s in nulls], "{:.3f}"), "one-look t at n = 10, fresh genuine nulls")
+    add("FRESH_NULL_SD", span([s["data_sd"] for s in nulls], "{:.3f}"), "sd, fresh genuine nulls")
+
+    bo = [f"fresh_breakout_{a}_vs_dqn_lr3e-4_{k}" for a in ("dqn", "ddqn") for k in ("genuine", "bootstrap")]
+    for k in ("genuine", "bootstrap"):
+        ss = [settings[f"fresh_breakout_{a}_vs_dqn_lr3e-4_{k}"] for a in ("dqn", "ddqn")]
+        K = k.upper()
+        add(f"BO_{K}_BET", span([s["bet_plugin"]["n80"] for s in ss]), f"Breakout vs lr3e-4, {k}: betting n80")
+        add(f"BO_{K}_T", span([s["t_fixed"]["n80"] for s in ss]), f"Breakout vs lr3e-4, {k}: one-look t n80")
+        add(f"BO_{K}_SEQT", span([s["seq_t"]["n80"] for s in ss]), f"Breakout vs lr3e-4, {k}: anytime t n80")
+        add(f"BO_{K}_POCOCK", span([s["gs_pocock"]["n80"] for s in ss]), f"Breakout vs lr3e-4, {k}: Pocock n80")
+    add("BO_FP", span([by[n]["n_fp"] for n in bo if "genuine" in n]), "Breakout vs lr3e-4, genuine: first-passage")
+    add("BO_LOWER", span([by[n]["n_lower"] for n in bo if "genuine" in n]), "Breakout vs lr3e-4, genuine: lower bound")
+    add("BO_MULT_T", span([settings[n]["bet_plugin"]["n80"] / settings[n]["t_fixed"]["n80"] for n in bo if "genuine" in n], "{:.0f}"),
+        "Breakout genuine betting / one-look t")
+    add("BO_MULT_SEQT", span([settings[n]["bet_plugin"]["n80"] / settings[n]["seq_t"]["n80"] for n in bo if "genuine" in n], "{:.1f}"),
+        "Breakout genuine betting / anytime t")
+    add("BO_HSD", span([settings[n]["bound"][1] / settings[n]["data_sd"] for n in bo if "genuine" in n]), "Breakout genuine h/sd")
+    add("BO_DSD", span([settings[n]["data_mean"] / settings[n]["data_sd"] for n in bo if "genuine" in n], "{:.1f}"), "Breakout genuine delta/sd")
+    pairs = [(settings[n]["bet_plugin"]["n80"], settings[n.replace("genuine", "bootstrap")]["bet_plugin"]["n80"]) for n in bo if "genuine" in n]
+    add("BO_GEN_BOOT_DIFF", span([abs(a - b) for a, b in pairs]), "Breakout betting n80, |genuine - bootstrap|, seeds")
+    det = []
+    for n, s in settings.items():
+        if n.startswith("fresh_") and n.endswith("_genuine"):
+            b = settings[n.replace("genuine", "bootstrap")]
+            for k in ("t_fixed", "gs_pocock", "gs_obf", "seq_t", "bet_plugin"):
+                if s[k]["n80"] is not None and b[k]["n80"] is not None:
+                    det.append(abs(s[k]["n80"] - b[k]["n80"]))
+    add("FRESH_GEN_BOOT_MAXDIFF", str(max(det)), "max |genuine - bootstrap| n80 over every test where both resolve, seeds")
+    add("FRESH_GEN_BOOT_CELLS", str(len(det)), "number of (setting, test) cells compared")
+    dd = [n for n in settings if n.startswith("fresh_breakout_dqn_vs_ddqn_genuine")]
+    if dd:
+        add("BO_DQN_DDQN_GAP", f"{settings[dd[0]]['data_mean']:+.3f}", "Breakout DQN vs DDQN gap (enlarged pool)")
+        add("BO_DQN_DDQN_LOWER", str(by[dd[0]]["n_lower"]), "its Prop 2 lower bound")
+
+    tda = [settings[n] for n, _ in TD_ROWS if n.endswith("aggregate") and n in settings]
+    tds = [settings[n] for n, _ in TD_ROWS if n.endswith("subset5") and n in settings]
+    for lab, group in (("TDA", tda), ("TDS", tds)):
+        add(f"{lab}_GAP", span([abs(s["data_mean"]) for s in group], "{:.2f}"), f"{lab} |gap|")
+        add(f"{lab}_SD", span([s["data_sd"] for s in group], "{:.3f}"), f"{lab} sd")
+        add(f"{lab}_HSD", span([1 / s["data_sd"] for s in group]), f"{lab} h/sd")
+        add(f"{lab}_T", span([s["t_fixed"]["n80"] for s in group]), f"{lab} one-look t n80")
+        add(f"{lab}_SEQT", span([s["seq_t"]["n80"] for s in group]), f"{lab} anytime t n80")
+        add(f"{lab}_BET", span([s["bet_plugin"]["n80"] for s in group]) + (" and >200" if any(s["bet_plugin"]["n80"] is None for s in group) else ""),
+            f"{lab} betting n80")
+        ok = [s for s in group if s["bet_plugin"]["n80"] is not None]
+        add(f"{lab}_MULT_T", span([s["bet_plugin"]["n80"] / s["t_fixed"]["n80"] for s in ok]), f"{lab} betting / one-look t")
+        add(f"{lab}_MULT_SEQT", span([s["bet_plugin"]["n80"] / s["seq_t"]["n80"] for s in ok]), f"{lab} betting / anytime t")
+        add(f"{lab}_SEQT_OVER_T", span([s["seq_t"]["n80"] / s["t_fixed"]["n80"] for s in group if s["t_fixed"]["n80"]], "{:.1f}"), f"{lab} anytime t / one-look t")
+    out = ["| key | value | rule |", "|---|---|---|"]
+    out += [f"| {k} | {v} | {how} |" for k, v, how in q]
+    return out
+
+
 def main() -> None:
     enlarged = load("real_data_summary.json")
     original = load("real_data_summary_pool_original.json")
@@ -205,6 +323,8 @@ def main() -> None:
     if p2.exists():
         prop2 = {r["name"]: r for r in json.loads(p2.read_text())["rows"] if r["file"] == "real_data_summary.json"}
     lines += ["## F. TD-MPC2 (DMControl and Meta-World)", ""] + tdmpc2_tables(enlarged, prop2) + [""]
+    if p2.exists():
+        lines += ["## G. Numbers quoted in the text", ""] + quoted_numbers(enlarged, json.loads(p2.read_text())["rows"]) + [""]
     (RES / "paper_tables.md").write_text("\n".join(lines))
     print("\n".join(lines))
 

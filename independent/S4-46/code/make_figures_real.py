@@ -100,12 +100,12 @@ def main() -> None:
 
 def regime_map(rows: list[dict]) -> None:
     """Figure 7: the regime map. Every real-data power setting at (h/sd, delta/sd), coloured by the betting
-    test's n80 over the anytime t e-process's; the curve is Proposition 2(1)'s clip-binding boundary
+    test's n80 over the anytime t e-process's (settings whose declared bound was violated are left out); the curve is Proposition 2(1)'s clip-binding boundary
     h/sd = (c/2)(1 + r^2)/r with r = delta/sd; dotted lines are the leading-term multiplier over the
     one-look t-test, 0.39 (h/sd)(delta/sd), at 2x, 5x and 20x."""
     c = 1.98
     fig, ax = plt.subplots(figsize=(6.4, 4.6))
-    pts = [r for r in rows if not r["name"].startswith("beta")]
+    pts = [r for r in rows if not r["name"].startswith("beta") and r.get("violated_bound_rate", 0.0) == 0.0]
     xs, ys, cs, filled = [], [], [], []
     for r in pts:
         e = r["seq_t_n80"]
@@ -122,7 +122,9 @@ def regime_map(rows: list[dict]) -> None:
     ax.scatter(xs[~filled], ys[~filled], c=cs[~filled], cmap="viridis", norm=norm, s=34, marker="^", edgecolors="r", linewidths=0.8)
     r_grid = np.logspace(-1.3, 1.5, 200)
     ax.plot(c / 2 * (1 + r_grid**2) / r_grid, r_grid, color="k", lw=1.2, label="clip binds to the right (Prop. 2.1)")
-    const = 0.3855
+    from scipy import stats
+
+    const = 2 * np.log(20) / (c * (stats.norm.isf(0.025) + stats.norm.isf(0.2)) ** 2)
     for m in (2, 5, 20):
         ax.plot(m / (const * r_grid), r_grid, color="gray", lw=0.8, ls=":")
         x_lab = m / (const * 0.12)
