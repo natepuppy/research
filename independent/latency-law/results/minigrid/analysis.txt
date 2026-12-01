@@ -1,0 +1,19 @@
+== cpu8: MiniGrid-Empty-8x8, D = 11, 27 runs, 9 cells. Medians of updates after the first reward (hits of seeds).
+K     n   law      disc   path-front     start          all-front      greedy
+250   1   2500     0      7500    (3/3) 7000    (3/3) 7750    (3/3) 6500    (3/3)
+250   3   750      0      7750    (3/3) 7750    (3/3) 8000    (3/3) 7750    (3/3)
+250   10  250      0      15250   (3/3) 15000   (3/3) 15750   (3/3) 18250   (3/3)
+1000  1   10000    0      18500   (3/3) 18250   (3/3) 19500   (3/3) 13250   (2/3)
+1000  3   3000     0      14250   (3/3) 14250   (3/3) 15250   (3/3) 8750    (3/3)
+1000  10  1000     0      16250   (3/3) 16250   (3/3) 17250   (3/3) 14250   (3/3)
+4000  1   40000    0      52250   (3/3) 52250   (3/3) 54750   (3/3) 20500   (3/3)
+4000  3   12000    0      28250   (3/3) 28250   (3/3) 36250   (3/3) 13250   (3/3)
+4000  10  4000     0      20500   (3/3) 20500   (3/3) 26250   (3/3) 14750   (3/3)
+path_post: slope on law 1.026, intercept 11680, R2 0.903 over 9 cells; median ratio to law where law >= 4x|intercept| (0 cells): nan
+start_post: slope on law 1.029, intercept 11541, R2 0.900 over 9 cells; median ratio to law where law >= 4x|intercept| (0 cells): nan
+front_post: slope on law 1.079, intercept 13491, R2 0.824 over 9 cells; median ratio to law where law >= 4x|intercept| (0 cells): nan
+greedy_post: slope on law 0.219, intercept 11236, R2 0.348 over 9 cells; median ratio to law where law >= 4x|intercept| (0 cells): nan
+post hoc, path front = a*law + b*K + c: a = 0.832, b = 2.25 extra syncs, c = 9333, R2 = 0.951
+greedy success before the path front reached the start in 20/26 runs where both arrived
+cells with law >= 20000, ratio of median post-discovery time to law: K=4000 n=1: path 1.31, start 1.31, greedy 0.51
+

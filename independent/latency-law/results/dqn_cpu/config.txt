@@ -1,0 +1,2 @@
+command: python code/dqn_corridor_cpu.py --Ls 40,80 --seeds 8 --procs 4
+runs: 96  wall seconds: 348

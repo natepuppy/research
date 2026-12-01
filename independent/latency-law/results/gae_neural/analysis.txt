@@ -1,13 +1,29 @@
-== main: critic 4 epochs x 4 minibatches, lr 0.00025; 413 runs, 52 cells, cap 600 iterations
-G1 t_V (T = cap, 18 uncensored cells, censored []): t_V = 1.893 * D(1-lam) + -0.23, R2 = 0.972. Brief grid lam >= 0.8 only (15 cells): slope 1.592, intercept 1.77, R2 = 0.968.
+== main: critic 4 epochs x 4 minibatches, lr 0.00025; 432 runs, 54 cells, cap 600 iterations
+G1 t_V (T = cap, 18 uncensored cells, censored []): t_V = 1.894 * D(1-lam) + -0.27, R2 = 0.972. Brief grid lam >= 0.8 only (15 cells): slope 1.596, intercept 1.72, R2 = 0.968.
 G1 t_front (T = cap, 18 uncensored cells, censored []): t_front = 1.868 * D(1-lam) + -0.49, R2 = 0.973. Brief grid lam >= 0.8 only (15 cells): slope 1.489, intercept 1.90, R2 = 0.982.
 G1 verdict (R2 >= 0.9 and slope >= 1 on t_V): PASS
-G2 lam = 1, T = cap: t_V by D = [(32, 3.0), (64, 2.5), (128, 3.0)], log-log slope -0.00 -> PASS (< 0.3)
-G3 lam = 1, T = 16: t_V by D = [(64, 13.5), (128, 20.5)], log-log slope 0.60. Joint fit over 51 cells: t_V = 1.650*D(1-lam) + 0.1556*D[T=16] + 0.0126*D[T=64] + 1.33, R2 = 0.950; T_eff = 10.6 (T=16), 130.9 (T=64) -> FAIL
-G4 Spearman(t_pi, t_V) over 48 cells = +0.92 -> PASS (>= 0.8). t_pi - t_V: median 12.5, range [-86, 20]; median at lam <= 0.8: -0.5; at lam >= 0.95: 15.8. lam = 1, T = cap: t_pi by D = [(32, 600.0), (64, 600.0), (128, 19.0)]. Censored cells: [(32, 0.99, 0), (32, 1.0, 0), (64, 1.0, 0)]
+G2 lam = 1, T = cap: t_V by D = [(32, 2.5), (64, 2.5), (128, 3.0)], log-log slope 0.13 -> PASS (< 0.3)
+G3 lam = 1, T = 16: t_V by D = [(32, 6.0), (64, 13.5), (128, 20.5)], log-log slope 0.89. Joint fit over 53 cells: t_V = 1.650*D(1-lam) + 0.1554*D[T=16] + 0.0129*D[T=64] + 1.34, R2 = 0.951; T_eff = 10.6 (T=16), 127.9 (T=64) -> PASS
+G4 Spearman(t_pi, t_V) over 50 cells = +0.92 -> PASS (>= 0.8). t_pi - t_V: median 12.5, range [-86, 20]; median at lam <= 0.8: -0.5; at lam >= 0.95: 15.5. lam = 1, T = cap: t_pi by D = [(32, 600.0), (64, 600.0), (128, 19.0)]. Censored cells: [(32, 0.99, 0), (32, 1.0, 0), (64, 1.0, 0)]
    t_pi (T = cap, 15 cells) = 0.476 * D(1-lam) + 20.70, R2 = 0.793
-G4 Spearman(t_choice, t_V) over 51 cells = +0.94 -> PASS (>= 0.8). t_choice - t_V: median 12.5, range [-86, 20]; median at lam <= 0.8: -0.5; at lam >= 0.95: 14.5. lam = 1, T = cap: t_choice by D = [(32, 11.0), (64, 15.0), (128, 18.0)]. Censored cells: []
-   t_choice (T = cap, 18 cells) = 0.522 * D(1-lam) + 18.56, R2 = 0.764
-Value arrived in 403/413 runs; success policy in 381/413; decision in 411/413.
+G4 Spearman(t_choice, t_V) over 53 cells = +0.94 -> PASS (>= 0.8). t_choice - t_V: median 12.5, range [-86, 20]; median at lam <= 0.8: -0.5; at lam >= 0.95: 14.5. lam = 1, T = cap: t_choice by D = [(32, 13.0), (64, 15.0), (128, 18.0)]. Censored cells: []
+   t_choice (T = cap, 18 cells) = 0.517 * D(1-lam) + 18.72, R2 = 0.774
+Value arrived in 422/432 runs; success policy in 394/432; decision in 430/432.
+Front speed, T = cap (states per iteration, median of per-run slopes between 10% and 90% of the corridor; law 1/(a(1-lam)), so speed*(1-lam) = 1/a): D=64 lam=0.5: 1.77, x(1-lam) = 0.88; D=64 lam=0.8: 4.22, x(1-lam) = 0.84; D=64 lam=0.9: 8.70, x(1-lam) = 0.87; D=128 lam=0.5: 1.20, x(1-lam) = 0.60; D=128 lam=0.8: 4.12, x(1-lam) = 0.82; D=128 lam=0.9: 6.63, x(1-lam) = 0.66
+
+
+== strong: critic 16 epochs x 4 minibatches, lr 0.001; 432 runs, 54 cells, cap 600 iterations
+G1 t_V (T = cap, 18 uncensored cells, censored []): t_V = 1.137 * D(1-lam) + 3.00, R2 = 0.987. Brief grid lam >= 0.8 only (15 cells): slope 1.390, intercept 1.83, R2 = 0.983.
+G1 t_front (T = cap, 18 uncensored cells, censored []): t_front = 1.138 * D(1-lam) + 1.57, R2 = 0.996. Brief grid lam >= 0.8 only (15 cells): slope 1.286, intercept 0.95, R2 = 0.995.
+G1 verdict (R2 >= 0.9 and slope >= 1 on t_V): PASS
+G2 lam = 1, T = cap: t_V by D = [(32, 1.0), (64, 1.0), (128, 1.0)], log-log slope 0.00 -> PASS (< 0.3)
+G3 lam = 1, T = 16: t_V by D = [(32, 7.0), (64, 13.0), (128, 25.0)], log-log slope 0.92. Joint fit over 54 cells: t_V = 1.057*D(1-lam) + 0.1356*D[T=16] + 0.0380*D[T=64] + 3.37, R2 = 0.984; T_eff = 7.8 (T=16), 27.8 (T=64) -> PASS
+G4 Spearman(t_pi, t_V) over 45 cells = +0.97 -> PASS (>= 0.8). t_pi - t_V: median 4.0, range [-13, 15]; median at lam <= 0.8: 2.0; at lam >= 0.95: 6.0. lam = 1, T = cap: t_pi by D = [(32, 600.0), (64, 600.0), (128, 600.0)]. Censored cells: [(32, 0.95, 0), (32, 0.99, 0), (32, 0.99, 64), (32, 1.0, 0), (32, 1.0, 64), (64, 0.99, 0), (64, 1.0, 0), (64, 1.0, 64), (128, 1.0, 0)]
+   t_pi (T = cap, 12 cells) = 0.791 * D(1-lam) + 12.18, R2 = 0.970
+G4 Spearman(t_choice, t_V) over 54 cells = +0.99 -> PASS (>= 0.8). t_choice - t_V: median 5.0, range [-13, 9]; median at lam <= 0.8: 2.0; at lam >= 0.95: 6.0. lam = 1, T = cap: t_choice by D = [(32, 7.0), (64, 7.0), (128, 10.0)]. Censored cells: []
+   t_choice (T = cap, 18 cells) = 0.852 * D(1-lam) + 10.04, R2 = 0.959
+Value arrived in 429/432 runs; success policy in 361/432; decision in 429/432.
+Front speed, T = cap (states per iteration, median of per-run slopes between 10% and 90% of the corridor; law 1/(a(1-lam)), so speed*(1-lam) = 1/a): D=64 lam=0.5: 1.78, x(1-lam) = 0.89; D=64 lam=0.8: 3.77, x(1-lam) = 0.75; D=64 lam=0.9: 6.37, x(1-lam) = 0.64; D=128 lam=0.5: 1.84, x(1-lam) = 0.92; D=128 lam=0.8: 3.87, x(1-lam) = 0.77; D=128 lam=0.9: 6.79, x(1-lam) = 0.68
+
 
 main_v1 (first grid, with lam = 0; t_choice not recorded): lam = 0, T = cap, (D, median t_V, runs arrived of 8) = [(32, 48.0, 8), (64, 360.0, 4), (128, 600.0, 0)]

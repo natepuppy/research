@@ -16,7 +16,10 @@ Clock: gradient updates. Measured per run:
            reaches the goal within 4D steps
   front    largest d such that every state (cell, heading) at action distance <= d from the goal has
            max_a Q >= 0.5 * gamma**(d-1) * r_min, r_min = 1 - 0.9*D/max_steps (capped at D)
-  t_front  first evaluation at which front >= D, i.e. the value front has reached the start
+  t_front  first evaluation at which front >= D, i.e. the value front over all states reaches the start
+  t_path   the same front read only on the start's own shortest path (east along the top row, turn,
+           south): the corridor measurement of the paper, inside the room
+  t_start  first evaluation at which the start state alone has max_a Q above its threshold
 Law: t_greedy - t_disc and t_front - t_disc against (ceil(D/n) - 1)*K.
 
 CPU (reduced): size 8, 3 seeds. GPU (full): size 16, 5 seeds. See README.
@@ -81,6 +84,14 @@ def distances(size):
                 d[(x, y, k)] = best
                 changed = True
     return d
+
+
+def canonical_path(size):
+    """The start's shortest path, goal side first: east along the top row, turn right, south."""
+    p = [(size - 2, y, 1) for y in range(size - 3, 1, -1)]
+    p.append((size - 2, 1, 1))
+    p += [(x, 1, 0) for x in range(size - 2, 0, -1)]
+    return p
 
 
 def state_obs(env, states):
@@ -157,6 +168,10 @@ def run(cfg):
     S_obs = torch.as_tensor(state_obs(env, states), device=dev).float().flatten(1) / 10.0
     probe = state_obs(env, [start])[0]
     assert np.array_equal(probe, obs), "state_obs does not match FullyObsWrapper"
+    path = canonical_path(size)
+    assert [dist[s] for s in path] == list(range(1, D + 1)), "canonical path is not a shortest path"
+    path_idx = np.array([states.index(s) for s in path])
+    start_idx = states.index(start)
     fin = obs.size
 
     def net():
@@ -188,10 +203,13 @@ def run(cfg):
         q = online(S_obs).max(1).values
         ok = (q >= thresh).cpu().numpy()
         bad = dvec[~ok]
-        return int(min(bad.min() - 1, D)) if bad.size else D
+        f_all = int(min(bad.min() - 1, D)) if bad.size else D
+        okp = ok[path_idx]
+        f_path = int(np.argmin(okp)) if not okp.all() else D
+        return f_all, f_path, bool(ok[start_idx])
 
-    t_disc = t_greedy = t_front = -1
-    fronts = []
+    t_disc = t_greedy = t_front = t_path = t_start = -1
+    fronts, pfronts = [], []
     steps, upd, episodes = 0, 0, 0
     t0 = time.time()
     while upd < max_u:
@@ -226,23 +244,31 @@ def run(cfg):
         if upd % K == 0:
             target.load_state_dict(online.state_dict())
         if upd % every == 0:
-            fr = front()
+            fr, fp, st = front()
             fronts.append(fr)
+            pfronts.append(fp)
             if t_greedy < 0 and greedy_success():
                 t_greedy = upd
             if t_front < 0 and fr >= D:
                 t_front = upd
-            if t_greedy > 0 and t_front > 0:
+            if t_path < 0 and fp >= D:
+                t_path = upd
+            if t_start < 0 and st:
+                t_start = upd
+            if min(t_greedy, t_front, t_path, t_start) > 0:
                 break
+    cap = lambda t: t if t > 0 else max_u
     row = dict(size=size, D=D, K=K, n=n, seed=seed, lr=cfg["lr"],
                law=(math.ceil(D / n) - 1) * K, t_disc=t_disc,
-               t_greedy=t_greedy if t_greedy > 0 else max_u, t_front=t_front if t_front > 0 else max_u,
-               greedy_hit=int(t_greedy > 0), front_hit=int(t_front > 0), disc_hit=int(t_disc >= 0),
-               final_front=fronts[-1] if fronts else 0, updates=upd, env_steps=steps, episodes=episodes,
-               seconds=round(time.time() - t0, 1))
+               t_greedy=cap(t_greedy), t_front=cap(t_front), t_path=cap(t_path), t_start=cap(t_start),
+               greedy_hit=int(t_greedy > 0), front_hit=int(t_front > 0), path_hit=int(t_path > 0),
+               start_hit=int(t_start > 0), disc_hit=int(t_disc >= 0),
+               final_front=fronts[-1] if fronts else 0, final_path_front=pfronts[-1] if pfronts else 0,
+               updates=upd, env_steps=steps, episodes=episodes, seconds=round(time.time() - t0, 1))
     print(f"size={size} K={K} n={n} seed={seed} law={row['law']} disc={t_disc} greedy={row['t_greedy']} "
-          f"front={row['t_front']} ({row['final_front']}/{D}) {row['seconds']}s", flush=True)
-    return row, fronts
+          f"path={row['t_path']} start={row['t_start']} front={row['t_front']} ({row['final_front']}/{D}) "
+          f"{row['seconds']}s", flush=True)
+    return row, (fronts, pfronts)
 
 
 def main():
@@ -282,7 +308,8 @@ def main():
         it = map(run, cfgs)
     for row, fronts in it:
         rows.append(row)
-        fr_rows.append(dict(K=row["K"], n=row["n"], seed=row["seed"], fronts=" ".join(map(str, fronts))))
+        fr_rows.append(dict(K=row["K"], n=row["n"], seed=row["seed"], fronts=" ".join(map(str, fronts[0])),
+                            path_fronts=" ".join(map(str, fronts[1]))))
         key = lambda r: (r["K"], r["n"], r["seed"])
         save_csv(out / "runs.csv", sorted(rows, key=key))
         save_csv(out / "fronts.csv", sorted(fr_rows, key=key))

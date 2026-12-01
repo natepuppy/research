@@ -124,6 +124,24 @@ def analyse(tag, lines):
     lines.append(f"Value arrived in {n_hit}/{len(rows)} runs; success policy in {sum(int(r['pi_hit']) for r in rows)}/{len(rows)}"
                  + (f"; decision in {sum(int(r['choice_hit']) for r in rows)}/{len(rows)}." if "choice_hit" in rows[0] else "."))
     rho = rhos.get("t_choice", rhos["t_pi"])
+    fr = load(RES / tag / "fronts.csv")
+    sp = []
+    for D in (64, 128):
+        for lam in (0.5, 0.8, 0.9):
+            v = []
+            for r in fr:
+                if int(r["D"]) == D and float(r["lam"]) == lam and int(r["T"]) == 0:
+                    f = np.array([int(x) for x in r["fronts"].split()], float)
+                    m = (f >= 0.1 * (D - 1)) & (f <= 0.9 * (D - 1))
+                    if m.sum() >= 3:
+                        it = np.arange(1, len(f) + 1)[m]
+                        v.append(np.polyfit(it, f[m], 1)[0])
+            if v:
+                sp.append((D, lam, float(np.median(v)), float(np.median(v)) * (1 - lam)))
+    lines.append("Front speed, T = cap (states per iteration, median of per-run slopes between 10% and 90% of the corridor; "
+                 "law 1/(a(1-lam)), so speed*(1-lam) = 1/a): "
+                 + "; ".join(f"D={D} lam={l}: {s:.2f}, x(1-lam) = {k:.2f}" for D, l, s, k in sp))
+    lines.append("")
     lines.append("")
     return S, res, dict(a=bj[0], teff=teff, c=bj[-1], r2=r2j, rho=rho, g2=b2[0], g3=b3[0])
 
@@ -155,7 +173,8 @@ def figures(all_S):
     fig, axes = plt.subplots(1, len(all_S), figsize=(5 * len(all_S), 3.6), sharey=True)
     for ax, tag in zip(np.atleast_1d(axes), all_S):
         fr = load(RES / tag / "fronts.csv")
-        for lam, col in ((0.5, "C4"), (0.8, "C0"), (0.9, "C1"), (0.95, "C2"), (0.99, "C3"), (1.0, "k")):
+        for lam, col in ((0.5, "tab:purple"), (0.8, "tab:blue"), (0.9, "tab:orange"), (0.95, "tab:green"),
+                         (0.99, "tab:red"), (1.0, "k")):
             sel = [r for r in fr if int(r["D"]) == 128 and float(r["lam"]) == lam and int(r["T"]) == 0]
             for j, r in enumerate(sel):
                 f = [int(v) for v in r["fronts"].split()]
