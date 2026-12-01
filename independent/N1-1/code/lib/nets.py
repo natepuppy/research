@@ -66,6 +66,42 @@ class FuncMLP:
         return out
 
 
+class FuncMinAtarCNN:
+    """The MinAtar reference Q-network (conv 16 x 3x3, stride 1, then FC 128) in the FuncMLP style:
+    one flat parameter tensor, forward(theta, x) pure in theta. x is the flattened (10, 10, C) state.
+    SiLU instead of ReLU so the Jacobian products are smooth, as in FuncMLP."""
+
+    def __init__(self, state_shape: tuple[int, int, int], n_actions: int, device: torch.device, seed: int = 0):
+        h, w, c = state_shape
+        self.hwc = (h, w, c)
+        generator = torch.Generator(device="cpu")
+        generator.manual_seed(seed)
+        flat = 16 * (h - 2) * (w - 2)
+        shapes = [((16, c, 3, 3), c * 9), ((16,), None), ((128, flat), flat), ((128,), None), ((n_actions, 128), 128), ((n_actions,), None)]
+        chunks, self.slices, cursor = [], [], 0
+        for shape, fan_in in shapes:
+            numel = math.prod(shape)
+            if fan_in is None:
+                chunks.append(torch.zeros(numel))
+            else:
+                chunks.append((torch.randn(numel, generator=generator) * math.sqrt(2.0 / fan_in)))
+            self.slices.append((slice(cursor, cursor + numel), shape))
+            cursor += numel
+        self.init_theta = torch.cat(chunks).to(device)
+        self.theta = self.init_theta.clone()
+        self.dim = cursor
+        self.device = device
+
+    def forward(self, theta: torch.Tensor, x: torch.Tensor) -> torch.Tensor:
+        h, w, c = self.hwc
+        (cw, cws), (cb, _), (f1, f1s), (b1, _), (f2, f2s), (b2, _) = self.slices
+        z = x.reshape(-1, h, w, c).permute(0, 3, 1, 2)
+        z = torch.nn.functional.silu(torch.nn.functional.conv2d(z, theta[cw].view(cws), theta[cb]))
+        z = z.flatten(1)
+        z = torch.nn.functional.silu(z @ theta[f1].view(f1s).T + theta[b1])
+        return z @ theta[f2].view(f2s).T + theta[b2]
+
+
 class MLP(nn.Module):
     def __init__(self, sizes: list[int]):
         super().__init__()
