@@ -88,4 +88,21 @@ listed are the scripts' own outputs.
 
 ## MiniGrid DQN — `code/minigrid_dqn.py`, `code/analyse_minigrid.py`
 
-- See `results/minigrid/analysis.txt` and the MiniGrid tables in `results/tables.md`; numbers listed below.
+Source: `results/minigrid/analysis.txt` (written by `python code/analyse_minigrid.py cpu8 cpu8_mgreward cpu16`), per-run rows in `results/minigrid/<tag>/runs.csv`, tables in `results/tables.md`. K ∈ {250, 1000, 4000} × n ∈ {1, 3, 10}, 3 seeds (7000–7002), lr 5e-4, CPU. All times are updates after the first reward. "Law" is (⌈D/n⌉ − 1)·K.
+
+| number | value | source line |
+|---|---|---|
+| 8×8 binary reward: path front vs law | slope 1.045, intercept 8521, R² 0.922, 9 cells | `cpu8` `path_post` |
+| 8×8 binary: start state vs law | slope 1.049, intercept 8264, R² 0.917 | `cpu8` `start_post` |
+| 8×8 binary: all-state front vs law | slope 1.111, intercept 10153, R² 0.856 | `cpu8` `front_post` |
+| 8×8 binary: greedy success vs law | slope 1.293, intercept 9680, R² 0.289, 8 cells | `cpu8` `greedy_post` |
+| 8×8 binary: post-hoc a·law + b·K + c | a 0.826, b 2.53, c 5875, R² 0.982 | `cpu8` post hoc |
+| 8×8 binary: greedy before path front | 13 of 24 runs | `cpu8` |
+| 8×8 binary: K = 4000, n = 1 ratio to law | path 1.21, greedy 3.00 (greedy 1 of 3 seeds) | `cpu8` |
+| 8×8 MiniGrid reward: path front vs law | slope 1.026, intercept 11680, R² 0.903 | `cpu8_mgreward` `path_post` |
+| 8×8 MiniGrid reward: greedy vs law | slope 0.219, R² 0.348 | `cpu8_mgreward` `greedy_post` |
+| 8×8 MiniGrid reward: post hoc | a 0.832, b 2.25, c 9333, R² 0.951 | `cpu8_mgreward` post hoc |
+| 8×8 MiniGrid reward: greedy before path front | 20 of 26 runs | `cpu8_mgreward` |
+| wall time 8×8 binary / MiniGrid reward | 475 s / 386 s, 4 processes | `<tag>/config.txt` |
+
+Commands are in each `results/minigrid/<tag>/config.txt`.
