@@ -1,0 +1,6 @@
+dose sem_semi+l2 c=0.5: diverged 0.00 [361s]
+dose sem_semi+l2 c=1: diverged 0.00 [597s]
+dose sem_semi+l2 c=2: diverged 0.00 [769s]
+dose sem_semi+l2 c=4: diverged 0.00 [951s]
+dose sem_semi+l2 c=8: diverged 0.00 [1115s]
+dose sem_semi+l2 c=16: diverged 0.00 [1275s]

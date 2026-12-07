@@ -1,0 +1,6 @@
+G=8 lr=0.01 b2=0.99 grpo seed 200: solved 1.00, median T/T_pred 1.049
+G=8 lr=0.01 b2=0.99 grpo seed 201: solved 1.00, median T/T_pred 1.054
+G=8 lr=0.01 b2=0.99 grpo seed 202: solved 1.00, median T/T_pred 1.052
+G=8 lr=0.01 b2=0.99 drgrpo seed 200: solved 1.00, median T/T_pred 1.049
+G=8 lr=0.01 b2=0.99 drgrpo seed 201: solved 1.00, median T/T_pred 1.054
+G=8 lr=0.01 b2=0.99 drgrpo seed 202: solved 1.00, median T/T_pred 1.053

@@ -1,0 +1,13 @@
+K1 linear evaluation: Pearson(measured, predicted error) = 1.0000 (>=0.95), median rel. deviation 0.0008 (<=0.10), 240 (instance, potential) pairs -> True
+  p=V: median measured error 0.0057 vs no shaping 2.1004
+K2 linear control: median within-MDP Spearman(residual |(I-Pi)(Q*-p)|_D, value error of z) = 1.000 (>=0.9) over 50 MDPs; FQI converged in 1.000 of runs -> True
+  (reported) median within-MDP Spearman(residual, greedy suboptimality) = 0.205
+  (reported) tabular invariance violated: greedy action differs from the unshaped run in a median 0.367 of states; potential changes suboptimality by > 0.1 in 0.92 of (MDP, potential) pairs
+  (reported) p=V*: value error lower than no shaping in 1.00 of MDPs; suboptimality lower-or-equal in 0.46
+K3 deep: median per-seed Spearman(supervised residual of Q*-p, shaped FQI value error) = 0.800 (>=0.7); V*+checker worse than no shaping in 1.00 of seeds (>=0.8); V* better in 1.00 (>=0.8) -> True
+  deep V*           q_err 0.0017 subopt 0.0000 sup_residual 0.0003
+  deep V*+checker   q_err 0.0380 subopt 0.0000 sup_residual 0.0156
+  deep V*+smooth    q_err 0.0019 subopt 0.0000 sup_residual 0.0004
+  deep checker      q_err 0.0392 subopt 0.0000 sup_residual 0.0067
+  deep manhattan    q_err 0.0037 subopt 0.0000 sup_residual 0.0012
+  deep none         q_err 0.0063 subopt 0.0000 sup_residual 0.0006

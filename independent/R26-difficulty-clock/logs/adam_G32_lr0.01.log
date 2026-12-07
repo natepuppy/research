@@ -1,0 +1,6 @@
+G=32 lr=0.01 b2=0.999 grpo seed 200: solved 1.00, median T/T_pred 1.022
+G=32 lr=0.01 b2=0.999 grpo seed 201: solved 1.00, median T/T_pred 1.017
+G=32 lr=0.01 b2=0.999 grpo seed 202: solved 1.00, median T/T_pred 1.021
+G=32 lr=0.01 b2=0.999 drgrpo seed 200: solved 1.00, median T/T_pred 1.021
+G=32 lr=0.01 b2=0.999 drgrpo seed 201: solved 1.00, median T/T_pred 1.016
+G=32 lr=0.01 b2=0.999 drgrpo seed 202: solved 1.00, median T/T_pred 1.019

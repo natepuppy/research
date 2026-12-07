@@ -1,0 +1,59 @@
+  nS=6 g=0.9 dense         tau=None: semi 0.1234  avg 0.0000 (worst avg eig -9.00e+00)
+  nS=6 g=0.9 nonneg_sparse tau=None: semi 0.1838  avg 0.0000 (worst avg eig -9.00e+00)
+  nS=6 g=0.9 hard          tau=None: semi 0.0000  avg 0.0000 (worst avg eig -4.43e-13)
+  nS=6 g=0.9 simplex       tau=0.05: semi 0.0196  avg 0.0000 (worst avg eig -1.15e-12)
+  nS=6 g=0.9 simplex       tau=0.1: semi 0.0346  avg 0.0000 (worst avg eig -2.60e-09)
+  nS=6 g=0.9 simplex       tau=0.3: semi 0.0480  avg 0.0000 (worst avg eig -4.06e-05)
+  nS=6 g=0.9 simplex       tau=1.0: semi 0.0334  avg 0.0000 (worst avg eig -4.79e-03)
+  nS=6 g=0.9 simplex       tau=3.0: semi 0.0378  avg 0.0000 (worst avg eig -1.98e-02)
+  nS=6 g=0.9 simplex2      tau=1.0: semi 0.0594  avg 0.0000 (worst avg eig -5.18e-03)
+  nS=6 g=0.99 dense         tau=None: semi 0.1734  avg 0.0000 (worst avg eig -9.00e+00)
+  nS=6 g=0.99 nonneg_sparse tau=None: semi 0.2800  avg 0.0000 (worst avg eig -9.00e+00)
+  nS=6 g=0.99 hard          tau=None: semi 0.0000  avg 0.0000 (worst avg eig -5.27e-12)
+  nS=6 g=0.99 simplex       tau=0.05: semi 0.0374  avg 0.0000 (worst avg eig -1.17e-12)
+  nS=6 g=0.99 simplex       tau=0.1: semi 0.0644  avg 0.0000 (worst avg eig -6.45e-10)
+  nS=6 g=0.99 simplex       tau=0.3: semi 0.1086  avg 0.0000 (worst avg eig -4.77e-06)
+  nS=6 g=0.99 simplex       tau=1.0: semi 0.0906  avg 0.0000 (worst avg eig -6.29e-04)
+  nS=6 g=0.99 simplex       tau=3.0: semi 0.0520  avg 0.0000 (worst avg eig -2.40e-03)
+  nS=6 g=0.99 simplex2      tau=1.0: semi 0.1286  avg 0.0000 (worst avg eig -6.33e-04)
+  nS=20 g=0.9 dense         tau=None: semi 0.0126  avg 0.0000 (worst avg eig -9.00e+00)
+  nS=20 g=0.9 nonneg_sparse tau=None: semi 0.1274  avg 0.0000 (worst avg eig -9.00e+00)
+  nS=20 g=0.9 hard          tau=None: semi 0.0000  avg 0.0000 (worst avg eig -1.87e-12)
+  nS=20 g=0.9 simplex       tau=0.05: semi 0.0264  avg 0.0000 (worst avg eig -1.12e-12)
+  nS=20 g=0.9 simplex       tau=0.1: semi 0.0348  avg 0.0000 (worst avg eig -1.51e-07)
+  nS=20 g=0.9 simplex       tau=0.3: semi 0.0164  avg 0.0000 (worst avg eig -1.88e-04)
+  nS=20 g=0.9 simplex       tau=1.0: semi 0.0030  avg 0.0000 (worst avg eig -6.43e-03)
+  nS=20 g=0.9 simplex       tau=3.0: semi 0.0026  avg 0.0000 (worst avg eig -1.07e-02)
+  nS=20 g=0.9 simplex2      tau=1.0: semi 0.0280  avg 0.0000 (worst avg eig -6.63e-03)
+  nS=20 g=0.99 dense         tau=None: semi 0.0296  avg 0.0000 (worst avg eig -9.00e+00)
+  nS=20 g=0.99 nonneg_sparse tau=None: semi 0.2852  avg 0.0000 (worst avg eig -9.00e+00)
+  nS=20 g=0.99 hard          tau=None: semi 0.0000  avg 0.0000 (worst avg eig -7.93e-13)
+  nS=20 g=0.99 simplex       tau=0.05: semi 0.0298  avg 0.0000 (worst avg eig -4.42e-11)
+  nS=20 g=0.99 simplex       tau=0.1: semi 0.0420  avg 0.0000 (worst avg eig -1.09e-07)
+  nS=20 g=0.99 simplex       tau=0.3: semi 0.0306  avg 0.0000 (worst avg eig -6.91e-05)
+  nS=20 g=0.99 simplex       tau=1.0: semi 0.0070  avg 0.0000 (worst avg eig -5.55e-04)
+  nS=20 g=0.99 simplex       tau=3.0: semi 0.0036  avg 0.0000 (worst avg eig -1.10e-03)
+  nS=20 g=0.99 simplex2      tau=1.0: semi 0.0352  avg 0.0000 (worst avg eig -6.46e-04)
+  inst 0: eig 0.020 semi diverged 1.00 | avg within bound 1.00 peak 68.88
+  inst 1: eig 0.018 semi diverged 1.00 | avg within bound 1.00 peak 40.96
+  inst 2: eig 0.037 semi diverged 1.00 | avg within bound 1.00 peak 24.38
+  inst 3: eig 0.027 semi diverged 1.00 | avg within bound 1.00 peak 28.31
+  inst 4: eig 0.021 semi diverged 1.00 | avg within bound 1.00 peak 73.37
+  inst 5: eig 0.020 semi diverged 1.00 | avg within bound 1.00 peak 34.87
+  inst 6: eig 0.017 semi diverged 1.00 | avg within bound 1.00 peak 77.51
+  inst 7: eig 0.021 semi diverged 1.00 | avg within bound 1.00 peak 4.15
+  inst 8: eig 0.074 semi diverged 1.00 | avg within bound 1.00 peak 84.24
+  inst 9: eig 0.032 semi diverged 1.00 | avg within bound 1.00 peak 45.53
+  inst 10: eig 0.042 semi diverged 1.00 | avg within bound 1.00 peak 46.79
+  inst 11: eig 0.052 semi diverged 1.00 | avg within bound 1.00 peak 59.11
+  inst 12: eig 0.024 semi diverged 1.00 | avg within bound 1.00 peak 91.90
+  inst 13: eig 0.029 semi diverged 1.00 | avg within bound 1.00 peak 59.69
+  inst 14: eig 0.020 semi diverged 1.00 | avg within bound 1.00 peak 26.39
+  inst 15: eig 0.022 semi diverged 1.00 | avg within bound 1.00 peak 10.05
+  inst 16: eig 0.010 semi diverged 1.00 | avg within bound 1.00 peak 71.09
+  inst 17: eig 0.036 semi diverged 1.00 | avg within bound 1.00 peak 75.87
+  inst 18: eig 0.013 semi diverged 1.00 | avg within bound 1.00 peak 74.01
+  inst 19: eig 0.045 semi diverged 1.00 | avg within bound 1.00 peak 10.86
+KILL TEST: INCONCLUSIVE. K1 exact: averager unstable configs 0 (must be 0); semi-gradient on simplex features pooled unstable 0.0406 (>=0.01), >0 in 1.00 of configs (>=0.8); nonneg-sparse 0.2191 >= simplex; hard 0.0000 -> True K2 sampled: semi-gradient diverged in 1.000 of seeds over 20 unstable instances (>=0.9); averager within R/(1-g) in min 1.000 of seeds (must be 1.0) -> True
+K1 exact: averager unstable configs 0 (must be 0); semi-gradient on simplex features pooled unstable 0.0406 (>=0.01), >0 in 1.00 of configs (>=0.8); nonneg-sparse 0.2191 >= simplex; hard 0.0000 -> True
+K2 sampled: semi-gradient diverged in 1.000 of seeds over 20 unstable instances (>=0.9); averager within R/(1-g) in min 1.000 of seeds (must be 1.0) -> True

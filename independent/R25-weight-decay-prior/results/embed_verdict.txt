@@ -1,0 +1,17 @@
+KILL TEST: INCONCLUSIVE. K11 embedding prior exceeds dense: noise-induced bias(emb) > 0 and >= dense + 0.02 in 0/8 (e, rho, wd) cells (>= 6) -> False. K12 network bias follows the tabular law up to a constant: r >= 0.9 and ratio in [0.03, 0.3] in 3/3 arms (3) -> True
+  rho=0.5 wd=0.1: noise-induced bias of Q(s0,R): tab +0.0513; dense +0.0050 (se 0.0017; sigma=0 bias -0.0000); emb8 +0.0075 (se 0.0045; sigma=0 bias +0.0003); emb16 +0.0077 (se 0.0023; sigma=0 bias -0.0004)
+  rho=0.5 wd=0.3: noise-induced bias of Q(s0,R): tab +0.1464; dense +0.0135 (se 0.0030; sigma=0 bias -0.0001); emb8 +0.0162 (se 0.0032; sigma=0 bias +0.0007); emb16 +0.0168 (se 0.0038; sigma=0 bias +0.0002)
+  rho=0.1 wd=0.1: noise-induced bias of Q(s0,R): tab +0.1021; dense +0.0103 (se 0.0020; sigma=0 bias +0.0006); emb8 +0.0118 (se 0.0045; sigma=0 bias +0.0009); emb16 +0.0114 (se 0.0040; sigma=0 bias +0.0004)
+  rho=0.1 wd=0.3: noise-induced bias of Q(s0,R): tab +0.2657; dense +0.0279 (se 0.0031; sigma=0 bias -0.0002); emb8 +0.0309 (se 0.0029; sigma=0 bias +0.0005); emb16 +0.0285 (se 0.0040; sigma=0 bias +0.0009)
+  K12 dense: Pearson(network, tabular noise-induced bias) over 4 cells = 0.997 (>=0.9), ratio 0.102 ([0.03, 0.3]) -> True
+  K12 emb8: Pearson(network, tabular noise-induced bias) over 4 cells = 0.997 (>=0.9), ratio 0.116 ([0.03, 0.3]) -> True
+  K12 emb16: Pearson(network, tabular noise-induced bias) over 4 cells = 0.998 (>=0.9), ratio 0.110 ([0.03, 0.3]) -> True
+  flips (Q_R < Q_S) dense wd=0.0: sigma=0 0/16, sigma=1 4/16
+  flips (Q_R < Q_S) dense wd=0.1: sigma=0 0/16, sigma=1 5/16
+  flips (Q_R < Q_S) dense wd=0.3: sigma=0 0/16, sigma=1 6/16
+  flips (Q_R < Q_S) emb8 wd=0.0: sigma=0 0/16, sigma=1 5/16
+  flips (Q_R < Q_S) emb8 wd=0.1: sigma=0 0/16, sigma=1 4/16
+  flips (Q_R < Q_S) emb8 wd=0.3: sigma=0 0/16, sigma=1 6/16
+  flips (Q_R < Q_S) emb16 wd=0.0: sigma=0 0/16, sigma=1 5/16
+  flips (Q_R < Q_S) emb16 wd=0.1: sigma=0 0/16, sigma=1 5/16
+  flips (Q_R < Q_S) emb16 wd=0.3: sigma=0 0/16, sigma=1 6/16

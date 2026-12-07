@@ -1,0 +1,156 @@
+# R28: Under function approximation, a shaping potential is a feature with its weight fixed at 1
+
+**Question.** Potential-based reward shaping (Ng, Harada & Russell 1999) adds γΦ(s′) − Φ(s) to the reward and is taught as *policy-invariant*. It is used everywhere: distance heuristics, intrinsic-motivation potentials (Forbes et al. 2024), bootstrapped shaping (2501.00989), and LLM-scored potentials sold as "policy-invariant reward shaping from LLM feedback" (2608.18008). The invariance theorem is tabular. What is known under function approximation:
+- if Φ is linear in the features, the TD fixed point just shifts by Φ's weights (Bordelon et al., NeurIPS 2023, 2307.04841);
+- otherwise invariance "cannot be assumed" (JMLR 2024, 24-0040, App. C.1).
+
+Nobody states what happens otherwise. It is one line. For linear TD with D-weighted projection Π, the implied estimate z = (shaped estimate) + Φ satisfies z = ΠTz + (I − Π)Φ. So
+
+  **z − Q^π = (I − γΠP)⁻¹ (I − Π)(Φ − Q^π).**
+
+The same structure holds for shaped fitted Q-iteration with T* in place of T. A potential is a feature whose weight is fixed at 1. It helps exactly when it removes unrepresentable structure from the value, and hurts exactly when it adds some, amplified by the horizon factor (I − γΠP)⁻¹. Three consequences that the tabular theorem hides:
+1. Φ = V^π gives *exact* values even when V^π is not representable.
+2. With Φ = V^π + ξ the error depends on ξ alone, as (I − γΠP)⁻¹(I − Π)ξ. It is worse than no shaping exactly when ξ's unrepresentable part, after amplification, exceeds that of V^π itself. *(This item was corrected after the pilot. The pre-pilot text said "worse than no shaping" unconditionally, which the linear runs contradict: worse in 0 % of instances at η ≤ 0.5 and 35 % at η = 2.)*
+3. A noisy potential, such as LLM scores, is never free: its unrepresentable noise enters the value one-for-one, times the horizon.
+
+For a neural critic, the analogue predictor is how badly the same network fits Q* − Φ by regression.
+
+**Status.** Laptop pilot run 7 Dec 2026. **SUPPORTED**.
+- K1: the closed form predicts the sampled-TD error with Pearson 1.0000 and median deviation 0.08 % (240 cases). Φ = V gives error 0.006 against 2.10 with no shaping, although V is not representable.
+- K2: in linear control, the residual ‖(I − Π)(Q* − Φ)‖ ranks the value error with Spearman 1.000 in 50/50 MDPs.
+- K3, deep: the supervised residual ranks shaped-FQI value error with Spearman 0.80. V* + checkerboard is worse than no shaping in 10/10 seeds, and V* is better in 10/10.
+
+**Follow-up 1 (flip criterion): SUPPORTED on 50 fresh MDPs.**
+- The linearised identity predicts the shaped learner's greedy action in 87.6 % of states, against 63.8 % for the invariance baseline.
+- It ranks policy suboptimality with Spearman 0.71.
+- It predicts the flipped fraction with r = 0.86.
+
+**Follow-up 2 (flip criterion, neural critic): INCONCLUSIVE on 12 fresh gridworlds.** The environment has traps, slip and terrain costs; the learner is MLP shaped FQI. Shaping changed the neural learner's greedy action in 16–44 % of states.
+- K7 failed. The neural Neumann-series predictor agrees with the shaped learner in 76.1 % of states, against 75.6 % for invariance (threshold +5 points).
+- K8 passed narrowly: the within-seed suboptimality Spearman is 0.527 (threshold 0.5).
+- A replicate learner with another initialisation agrees with the learner in only 75.2 % of states. Per-state actions are dominated by initialisation noise, which no predictor of this kind can beat, and which the threshold did not anticipate.
+- The predictor ranks potentials but underestimates the harm by a factor of about 2.5 (6× for checkerboard). For LLM-like iid noise it fails outright, because the supervised network nearly interpolates the noise while the FQI learner does not.
+- The per-state flip criterion is a linear result. The neural claim stays at ranking potentials.
+
+Reported: tabular invariance fails at the policy level. In linear control the greedy action differs from the unshaped run in a median 37 % of states, and the potential changes suboptimality by > 0.1 in 92 % of (MDP, potential) pairs. But the direction is not predicted by residual norms (Spearman 0.21), and V* lowers value error in 100 % of MDPs while leaving the policy as good or better in only 46 %. See `notes/pilot_notes.md`.
+
+Prior work:
+- Ng, Harada & Russell 1999; Wiewiora 2003 (shaping ≡ Q-initialisation, tabular).
+- Bordelon, Masset, Kuo & Pehlevan 2023 (2307.04841; representable potentials shift the fixed point).
+- JMLR 2024 (24-0040; invariance not guaranteed under function approximation, no analysis).
+- Harutyunyan et al. 2015 (arbitrary rewards as potential-based advice).
+- Müller & Kudenko 2025 (2502.01307; potential offsets).
+- 2611.30492 ("policy invariance is not learning invariance", empirical).
+- 2608.18008 (LLM potentials).
+- Classical linear-TD error bounds (Tsitsiklis & Van Roy 1997), of which the identity is the shaped generalisation.
+
+Novelty checks (7 Dec 2026: four queries by a prior-art agent plus two of mine) found the representable case and the warning, but no general closed form, no test, and no deep analogue.
+
+## Pre-registered kill test (written before the pilot ran)
+
+**Part 1, linear policy evaluation.** 20 random Markov reward processes: 30 states, Dirichlet(0.3) transitions, γ = 0.95, rewards U(−1, 1), 6 random Gaussian features, stationary weighting. Potentials:
+- 0, V, ½V, and ΠV (representable);
+- V + ηξ and ηξ, where ξ is a random direction orthogonal to the features, scaled to std(V), with η ∈ {0.25, 0.5, 1, 2}.
+
+On-policy sampled semi-gradient TD(0), step 0.5/(1 + t/2000)^0.6, 100 000 steps, Polyak-averaged over the second half. The outcome is ‖z − V‖_D, against the closed form.
+
+**Part 2, linear control.** 50 random MDPs: 30 states, 3 actions, 24 random state-action features, uniform full-coverage weighting. Linear fitted Q-iteration (300 iterations, exact least squares), with the same family of potentials built on V*. Predictor: ‖(I − Π)(Q* − Φ)‖_D. Outcome: the value error of z against Q*.
+
+**Part 3, deep.** A 10 × 10 gridworld, goal reward 1, γ = 0.9, inputs are (x, y) coordinates. MLP 2 → 64 → 64 → 4 trained by fitted Q-iteration (40 iterations × 200 full-batch Adam steps, lr 3e-3), 10 seeds. Potentials:
+- none;
+- V*;
+- Manhattan distance;
+- V* + checkerboard (unrepresentable for a smooth network);
+- checkerboard alone;
+- V* + a linear ramp (representable).
+
+Predictor: the RMSE of the same network trained by regression on Q* − Φ for the same total number of steps. Outcome: the value error of z against Q*.
+
+- **K1.** Part 1: Pearson(measured, predicted ‖z − V‖_D) ≥ 0.95, and median relative deviation ≤ 10 %.
+- **K2.** Part 2: median within-MDP Spearman(residual, value error) ≥ 0.9.
+- **K3.** Part 3: median per-seed Spearman(supervised residual, value error) ≥ 0.7. V* + checkerboard is worse than no shaping in ≥ 80 % of seeds, and V* is better than no shaping in ≥ 80 %.
+
+SUPPORTED if K1, K2 and K3. INCONCLUSIVE if two. KILLED otherwise. Reported: greedy-policy suboptimality in parts 2 and 3, and the fraction of states whose greedy action changes under shaping in part 2 (a direct measure of invariance failure).
+
+**Smoke-test changes (before this README).** The first smoke run used greedy suboptimality as the part-2 outcome with 8 features. Every policy was near-random (suboptimality 6–10), and the Spearman with the residual was −0.23 over 4 MDPs.
+- With 24 features, the residual predicts the *value error* perfectly (Spearman 1.00 in 8/8 MDPs).
+- Neither the plain residual nor an action-centred residual predicts *greedy suboptimality* (median Spearman 0.13 and 0.23 over 12 MDPs).
+- So K2 is stated on value error with a 0.9 threshold. The policy-level result is reported, not tested. The paper will say that the law governs the value, and that the policy follows only through which action differences the residual happens to flip.
+
+## Layout
+
+| folder | contents |
+|---|---|
+| `code/` | `r28_shaping.py`, `followup_flip.py`, `followup_deepflip.py`; `code/lib/io_utils.py` |
+| `results/` | `linear.csv`, `control.csv`, `deep.csv`, `verdict.txt`, `details.txt`; follow-ups: `flip.csv`, `flip_verdict.txt`, `deepflip.csv`, `deepflip_verdict.txt`, `deepflip_parts/` |
+| `logs/` | `pilot.log`; `deepflip_probe.log`, `deepflip_seed_*.log`, `deepflip_summary.log` |
+| `notes/` | `pilot_notes.md` |
+| `paper/` | `paper_rlc.md` draft |
+
+## Run
+
+```bash
+python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python code/r28_shaping.py --smoke
+.venv/bin/python code/r28_shaping.py --linear --control --deep
+```
+
+## Follow-up 1: a policy-level flip criterion (pre-registered 7 Dec 2026, before running)
+
+The pilot showed that shaping changes the greedy policy in 37 % of states, and that residual norms do not predict the direction. The policy follows the *action differences* of the error. Linearise the shaped fitted-Q fixed point around Q*, with P_{π*} the state-action transition matrix under the optimal policy:
+
+  e = (I − γΠP_{π*})⁻¹ (I − Π)(Φ − Q*),   predicted greedy action = argmax_a (Q* + e)(s, a).
+
+State s flips exactly when some action's error advantage e(s, a) − e(s, a*) exceeds its true gap Q*(s, a*) − Q*(s, a). A design probe on 15 MDPs (seeds 1000+, overlapping the pilot's) found 88 % agreement against 67 % for the invariance baseline, and a suboptimality Spearman of 0.67. The thresholds below are set under those numbers. The test uses 50 fresh MDPs (seeds 5000+), the same generator as part 2 (30 states, 3 actions, 24 features), and the same 11 potentials. Script: `code/followup_flip.py`.
+
+- **K5.** The predicted greedy action equals the shaped-FQI greedy action in ≥ 80 % of states pooled. On shaped runs it beats the invariance baseline (shaped greedy = unshaped greedy) by ≥ 10 points.
+- **K6.** The median within-MDP Spearman(predicted suboptimality, actual suboptimality) is ≥ 0.5.
+
+SUPPORTED if both. INCONCLUSIVE if one. KILLED if neither.
+
+## Follow-up 2: the flip criterion for a neural critic in a harder environment (pre-registered 7 Dec 2026 14:35, before running)
+
+The pilot's deep gridworld was too easy: only the checkerboard potentials changed its policy. This test asks whether the follow-up 1 criterion, with a neural stand-in for Π, predicts the greedy action of an MLP critic trained by shaped fitted Q-iteration. Script: `code/followup_deepflip.py`.
+
+**Environment.** One 12 × 12 gridworld per seed:
+- a random goal (+1 on entry, terminal) and 14 random traps (−1 on entry, terminal);
+- a random terrain cost U(0, 0.04) per step, so action gaps are small;
+- slip 0.1 (a uniformly random action), γ = 0.9;
+- inputs are (x, y) in [−1, 1]; terminal states are not trained on.
+
+**Learner.** MLP 2 → 64 → 64 → 4, shaped fitted Q-iteration with expected targets, 150 iterations × 100 full-batch Adam steps, lr decaying geometrically from 3e-3 to 3e-4. The 10 learners of a seed share one initialisation.
+
+**Potentials (10).** All scaled to std(V*):
+- none, V*;
+- distance (negative Manhattan distance to the goal, ignoring traps);
+- smooth (a random low-frequency Fourier potential), and V* + 0.5 smooth;
+- checkerboard, and V* + 0.5 checkerboard;
+- LLM-like scores V* + η·iid noise, η ∈ {0.25, 0.5, 1}.
+
+**Seeds.** 6000–6011 (12 fresh environments).
+
+**Predictors.** Both use network initialisations different from the learner's.
+- **(a)** e₀ = f + Φ − Q*, where f is the same architecture regressed on Q* − Φ for the same 15 000 steps, with no bootstrapping. This is the neural (I − Π)(Φ − Q*).
+- **(b), primary.** The neural Neumann series e = e₀ + Fit(γP_{π*}e): a second network of the same architecture is iterated 150 × 100 steps on the target γP_{π*}e. This is the neural (I − γΠP_{π*})⁻¹e₀.
+- The predicted greedy action is argmax_a(Q* + e).
+- The baseline is invariance: the shaped learner's greedy action equals the unshaped learner's.
+
+**Kill tests**, on predictor (b). Both thresholds were written into the code before any probe ran and have not been changed.
+- **K7.** Over shaped runs (9 potentials × 12 seeds), mean agreement with the shaped learner's greedy action beats the invariance baseline by ≥ 5 points.
+- **K8.** The median within-seed Spearman(predicted, actual policy suboptimality) across the 10 potentials is ≥ 0.5.
+
+SUPPORTED if both. INCONCLUSIVE if one. KILLED if neither.
+
+**Reported, not tested:**
+- predictor (a) on the same metrics;
+- agreement on the states whose action shaping changed relative to the unshaped learner (the invariance baseline scores 0 there by construction);
+- a replicate learner per potential with another initialisation, the noise ceiling on agreement;
+- value error and supervised residual.
+
+**Probes disclosed** (seed 999 only, never used in the test; `logs/deepflip_probe.log`):
+1. γ = 0.95, slip 0.2, 30 × 150 steps, constant lr. The unshaped learner had not converged: 47 % of states off π*.
+2. 150 × 100 steps. FQI value error was about 20× the supervised residual.
+3. Adds lr decay and replicate learners. Replicate agreement was only 0.36–0.67, so the learner was unstable.
+4. γ = 0.9, slip 0.1. This is the configuration above. Learner error is comparable to the supervised residual. Shaping changes 11–31 % of greedy actions relative to the unshaped run.
+
+The environment changes were chosen to make the learner converge, not to favour the predictor. On probe 4, predictor (b) tied the invariance baseline (0.788 vs 0.788; K7 would fail) and had a suboptimality Spearman of 0.59. **I expect K7 to fail.**

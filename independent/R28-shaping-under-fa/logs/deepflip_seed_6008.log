@@ -1,0 +1,12 @@
+  seed 6008: learners + supervised done [98s]
+  seed 6008: amplified done [122s]
+    none           chg 0.00 flips 0.12 agree a/b/inv/rep 0.88/0.88/1.00/0.84 subopt 0.004 pred a/b 0.000/0.000 qerr 0.018 sup 0.005
+    V*             chg 0.13 flips 0.08 agree a/b/inv/rep 0.96/0.93/0.87/0.90 subopt 0.001 pred a/b 0.001/0.001 qerr 0.005 sup 0.003
+    distance       chg 0.16 flips 0.12 agree a/b/inv/rep 0.84/0.84/0.84/0.88 subopt 0.006 pred a/b 0.002/0.002 qerr 0.012 sup 0.013
+    smooth         chg 0.15 flips 0.07 agree a/b/inv/rep 0.87/0.87/0.85/0.88 subopt 0.001 pred a/b 0.004/0.003 qerr 0.009 sup 0.006
+    V*+0.5smooth   chg 0.16 flips 0.09 agree a/b/inv/rep 0.85/0.88/0.84/0.88 subopt 0.002 pred a/b 0.007/0.003 qerr 0.006 sup 0.021
+    checker        chg 0.26 flips 0.22 agree a/b/inv/rep 0.69/0.74/0.74/0.54 subopt 0.075 pred a/b 0.048/0.027 qerr 0.040 sup 0.027
+    V*+0.5checker  chg 0.18 flips 0.14 agree a/b/inv/rep 0.81/0.82/0.82/0.79 subopt 0.025 pred a/b 0.003/0.003 qerr 0.025 sup 0.011
+    V*+0.25iid     chg 0.16 flips 0.10 agree a/b/inv/rep 0.88/0.88/0.84/0.76 subopt 0.011 pred a/b 0.001/0.004 qerr 0.022 sup 0.012
+    V*+0.5iid      chg 0.16 flips 0.12 agree a/b/inv/rep 0.88/0.86/0.84/0.91 subopt 0.003 pred a/b 0.003/0.003 qerr 0.011 sup 0.011
+    V*+1iid        chg 0.20 flips 0.16 agree a/b/inv/rep 0.81/0.80/0.80/0.84 subopt 0.007 pred a/b 0.003/0.003 qerr 0.019 sup 0.011

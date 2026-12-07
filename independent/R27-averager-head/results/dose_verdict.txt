@@ -1,0 +1,33 @@
+KILL TEST: KILLED. K9 topk+l2@c: divergence c=0.5:0.00 c=1:0.00 c=2:0.00 c=4:0.00 c=8:0.00 c=16:0.00; monotone (each step >= previous - 0.10) True; c=0.5 <= 0.05 and c=16 >= 0.50 False; critical c (first >= 0.50) None K9 sem_semi+l2@c: divergence c=0.5:0.00 c=1:0.00 c=2:0.00 c=4:0.00 c=8:0.00 c=16:0.00; monotone (each step >= previous - 0.10) True; c=0.5 <= 0.05 and c=16 >= 0.50 False; critical c (first >= 0.50) None K9 -> False K10 target net (hard copy every 500): (i) every bounded arm <= 0.05: max 0.00 True; (ii) gap mean unbounded - mean bounded 0.062 - 0.000 = 0.062 >= 0.20 False; (iii) mean unbounded with target 0.062 <= without (same seeds) 0.575 - 0.10 True -> False
+K9 topk+l2@c: divergence c=0.5:0.00 c=1:0.00 c=2:0.00 c=4:0.00 c=8:0.00 c=16:0.00; monotone (each step >= previous - 0.10) True; c=0.5 <= 0.05 and c=16 >= 0.50 False; critical c (first >= 0.50) None
+K9 sem_semi+l2@c: divergence c=0.5:0.00 c=1:0.00 c=2:0.00 c=4:0.00 c=8:0.00 c=16:0.00; monotone (each step >= previous - 0.10) True; c=0.5 <= 0.05 and c=16 >= 0.50 False; critical c (first >= 0.50) None
+K9 -> False
+K10 target net (hard copy every 500): (i) every bounded arm <= 0.05: max 0.00 True; (ii) gap mean unbounded - mean bounded 0.062 - 0.000 = 0.062 >= 0.20 False; (iii) mean unbounded with target 0.062 <= without (same seeds) 0.575 - 0.10 True -> False
+  topk lr=0.001: c=0.5:0.00 c=1:0.00 c=2:0.00 c=4:0.00 c=8:0.00 c=16:0.00  (rigorous c_reach 1.98: max divergence below it 0.00; heuristic c_reach 6.25)
+  topk lr=0.003: c=0.5:0.00 c=1:0.00 c=2:0.00 c=4:0.00 c=8:0.00 c=16:0.00  (rigorous c_reach 0.66: max divergence below it 0.00; heuristic c_reach 2.08)
+  topk+l2 c=0.5  diverged 0.00  median q_rmse   35.14  median peak/bound 0.34  median updates 20000
+  topk+l2 c=1    diverged 0.00  median q_rmse   20.89  median peak/bound 0.50  median updates 20000
+  topk+l2 c=2    diverged 0.00  median q_rmse   19.34  median peak/bound 0.64  median updates 20000
+  topk+l2 c=4    diverged 0.00  median q_rmse   14.38  median peak/bound 0.79  median updates 20000
+  topk+l2 c=8    diverged 0.00  median q_rmse   10.98  median peak/bound 0.82  median updates 20000
+  topk+l2 c=16   diverged 0.00  median q_rmse   12.30  median peak/bound 0.87  median updates 20000
+  sem_semi lr=0.001: c=0.5:0.00 c=1:0.00 c=2:0.00 c=4:0.00 c=8:0.00 c=16:0.00  (rigorous c_reach 1.98: max divergence below it 0.00; heuristic c_reach 6.25)
+  sem_semi lr=0.003: c=0.5:0.00 c=1:0.00 c=2:0.00 c=4:0.00 c=8:0.00 c=16:0.00  (rigorous c_reach 0.66: max divergence below it 0.00; heuristic c_reach 2.08)
+  sem_semi+l2 c=0.5  diverged 0.00  median q_rmse   13.21  median peak/bound 0.56  median updates 20000
+  sem_semi+l2 c=1    diverged 0.00  median q_rmse    7.68  median peak/bound 0.61  median updates 20000
+  sem_semi+l2 c=2    diverged 0.00  median q_rmse    8.31  median peak/bound 0.64  median updates 20000
+  sem_semi+l2 c=4    diverged 0.00  median q_rmse    5.04  median peak/bound 0.65  median updates 20000
+  sem_semi+l2 c=8    diverged 0.00  median q_rmse    4.02  median peak/bound 0.66  median updates 20000
+  sem_semi+l2 c=16   diverged 0.00  median q_rmse    4.95  median peak/bound 0.68  median updates 20000
+  target dense_ln        bounded tgt=500  diverged 0.00  median q_rmse   48.72  median value 0.943  median peak/bound 0.23
+  target sem_semi        bounded tgt=500  diverged 0.00  median q_rmse   46.92  median value 0.924  median peak/bound 0.23
+  target topk+l2         bounded tgt=500  diverged 0.00  median q_rmse   47.74  median value 0.924  median peak/bound 0.23
+  target dense+l2        bounded tgt=500  diverged 0.00  median q_rmse   48.43  median value 0.950  median peak/bound 0.22
+  target dense           UNBOUND tgt=0    diverged 0.65  median q_rmse  204.67  median value 0.622  median peak/bound 10.05
+  target dense           UNBOUND tgt=500  diverged 0.00  median q_rmse   41.09  median value 0.799  median peak/bound 0.30
+  target topk            UNBOUND tgt=0    diverged 0.55  median q_rmse   63.53  median value 0.696  median peak/bound 10.08
+  target topk            UNBOUND tgt=500  diverged 0.00  median q_rmse   43.42  median value 0.883  median peak/bound 0.28
+  target sem_semi+scale  UNBOUND tgt=0    diverged 1.00  median q_rmse     nan  median value nan  median peak/bound 11.76
+  target sem_semi+scale  UNBOUND tgt=500  diverged 0.25  median q_rmse   40.44  median value 0.554  median peak/bound 1.02
+  target dense_ln+scale  UNBOUND tgt=0    diverged 0.10  median q_rmse    4.88  median value 0.887  median peak/bound 2.01
+  target dense_ln+scale  UNBOUND tgt=500  diverged 0.00  median q_rmse   45.54  median value 0.923  median peak/bound 0.24

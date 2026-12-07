@@ -1,0 +1,94 @@
+  linear inst 0: none 2.334/2.334  V 0.007/0.000
+  linear inst 1: none 0.841/0.839  V 0.006/0.000
+  linear inst 2: none 0.952/0.951  V 0.007/0.000
+  linear inst 3: none 2.552/2.552  V 0.005/0.000
+  linear inst 4: none 0.673/0.672  V 0.005/0.000
+  linear inst 5: none 0.589/0.588  V 0.005/0.000
+  linear inst 6: none 0.573/0.574  V 0.015/0.000
+  linear inst 7: none 2.438/2.440  V 0.009/0.000
+  linear inst 8: none 2.063/2.063  V 0.008/0.000
+  linear inst 9: none 0.607/0.609  V 0.002/0.000
+  linear inst 10: none 2.979/2.976  V 0.004/0.000
+  linear inst 11: none 4.836/4.837  V 0.007/0.000
+  linear inst 12: none 3.678/3.677  V 0.003/0.000
+  linear inst 13: none 1.991/1.994  V 0.011/0.000
+  linear inst 14: none 4.529/4.528  V 0.005/0.000
+  linear inst 15: none 2.138/2.136  V 0.005/0.000
+  linear inst 16: none 1.314/1.315  V 0.005/0.000
+  linear inst 17: none 2.818/2.817  V 0.007/0.000
+  linear inst 18: none 6.479/6.478  V 0.005/0.000
+  linear inst 19: none 0.507/0.506  V 0.007/0.000
+  control inst 0: none:4.35 V*:4.80 half_V*:4.51 V*+noise0.25:5.36 noise0.25:4.36 V*+noise0.5:6.99 noise0.5:4.74 V*+noise1.0:6.76 noise1.0:5.96 V*+noise2.0:7.29 noise2.0:7.31
+  control inst 1: none:5.39 V*:8.00 half_V*:4.78 V*+noise0.25:5.95 noise0.25:7.00 V*+noise0.5:6.88 noise0.5:7.00 V*+noise1.0:7.14 noise1.0:6.60 V*+noise2.0:8.62 noise2.0:5.52
+  control inst 2: none:5.96 V*:4.98 half_V*:4.78 V*+noise0.25:4.85 noise0.25:5.59 V*+noise0.5:4.85 noise0.5:5.59 V*+noise1.0:4.77 noise1.0:4.86 V*+noise2.0:5.68 noise2.0:4.55
+  control inst 3: none:3.55 V*:2.88 half_V*:2.20 V*+noise0.25:1.83 noise0.25:3.86 V*+noise0.5:1.83 noise0.5:3.65 V*+noise1.0:3.77 noise1.0:4.46 V*+noise2.0:4.18 noise2.0:6.74
+  control inst 4: none:4.31 V*:6.55 half_V*:2.86 V*+noise0.25:7.41 noise0.25:4.31 V*+noise0.5:7.41 noise0.5:5.73 V*+noise1.0:7.41 noise1.0:5.73 V*+noise2.0:8.22 noise2.0:6.55
+  control inst 5: none:3.17 V*:4.45 half_V*:1.85 V*+noise0.25:4.75 noise0.25:3.24 V*+noise0.5:4.26 noise0.5:4.81 V*+noise1.0:3.97 noise1.0:5.20 V*+noise2.0:6.85 noise2.0:5.61
+  control inst 6: none:4.80 V*:6.80 half_V*:4.26 V*+noise0.25:8.31 noise0.25:4.85 V*+noise0.5:8.24 noise0.5:4.71 V*+noise1.0:7.26 noise1.0:6.07 V*+noise2.0:9.53 noise2.0:7.09
+  control inst 7: none:2.25 V*:3.87 half_V*:3.62 V*+noise0.25:3.42 noise0.25:2.70 V*+noise0.5:2.99 noise0.5:3.86 V*+noise1.0:4.84 noise1.0:5.16 V*+noise2.0:6.17 noise2.0:5.99
+  control inst 8: none:8.32 V*:4.85 half_V*:4.27 V*+noise0.25:4.51 noise0.25:8.81 V*+noise0.5:3.88 noise0.5:10.51 V*+noise1.0:4.66 noise1.0:10.40 V*+noise2.0:4.93 noise2.0:9.91
+  control inst 9: none:5.37 V*:3.32 half_V*:5.43 V*+noise0.25:2.38 noise0.25:5.37 V*+noise0.5:2.38 noise0.5:5.37 V*+noise1.0:2.37 noise1.0:5.35 V*+noise2.0:5.13 noise2.0:5.68
+  control inst 10: none:3.54 V*:3.79 half_V*:2.00 V*+noise0.25:3.79 noise0.25:4.23 V*+noise0.5:3.79 noise0.5:3.94 V*+noise1.0:3.72 noise1.0:5.45 V*+noise2.0:4.02 noise2.0:5.29
+  control inst 11: none:7.98 V*:8.87 half_V*:5.89 V*+noise0.25:7.66 noise0.25:8.77 V*+noise0.5:7.06 noise0.5:8.77 V*+noise1.0:9.08 noise1.0:9.12 V*+noise2.0:9.53 noise2.0:10.20
+  control inst 12: none:4.12 V*:4.76 half_V*:3.57 V*+noise0.25:3.70 noise0.25:4.04 V*+noise0.5:3.39 noise0.5:3.85 V*+noise1.0:3.90 noise1.0:3.67 V*+noise2.0:5.02 noise2.0:6.53
+  control inst 13: none:3.65 V*:4.97 half_V*:3.57 V*+noise0.25:5.49 noise0.25:4.50 V*+noise0.5:6.58 noise0.5:4.56 V*+noise1.0:6.84 noise1.0:4.79 V*+noise2.0:6.94 noise2.0:5.11
+  control inst 14: none:4.54 V*:6.93 half_V*:5.07 V*+noise0.25:6.20 noise0.25:4.20 V*+noise0.5:6.62 noise0.5:5.55 V*+noise1.0:5.80 noise1.0:7.97 V*+noise2.0:6.49 noise2.0:8.72
+  control inst 15: none:5.31 V*:6.50 half_V*:5.65 V*+noise0.25:6.50 noise0.25:5.18 V*+noise0.5:4.90 noise0.5:5.18 V*+noise1.0:5.85 noise1.0:5.18 V*+noise2.0:8.42 noise2.0:6.34
+  control inst 16: none:5.33 V*:2.61 half_V*:3.67 V*+noise0.25:2.88 noise0.25:5.17 V*+noise0.5:4.81 noise0.5:4.89 V*+noise1.0:4.81 noise1.0:3.67 V*+noise2.0:5.11 noise2.0:5.49
+  control inst 17: none:6.90 V*:3.98 half_V*:3.77 V*+noise0.25:4.61 noise0.25:7.32 V*+noise0.5:4.38 noise0.5:8.85 V*+noise1.0:3.63 noise1.0:8.46 V*+noise2.0:6.85 noise2.0:8.44
+  control inst 18: none:4.76 V*:3.76 half_V*:3.43 V*+noise0.25:3.92 noise0.25:6.05 V*+noise0.5:5.15 noise0.5:7.57 V*+noise1.0:7.15 noise1.0:8.15 V*+noise2.0:8.23 noise2.0:9.97
+  control inst 19: none:5.13 V*:5.86 half_V*:6.16 V*+noise0.25:5.14 noise0.25:5.02 V*+noise0.5:5.14 noise0.5:5.02 V*+noise1.0:6.85 noise1.0:5.34 V*+noise2.0:7.08 noise2.0:6.03
+  control inst 20: none:6.09 V*:5.53 half_V*:4.81 V*+noise0.25:7.64 noise0.25:6.07 V*+noise0.5:7.64 noise0.5:6.01 V*+noise1.0:6.34 noise1.0:6.98 V*+noise2.0:8.57 noise2.0:7.97
+  control inst 21: none:8.62 V*:8.69 half_V*:7.36 V*+noise0.25:8.69 noise0.25:8.13 V*+noise0.5:8.27 noise0.5:6.83 V*+noise1.0:9.24 noise1.0:7.51 V*+noise2.0:9.33 noise2.0:9.21
+  control inst 22: none:3.53 V*:5.19 half_V*:2.93 V*+noise0.25:4.70 noise0.25:3.60 V*+noise0.5:4.85 noise0.5:3.60 V*+noise1.0:4.65 noise1.0:4.25 V*+noise2.0:6.04 noise2.0:6.03
+  control inst 23: none:7.72 V*:7.07 half_V*:7.11 V*+noise0.25:7.07 noise0.25:7.52 V*+noise0.5:7.07 noise0.5:7.52 V*+noise1.0:6.94 noise1.0:8.87 V*+noise2.0:9.74 noise2.0:10.58
+  control inst 24: none:6.90 V*:6.81 half_V*:6.05 V*+noise0.25:7.05 noise0.25:6.90 V*+noise0.5:7.07 noise0.5:7.79 V*+noise1.0:6.57 noise1.0:8.36 V*+noise2.0:8.33 noise2.0:9.46
+  control inst 25: none:4.99 V*:7.12 half_V*:5.63 V*+noise0.25:6.63 noise0.25:6.34 V*+noise0.5:6.72 noise0.5:6.52 V*+noise1.0:6.76 noise1.0:7.81 V*+noise2.0:8.12 noise2.0:8.02
+  control inst 26: none:6.51 V*:6.25 half_V*:7.06 V*+noise0.25:5.86 noise0.25:7.02 V*+noise0.5:5.97 noise0.5:8.15 V*+noise1.0:5.71 noise1.0:7.59 V*+noise2.0:6.64 noise2.0:7.23
+  control inst 27: none:4.84 V*:5.32 half_V*:3.17 V*+noise0.25:5.98 noise0.25:5.62 V*+noise0.5:5.77 noise0.5:6.07 V*+noise1.0:5.82 noise1.0:6.28 V*+noise2.0:6.25 noise2.0:5.64
+  control inst 28: none:5.92 V*:3.74 half_V*:5.32 V*+noise0.25:3.15 noise0.25:6.21 V*+noise0.5:3.89 noise0.5:6.21 V*+noise1.0:4.28 noise1.0:5.13 V*+noise2.0:4.28 noise2.0:5.21
+  control inst 29: none:5.14 V*:7.16 half_V*:4.58 V*+noise0.25:7.43 noise0.25:4.00 V*+noise0.5:8.09 noise0.5:5.00 V*+noise1.0:5.83 noise1.0:5.59 V*+noise2.0:7.15 noise2.0:9.75
+  control inst 30: none:6.12 V*:6.44 half_V*:4.19 V*+noise0.25:5.39 noise0.25:6.27 V*+noise0.5:4.82 noise0.5:7.95 V*+noise1.0:4.71 noise1.0:8.26 V*+noise2.0:7.44 noise2.0:9.89
+  control inst 31: none:7.13 V*:5.78 half_V*:5.05 V*+noise0.25:5.52 noise0.25:7.11 V*+noise0.5:5.91 noise0.5:7.11 V*+noise1.0:5.18 noise1.0:6.59 V*+noise2.0:5.61 noise2.0:7.47
+  control inst 32: none:7.89 V*:7.86 half_V*:7.08 V*+noise0.25:7.55 noise0.25:8.75 V*+noise0.5:7.65 noise0.5:8.87 V*+noise1.0:12.80 noise1.0:9.63 V*+noise2.0:11.54 noise2.0:12.37
+  control inst 33: none:6.67 V*:8.16 half_V*:5.04 V*+noise0.25:8.86 noise0.25:6.67 V*+noise0.5:7.57 noise0.5:6.59 V*+noise1.0:7.76 noise1.0:7.48 V*+noise2.0:7.61 noise2.0:8.01
+  control inst 34: none:6.40 V*:4.82 half_V*:5.07 V*+noise0.25:4.00 noise0.25:6.45 V*+noise0.5:4.00 noise0.5:4.94 V*+noise1.0:5.38 noise1.0:4.55 V*+noise2.0:5.17 noise2.0:4.75
+  control inst 35: none:6.29 V*:5.60 half_V*:4.49 V*+noise0.25:4.75 noise0.25:6.23 V*+noise0.5:4.57 noise0.5:6.85 V*+noise1.0:5.24 noise1.0:8.30 V*+noise2.0:6.75 noise2.0:7.93
+  control inst 36: none:5.60 V*:8.41 half_V*:4.27 V*+noise0.25:7.89 noise0.25:4.00 V*+noise0.5:7.67 noise0.5:4.82 V*+noise1.0:6.27 noise1.0:4.82 V*+noise2.0:7.08 noise2.0:6.78
+  control inst 37: none:3.98 V*:2.58 half_V*:3.19 V*+noise0.25:5.12 noise0.25:5.30 V*+noise0.5:6.32 noise0.5:5.81 V*+noise1.0:8.04 noise1.0:9.10 V*+noise2.0:8.23 noise2.0:9.38
+  control inst 38: none:5.37 V*:7.04 half_V*:4.26 V*+noise0.25:6.81 noise0.25:5.37 V*+noise0.5:6.72 noise0.5:5.56 V*+noise1.0:7.49 noise1.0:6.47 V*+noise2.0:5.92 noise2.0:6.22
+  control inst 39: none:3.48 V*:5.48 half_V*:4.74 V*+noise0.25:5.32 noise0.25:4.14 V*+noise0.5:5.35 noise0.5:3.49 V*+noise1.0:5.17 noise1.0:4.94 V*+noise2.0:8.04 noise2.0:6.43
+  control inst 40: none:4.10 V*:5.57 half_V*:4.30 V*+noise0.25:4.56 noise0.25:4.10 V*+noise0.5:5.26 noise0.5:5.29 V*+noise1.0:4.84 noise1.0:6.35 V*+noise2.0:5.51 noise2.0:6.66
+  control inst 41: none:5.24 V*:6.46 half_V*:4.85 V*+noise0.25:5.96 noise0.25:6.42 V*+noise0.5:5.38 noise0.5:6.42 V*+noise1.0:5.71 noise1.0:7.03 V*+noise2.0:5.27 noise2.0:7.11
+  control inst 42: none:5.26 V*:7.35 half_V*:5.96 V*+noise0.25:7.92 noise0.25:5.26 V*+noise0.5:8.73 noise0.5:5.26 V*+noise1.0:9.90 noise1.0:5.03 V*+noise2.0:8.73 noise2.0:6.71
+  control inst 43: none:5.97 V*:5.01 half_V*:4.11 V*+noise0.25:5.01 noise0.25:5.33 V*+noise0.5:4.83 noise0.5:4.67 V*+noise1.0:5.63 noise1.0:5.76 V*+noise2.0:6.93 noise2.0:5.45
+  control inst 44: none:7.38 V*:5.81 half_V*:5.21 V*+noise0.25:5.81 noise0.25:6.32 V*+noise0.5:5.31 noise0.5:5.76 V*+noise1.0:5.11 noise1.0:6.88 V*+noise2.0:6.07 noise2.0:8.05
+  control inst 45: none:10.16 V*:7.72 half_V*:5.17 V*+noise0.25:8.52 noise0.25:11.35 V*+noise0.5:9.26 noise0.5:10.51 V*+noise1.0:9.18 noise1.0:9.96 V*+noise2.0:8.50 noise2.0:9.75
+  control inst 46: none:7.29 V*:6.61 half_V*:6.04 V*+noise0.25:6.74 noise0.25:7.22 V*+noise0.5:6.34 noise0.5:7.37 V*+noise1.0:6.57 noise1.0:7.18 V*+noise2.0:5.53 noise2.0:6.52
+  control inst 47: none:6.19 V*:4.85 half_V*:6.11 V*+noise0.25:3.93 noise0.25:3.81 V*+noise0.5:4.68 noise0.5:4.77 V*+noise1.0:4.66 noise1.0:7.07 V*+noise2.0:4.87 noise2.0:8.32
+  control inst 48: none:5.00 V*:3.34 half_V*:3.52 V*+noise0.25:3.43 noise0.25:5.76 V*+noise0.5:3.75 noise0.5:5.04 V*+noise1.0:6.92 noise1.0:5.36 V*+noise2.0:7.88 noise2.0:5.89
+  control inst 49: none:5.24 V*:8.36 half_V*:6.62 V*+noise0.25:8.66 noise0.25:5.32 V*+noise0.5:7.71 noise0.5:6.15 V*+noise1.0:6.93 noise1.0:6.37 V*+noise2.0:6.57 noise2.0:7.06
+  deep FQI iter 10/40 [91s]
+  deep FQI iter 20/40 [183s]
+  deep FQI iter 30/40 [274s]
+  deep FQI iter 40/40 [363s]
+  none         q_err 0.0063  subopt 0.0000  sup_residual 0.0006
+  V*           q_err 0.0017  subopt 0.0000  sup_residual 0.0003
+  manhattan    q_err 0.0037  subopt 0.0000  sup_residual 0.0012
+  V*+checker   q_err 0.0380  subopt 0.0000  sup_residual 0.0156
+  checker      q_err 0.0392  subopt 0.0000  sup_residual 0.0067
+  V*+smooth    q_err 0.0019  subopt 0.0000  sup_residual 0.0004
+KILL TEST: SUPPORTED. K1 linear evaluation: Pearson(measured, predicted error) = 1.0000 (>=0.95), median rel. deviation 0.0008 (<=0.10), 240 (instance, potential) pairs -> True K2 linear control: median within-MDP Spearman(residual |(I-Pi)(Q*-p)|_D, value error of z) = 1.000 (>=0.9) over 50 MDPs; FQI converged in 1.000 of runs -> True K3 deep: median per-seed Spearman(supervised residual of Q*-p, shaped FQI value error) = 0.800 (>=0.7); V*+checker worse than no shaping in 1.00 of seeds (>=0.8); V* better in 1.00 (>=0.8) -> True
+K1 linear evaluation: Pearson(measured, predicted error) = 1.0000 (>=0.95), median rel. deviation 0.0008 (<=0.10), 240 (instance, potential) pairs -> True
+  p=V: median measured error 0.0057 vs no shaping 2.1004
+K2 linear control: median within-MDP Spearman(residual |(I-Pi)(Q*-p)|_D, value error of z) = 1.000 (>=0.9) over 50 MDPs; FQI converged in 1.000 of runs -> True
+  (reported) median within-MDP Spearman(residual, greedy suboptimality) = 0.205
+  (reported) tabular invariance violated: greedy action differs from the unshaped run in a median 0.367 of states; potential changes suboptimality by > 0.1 in 0.92 of (MDP, potential) pairs
+  (reported) p=V*: value error lower than no shaping in 1.00 of MDPs; suboptimality lower-or-equal in 0.46
+K3 deep: median per-seed Spearman(supervised residual of Q*-p, shaped FQI value error) = 0.800 (>=0.7); V*+checker worse than no shaping in 1.00 of seeds (>=0.8); V* better in 1.00 (>=0.8) -> True
+  deep V*           q_err 0.0017 subopt 0.0000 sup_residual 0.0003
+  deep V*+checker   q_err 0.0380 subopt 0.0000 sup_residual 0.0156
+  deep V*+smooth    q_err 0.0019 subopt 0.0000 sup_residual 0.0004
+  deep checker      q_err 0.0392 subopt 0.0000 sup_residual 0.0067
+  deep manhattan    q_err 0.0037 subopt 0.0000 sup_residual 0.0012
+  deep none         q_err 0.0063 subopt 0.0000 sup_residual 0.0006

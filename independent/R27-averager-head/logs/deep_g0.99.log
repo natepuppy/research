@@ -1,0 +1,19 @@
+  g=0.99 lr=0.001 dense     diverged 0.50 rmse 87.366 value 0.699 [18s]
+  g=0.99 lr=0.001 dense_ln  diverged 0.00 rmse 5.644 value 0.961 [56s]
+  g=0.99 lr=0.001 topk      diverged 0.60 rmse 143.695 value 0.646 [86s]
+  g=0.99 lr=0.001 sem_semi  diverged 0.00 rmse 10.532 value 0.871 [140s]
+  g=0.99 lr=0.001 sem_avg_S30 diverged 0.00 rmse 32.337 value 0.721 [192s]
+  g=0.99 lr=0.003 dense     diverged 0.50 rmse 72.212 value 0.760 [206s]
+  g=0.99 lr=0.003 dense_ln  diverged 0.00 rmse 3.561 value 0.922 [244s]
+  g=0.99 lr=0.003 topk      diverged 0.70 rmse 72.755 value 0.542 [266s]
+  g=0.99 lr=0.003 sem_semi  diverged 0.00 rmse 2.793 value 0.861 [317s]
+  g=0.99 lr=0.003 sem_avg_S30 diverged 0.00 rmse 34.264 value 0.687 [367s]
+KILL TEST: SUPPORTED. K1 exact: averager unstable configs 0 (must be 0); semi-gradient on simplex features pooled unstable 0.0406 (>=0.01), >0 in 1.00 of configs (>=0.8); nonneg-sparse 0.2191 >= simplex; hard 0.0000 -> True K2 sampled: semi-gradient diverged in 1.000 of seeds over 20 unstable instances (>=0.9); averager within R/(1-g) in min 1.000 of seeds (must be 1.0) -> True K3 deep, gamma=0.99, no target net: divergence dense 0.500, dense_ln 0.000, sem_avg_S30 0.000, sem_semi 0.000, topk 0.650; averager exceeded R/(1-g) in 0.000 of all runs -> True
+K1 exact: averager unstable configs 0 (must be 0); semi-gradient on simplex features pooled unstable 0.0406 (>=0.01), >0 in 1.00 of configs (>=0.8); nonneg-sparse 0.2191 >= simplex; hard 0.0000 -> True
+K2 sampled: semi-gradient diverged in 1.000 of seeds over 20 unstable instances (>=0.9); averager within R/(1-g) in min 1.000 of seeds (must be 1.0) -> True
+K3 deep, gamma=0.99, no target net: divergence dense 0.500, dense_ln 0.000, sem_avg_S30 0.000, sem_semi 0.000, topk 0.650; averager exceeded R/(1-g) in 0.000 of all runs -> True
+  K4 g=0.99 dense        diverged 0.50  median q_rmse (finite) 79.79  median normalized value 0.730  median peak|Q|/bound 8.52
+  K4 g=0.99 dense_ln     diverged 0.00  median q_rmse (finite) 4.64  median normalized value 0.947  median peak|Q|/bound 0.69
+  K4 g=0.99 sem_avg_S30  diverged 0.00  median q_rmse (finite) 33.98  median normalized value 0.711  median peak|Q|/bound 0.38
+  K4 g=0.99 sem_semi     diverged 0.00  median q_rmse (finite) 5.04  median normalized value 0.867  median peak|Q|/bound 0.70
+  K4 g=0.99 topk         diverged 0.65  median q_rmse (finite) 103.55  median normalized value 0.619  median peak|Q|/bound 10.09

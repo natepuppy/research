@@ -1,0 +1,40 @@
+  dense t=5000/40000 60s
+  dense t=10000/40000 127s
+  dense t=15000/40000 195s
+  dense t=20000/40000 262s
+  dense t=25000/40000 330s
+  dense t=30000/40000 398s
+  dense t=35000/40000 463s
+  dense t=40000/40000 526s
+  dense prediction group 1/32 0s
+  dense prediction group 2/32 0s
+  dense prediction group 3/32 0s
+  dense prediction group 4/32 0s
+  dense prediction group 5/32 0s
+  dense prediction group 6/32 0s
+  dense prediction group 7/32 0s
+  dense prediction group 8/32 0s
+  dense prediction group 9/32 0s
+  dense prediction group 10/32 0s
+  dense prediction group 11/32 1s
+  dense prediction group 12/32 1s
+  dense prediction group 13/32 1s
+  dense prediction group 14/32 1s
+  dense prediction group 15/32 1s
+  dense prediction group 16/32 1s
+  dense prediction group 17/32 1s
+  dense prediction group 18/32 1s
+  dense prediction group 19/32 1s
+  dense prediction group 20/32 1s
+  dense prediction group 21/32 1s
+  dense prediction group 22/32 1s
+  dense prediction group 23/32 1s
+  dense prediction group 24/32 1s
+  dense prediction group 25/32 1s
+  dense prediction group 26/32 1s
+  dense prediction group 27/32 1s
+  dense prediction group 28/32 1s
+  dense prediction group 29/32 1s
+  dense prediction group 30/32 1s
+  dense prediction group 31/32 1s
+  dense prediction group 32/32 2s

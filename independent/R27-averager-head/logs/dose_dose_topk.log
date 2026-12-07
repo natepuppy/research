@@ -1,0 +1,6 @@
+dose topk+l2 c=0.5: diverged 0.00 [190s]
+dose topk+l2 c=1: diverged 0.00 [558s]
+dose topk+l2 c=2: diverged 0.00 [703s]
+dose topk+l2 c=4: diverged 0.00 [857s]
+dose topk+l2 c=8: diverged 0.00 [1016s]
+dose topk+l2 c=16: diverged 0.00 [1153s]

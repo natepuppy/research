@@ -1,0 +1,28 @@
+KILL TEST: INCONCLUSIVE. K11 clock and sqrt(G) speed-up hold (SGD) at lam = 0 and 0.1: True, False -> False K12 the clock degrades monotonically with sharing: mean within-fraction by lam [0.0, 0.1, 0.3, 1.0]: 0.92, 0.61, 0.33, 0.08 (monotone, last < 0.5) -> True
+K11 clock and sqrt(G) speed-up hold (SGD) at lam = 0 and 0.1: True, False -> False
+K12 the clock degrades monotonically with sharing: mean within-fraction by lam [0.0, 0.1, 0.3, 1.0]: 0.92, 0.61, 0.33, 0.08 (monotone, last < 0.5) -> True
+  largest lam at which clock and speed-up hold (SGD): 0.0
+  sgd  lam=0.0  G= 4: bins with median T/T_pred in [0.8,1.25] 0.92; solved 1.00; speed-up by bin 2.14, 2.29, 2.30, 2.25, 2.17, 2.50 (sqrt G = 2.00); T/T_pred by bin (GRPO) 1.08, 1.04, 1.05, 1.05, 1.15, 1.34
+  sgd  lam=0.0  G=16: bins with median T/T_pred in [0.8,1.25] 0.92; solved 1.00; speed-up by bin 3.93, 3.85, 3.59, 2.80, 2.50, 2.00 (sqrt G = 4.00); T/T_pred by bin (GRPO) 1.05, 1.05, 1.03, 1.11, 1.19, 1.39
+  sgd  lam=0.0  G=64: bins with median T/T_pred in [0.8,1.25] 0.92; solved 1.00; speed-up by bin 7.62, 6.82, 5.45, 3.86, 2.50, 2.00 (sqrt G = 8.00); T/T_pred by bin (GRPO) 1.02, 1.02, 1.05, 1.11, 1.17, 1.40
+  sgd  lam=0.1  G= 4: bins with median T/T_pred in [0.8,1.25] 0.58; solved 0.91; speed-up by bin 1.88, 2.32, 2.29, 2.31, 2.00, 2.50 (sqrt G = 2.00); T/T_pred by bin (GRPO) 0.48, 0.57, 0.91, 1.07, 1.08, 1.32
+  sgd  lam=0.1  G=16: bins with median T/T_pred in [0.8,1.25] 0.58; solved 0.93; speed-up by bin 2.65, 3.17, 3.40, 2.90, 2.50, 2.00 (sqrt G = 4.00); T/T_pred by bin (GRPO) 0.63, 0.72, 0.93, 1.21, 1.15, 1.39
+  sgd  lam=0.1  G=64: bins with median T/T_pred in [0.8,1.25] 0.67; solved 0.94; speed-up by bin 4.10, 5.18, 4.61, 4.00, 2.25, 1.50 (sqrt G = 8.00); T/T_pred by bin (GRPO) 0.77, 0.80, 1.01, 1.10, 1.12, 1.42
+  sgd  lam=0.3  G= 4: bins with median T/T_pred in [0.8,1.25] 0.33; solved 0.78; speed-up by bin 1.48, 2.00, 2.06, 2.09, 1.80, 2.00 (sqrt G = 2.00); T/T_pred by bin (GRPO) 0.11, 0.18, 0.36, 0.82, 0.89, 1.24
+  sgd  lam=0.3  G=16: bins with median T/T_pred in [0.8,1.25] 0.42; solved 0.80; speed-up by bin 2.19, 2.69, 2.67, 2.56, 2.67, 1.50 (sqrt G = 4.00); T/T_pred by bin (GRPO) 0.14, 0.24, 0.48, 0.94, 1.00, 1.31
+  sgd  lam=0.3  G=64: bins with median T/T_pred in [0.8,1.25] 0.25; solved 0.82; speed-up by bin 3.74, 3.12, 3.44, 3.42, 2.67, 1.50 (sqrt G = 8.00); T/T_pred by bin (GRPO) 0.20, 0.38, 0.64, 0.89, 0.95, 1.29
+  sgd  lam=1.0  G= 4: bins with median T/T_pred in [0.8,1.25] 0.08; solved 0.69; speed-up by bin 3.00, 2.67, 2.70, 1.80, 2.50, 3.00 (sqrt G = 2.00); T/T_pred by bin (GRPO) 0.02, 0.05, 0.11, 0.25, 0.47, 0.81
+  sgd  lam=1.0  G=16: bins with median T/T_pred in [0.8,1.25] 0.08; solved 0.67; speed-up by bin 2.29, 2.80, 2.00, 2.67, 2.00, 2.00 (sqrt G = 4.00); T/T_pred by bin (GRPO) 0.04, 0.08, 0.18, 0.32, 0.51, 0.92
+  sgd  lam=1.0  G=64: bins with median T/T_pred in [0.8,1.25] 0.08; solved 0.69; speed-up by bin 2.46, 2.20, 2.29, 2.33, 1.75, 2.00 (sqrt G = 8.00); T/T_pred by bin (GRPO) 0.07, 0.15, 0.25, 0.50, 0.51, 0.95
+  adam lam=0.0  G= 4: bins with median T/T_pred in [0.8,1.25] 0.08; solved 1.00; speed-up by bin 1.00, 1.00, 0.99, 0.99, 1.00, 1.00 (sqrt G = 2.00); T/T_pred by bin (GRPO) 1.46, 2.28, 3.78, 6.41, 10.35, 14.84
+  adam lam=0.0  G=16: bins with median T/T_pred in [0.8,1.25] 0.08; solved 1.00; speed-up by bin 0.99, 0.98, 0.96, 0.97, 0.95, 0.96 (sqrt G = 4.00); T/T_pred by bin (GRPO) 1.44, 2.51, 4.31, 7.44, 11.88, 16.70
+  adam lam=0.0  G=64: bins with median T/T_pred in [0.8,1.25] 0.00; solved 1.00; speed-up by bin 0.95, 0.92, 0.93, 0.90, 0.92, 0.96 (sqrt G = 8.00); T/T_pred by bin (GRPO) 1.48, 2.79, 4.90, 8.09, 12.23, 17.03
+  adam lam=1.0  G= 4: bins with median T/T_pred in [0.8,1.25] 0.17; solved 0.68; speed-up by bin 0.97, 0.92, 0.86, 0.90, 1.00, 1.00 (sqrt G = 2.00); T/T_pred by bin (GRPO) 0.17, 0.48, 0.91, 2.08, 3.09, 4.62
+  adam lam=1.0  G=16: bins with median T/T_pred in [0.8,1.25] 0.08; solved 0.68; speed-up by bin 1.20, 1.16, 0.97, 1.00, 1.07, 1.00 (sqrt G = 4.00); T/T_pred by bin (GRPO) 0.27, 0.68, 1.48, 3.38, 3.83, 4.99
+  adam lam=1.0  G=64: bins with median T/T_pred in [0.8,1.25] 0.17; solved 0.69; speed-up by bin 1.20, 1.14, 0.94, 0.97, 0.93, 1.00 (sqrt G = 8.00); T/T_pred by bin (GRPO) 0.52, 1.19, 2.17, 4.73, 4.25, 4.99
+  clip lam=0.0  G= 4: bins with median T/T_pred in [0.8,1.25] 0.92; solved 1.00; speed-up by bin 2.14, 2.29, 2.30, 2.25, 2.17, 2.50 (sqrt G = 2.00); T/T_pred by bin (GRPO) 1.08, 1.04, 1.05, 1.05, 1.15, 1.34
+  clip lam=0.0  G=16: bins with median T/T_pred in [0.8,1.25] 0.92; solved 1.00; speed-up by bin 3.93, 3.85, 3.59, 2.80, 2.50, 2.00 (sqrt G = 4.00); T/T_pred by bin (GRPO) 1.05, 1.05, 1.03, 1.11, 1.19, 1.39
+  clip lam=0.0  G=64: bins with median T/T_pred in [0.8,1.25] 0.92; solved 1.00; speed-up by bin 7.62, 6.82, 5.45, 3.86, 2.50, 2.00 (sqrt G = 8.00); T/T_pred by bin (GRPO) 1.02, 1.02, 1.05, 1.11, 1.17, 1.40
+  clip lam=1.0  G= 4: bins with median T/T_pred in [0.8,1.25] 0.08; solved 0.68; speed-up by bin 2.67, 2.29, 2.80, 2.50, 2.50, 3.00 (sqrt G = 2.00); T/T_pred by bin (GRPO) 0.02, 0.06, 0.13, 0.24, 0.47, 0.87
+  clip lam=1.0  G=16: bins with median T/T_pred in [0.8,1.25] 0.08; solved 0.67; speed-up by bin 2.29, 2.80, 2.00, 2.67, 2.00, 2.00 (sqrt G = 4.00); T/T_pred by bin (GRPO) 0.03, 0.09, 0.17, 0.34, 0.49, 0.92
+  clip lam=1.0  G=64: bins with median T/T_pred in [0.8,1.25] 0.08; solved 0.69; speed-up by bin 2.67, 2.20, 2.29, 2.33, 1.75, 2.00 (sqrt G = 8.00); T/T_pred by bin (GRPO) 0.06, 0.15, 0.25, 0.44, 0.53, 0.97

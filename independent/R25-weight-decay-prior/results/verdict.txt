@@ -1,0 +1,1 @@
+KILL TEST: SUPPORTED. K1 coupled-L2 value law: Pearson r=1.0000 (>=0.95), median |rel err|=0.0003 (<=0.05), 144 cells -> True K2 AdamW noise law: Pearson r(bias measured, predicted)=0.9997 (>=0.90); max |rel bias| in sigma=0 cells below cap=0.0031 (<=0.02, 24 cells) -> True K3 greedy choice at s0 matches sign of predicted margin: 205/205 = 1.000 (>=0.85) -> True

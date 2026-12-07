@@ -1,0 +1,1 @@
+KILL TEST: SUPPORTED. K5 predicted greedy action = shaped-FQI greedy action in 0.876 of states (>=0.80); on shaped runs 0.877 vs invariance baseline 0.638 (margin >=0.10) -> True. K6 median within-MDP Spearman(predicted, actual suboptimality) = 0.710 (>=0.5) -> True. (reported) Pearson(predicted, actual fraction of states flipped from pi*) = 0.862

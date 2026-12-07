@@ -1,0 +1,19 @@
+KILL TEST: SUPPORTED. K7 random family: 8/8 arms on the predicted side (normalised <= 5 %, unnormalised >= 20 %) (>=7) -> True K8 ring family: max normalised divergence 0.00 < min unnormalised 0.50 -> True
+K7 random family: 8/8 arms on the predicted side (normalised <= 5 %, unnormalised >= 20 %) (>=7) -> True
+K8 ring family: max normalised divergence 0.00 < min unnormalised 0.50 -> True
+  random dense_ln        norm   diverged 0.00  median q_rmse   10.28  median value 0.888  median peak/bound 0.67
+  random sem_semi        norm   diverged 0.00  median q_rmse    6.33  median value 0.805  median peak/bound 0.67
+  random topk+l2         norm   diverged 0.00  median q_rmse   13.18  median value 0.716  median peak/bound 0.91
+  random dense+l2        norm   diverged 0.00  median q_rmse   13.24  median value 0.770  median peak/bound 0.83
+  random dense           UNNORM diverged 0.65  median q_rmse  188.84  median value 0.484  median peak/bound 10.04
+  random topk            UNNORM diverged 0.60  median q_rmse  181.33  median value 0.652  median peak/bound 10.09
+  random sem_semi+scale  UNNORM diverged 1.00  median q_rmse     nan  median value nan  median peak/bound 11.06
+  random dense_ln+scale  UNNORM diverged 0.30  median q_rmse   52.37  median value 0.598  median peak/bound 3.70
+  ring   dense_ln        norm   diverged 0.00  median q_rmse   11.27  median value 0.764  median peak/bound 0.92
+  ring   sem_semi        norm   diverged 0.00  median q_rmse   10.95  median value 0.745  median peak/bound 0.58
+  ring   topk+l2         norm   diverged 0.00  median q_rmse   22.69  median value 0.793  median peak/bound 0.94
+  ring   dense+l2        norm   diverged 0.00  median q_rmse   12.75  median value 0.861  median peak/bound 0.91
+  ring   dense           UNNORM diverged 0.50  median q_rmse   33.41  median value 0.767  median peak/bound 9.37
+  ring   topk            UNNORM diverged 0.65  median q_rmse  414.36  median value 0.620  median peak/bound 10.04
+  ring   sem_semi+scale  UNNORM diverged 0.95  median q_rmse   67.64  median value 0.589  median peak/bound 10.77
+  ring   dense_ln+scale  UNNORM diverged 0.75  median q_rmse   90.64  median value 0.728  median peak/bound 10.22

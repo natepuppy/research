@@ -1,0 +1,19 @@
+120 rows from 12 seeds
+KILL TEST: INCONCLUSIVE. K7 (predictor b, amplified) agreement with shaped learner's greedy action on shaped runs 0.761 vs invariance baseline 0.756: margin +0.005 (>= +0.05) -> False. K8 median within-seed Spearman(predicted b, actual suboptimality) = 0.527 (>= 0.5) over 12 seeds -> True. (reported) predictor a: agreement 0.767, Spearman 0.382; among states changed vs unshaped (0.244 of states): a 0.323, b 0.357, invariance 0; pooled Spearman(pred, actual flip fraction from pi*) a 0.538, b 0.624
+  none           frac_changed_vs_none 0.000 flips_actual 0.120 agree_a 0.853 agree_b 0.833 agree_inv 1.000 subopt_actual 0.005 subopt_pred_b 0.003 q_err 0.017 sup_residual 0.009
+  V*             frac_changed_vs_none 0.143 flips_actual 0.097 agree_a 0.891 agree_b 0.880 agree_inv 0.857 subopt_actual 0.002 subopt_pred_b 0.002 q_err 0.010 sup_residual 0.007
+  distance       frac_changed_vs_none 0.143 flips_actual 0.097 agree_a 0.868 agree_b 0.857 agree_inv 0.857 subopt_actual 0.003 subopt_pred_b 0.005 q_err 0.011 sup_residual 0.011
+  smooth         frac_changed_vs_none 0.140 flips_actual 0.097 agree_a 0.864 agree_b 0.853 agree_inv 0.860 subopt_actual 0.005 subopt_pred_b 0.004 q_err 0.014 sup_residual 0.011
+  V*+0.5smooth   frac_changed_vs_none 0.147 flips_actual 0.089 agree_a 0.884 agree_b 0.860 agree_inv 0.853 subopt_actual 0.002 subopt_pred_b 0.004 q_err 0.010 sup_residual 0.007
+  checker        frac_changed_vs_none 0.419 flips_actual 0.415 agree_a 0.547 agree_b 0.558 agree_inv 0.581 subopt_actual 0.316 subopt_pred_b 0.037 q_err 0.275 sup_residual 0.034
+  V*+0.5checker  frac_changed_vs_none 0.233 flips_actual 0.190 agree_a 0.764 agree_b 0.771 agree_inv 0.767 subopt_actual 0.034 subopt_pred_b 0.009 q_err 0.030 sup_residual 0.017
+  V*+0.25iid     frac_changed_vs_none 0.171 flips_actual 0.112 agree_a 0.849 agree_b 0.841 agree_inv 0.829 subopt_actual 0.011 subopt_pred_b 0.007 q_err 0.019 sup_residual 0.012
+  V*+0.5iid      frac_changed_vs_none 0.318 flips_actual 0.287 agree_a 0.698 agree_b 0.690 agree_inv 0.682 subopt_actual 0.128 subopt_pred_b 0.004 q_err 0.093 sup_residual 0.012
+  V*+1iid        frac_changed_vs_none 0.298 flips_actual 0.329 agree_a 0.643 agree_b 0.667 agree_inv 0.702 subopt_actual 0.188 subopt_pred_b 0.020 q_err 0.153 sup_residual 0.019
+# exploratory (computed after the verdict, not pre-registered)
+replicate learner (same potential, other init) agreement on shaped runs 0.752; on unshaped 0.835
+mean fraction of states changed vs unshaped 0.244
+pooled Spearman(sup_residual, q_err) 0.707; median within-seed 0.642
+pooled Spearman(subopt_pred_b, subopt_actual) 0.631; median actual/predicted suboptimality 2.47
+within-seed K8 rhos: 0.27 0.62 0.54 0.44 0.53 0.76 0.53 0.66 0.50 0.66 0.18 0.47
+seeds where (b) beats invariance on mean agreement: 8/12

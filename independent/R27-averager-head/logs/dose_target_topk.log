@@ -1,0 +1,2 @@
+target topk tgt=0: diverged 0.55 [91s]
+target topk tgt=500: diverged 0.00 [456s]

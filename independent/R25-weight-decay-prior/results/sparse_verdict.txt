@@ -1,0 +1,5 @@
+KILL TEST: INCONCLUSIVE. K9 mean-field AdamW law on k-sparse features: Pearson(measured, predicted bias of Q(s0,R)) = 0.981 (>=0.9), slope 1.02 (0.7-1.3), 240 runs -> True. K10 noise-induced bias falls with code density: median Spearman(k, bias) = -0.80 (<=-0.8) -> False
+  rho=0.5 wd=0.1: noise-induced bias by k=1,2,4,8,16 measured +0.054, +0.022, +0.022, +0.029, +0.020 | predicted +0.049, +0.028, +0.021, +0.007, +0.010  Spearman(k, measured) -0.70
+  rho=0.5 wd=0.3: noise-induced bias by k=1,2,4,8,16 measured +0.149, +0.087, +0.073, +0.065, +0.046 | predicted +0.144, +0.089, +0.072, +0.057, +0.043  Spearman(k, measured) -1.00
+  rho=0.1 wd=0.1: noise-induced bias by k=1,2,4,8,16 measured +0.110, +0.068, +0.059, +0.040, +0.068 | predicted +0.112, +0.068, +0.053, +0.019, +0.034  Spearman(k, measured) -0.40
+  rho=0.1 wd=0.3: noise-induced bias by k=1,2,4,8,16 measured +0.288, +0.190, +0.155, +0.116, +0.127 | predicted +0.288, +0.187, +0.148, +0.109, +0.081  Spearman(k, measured) -0.90

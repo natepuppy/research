@@ -1,0 +1,17 @@
+K1 coupled-L2 value law: Pearson r=1.0000 (>=0.95), median |rel err|=0.0003 (<=0.05), 144 cells -> True
+K2 AdamW noise law: Pearson r(bias measured, predicted)=0.9997 (>=0.90); max |rel bias| in sigma=0 cells below cap=0.0031 (<=0.02, 24 cells) -> True
+K3 greedy choice at s0 matches sign of predicted margin: 205/205 = 1.000 (>=0.85) -> True
+  [sgd_l2] mean relative risky bias by sigma: 0.0:0.262, 0.5:0.259, 1.0:0.269
+  [sgd_l2] mean relative risky bias by rho: 0.1:0.365, 0.5:0.161
+  [sgd_l2] mean relative risky bias by D: 0:0.073, 3:0.454
+  [adam_l2] mean relative risky bias by sigma: 0.0:0.262, 0.5:0.259, 1.0:0.270
+  [adam_l2] mean relative risky bias by rho: 0.1:0.366, 0.5:0.162
+  [adam_l2] mean relative risky bias by D: 0:0.073, 3:0.455
+  [adamw] mean relative risky bias by sigma: 0.0:0.000, 0.5:0.041, 1.0:0.090
+  [adamw] mean relative risky bias by rho: 0.1:0.058, 0.5:0.030
+  [adamw] mean relative risky bias by D: 0:0.032, 3:0.056
+  K4 MLP [adamw, reg=0.1] Spearman(sigma, Q_R-Q_S)=-0.139; mean Q_R-Q_S by sigma: 0.0:+0.097, 0.5:+0.083, 1.0:+0.072, 2.0:+0.066
+  K4 MLP [adamw, reg=0.3] Spearman(sigma, Q_R-Q_S)=-0.203; mean Q_R-Q_S by sigma: 0.0:+0.097, 0.5:+0.080, 1.0:+0.072, 2.0:+0.070
+  K4 MLP [sgd_l2, reg=0.0] Spearman(sigma, Q_R-Q_S)=-0.037; mean Q_R-Q_S by sigma: 0.0:+0.097, 0.5:+0.081, 1.0:+0.074, 2.0:+0.061
+  K4 MLP [sgd_l2, reg=0.01] Spearman(sigma, Q_R-Q_S)=-0.088; mean Q_R-Q_S by sigma: 0.0:-0.023, 0.5:-0.028, 1.0:-0.030, 2.0:-0.032
+  K4 MLP [sgd_l2, reg=0.03] Spearman(sigma, Q_R-Q_S)=-0.024; mean Q_R-Q_S by sigma: 0.0:-0.144, 0.5:-0.145, 1.0:-0.143, 2.0:-0.143

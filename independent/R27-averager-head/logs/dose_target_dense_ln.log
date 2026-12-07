@@ -1,0 +1,6 @@
+target dense_ln tgt=500: diverged 0.00 [162s]
+target sem_semi tgt=500: diverged 0.00 [524s]
+target topk+l2 tgt=500: diverged 0.00 [665s]
+target dense+l2 tgt=500: diverged 0.00 [762s]
+target dense tgt=0: diverged 0.65 [801s]
+target dense tgt=500: diverged 0.00 [881s]

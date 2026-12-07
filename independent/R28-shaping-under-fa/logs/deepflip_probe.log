@@ -1,0 +1,70 @@
+# Disclosed probes, seed 999 only (never used in the test). Probe 1: g=0.95 slip 0.2, 30x150 steps, constant lr. Probe 2: 150x100 steps. Probe 3: + lr decay 3e-3->3e-4 and replicate learners. Probe 4: g=0.9, slip 0.1 (the pre-registered configuration).
+  seed 999: learners + supervised done [12s]
+  seed 999: amplified done [18s]
+    none           chg 0.00 flips 0.47 agree a/b/inv 0.53/0.52/1.00 subopt 0.432 pred a/b 0.054/0.036
+    V*             chg 0.59 flips 0.58 agree a/b/inv 0.42/0.43/0.41 subopt 0.755 pred a/b 0.062/0.046
+    distance       chg 0.47 flips 0.54 agree a/b/inv 0.42/0.48/0.53 subopt 0.531 pred a/b 0.031/0.038
+    smooth         chg 0.47 flips 0.43 agree a/b/inv 0.57/0.60/0.53 subopt 0.622 pred a/b 0.099/0.041
+    V*+0.5smooth   chg 0.36 flips 0.54 agree a/b/inv 0.46/0.49/0.64 subopt 0.429 pred a/b 0.072/0.121
+    checker        chg 0.56 flips 0.74 agree a/b/inv 0.28/0.31/0.44 subopt 0.923 pred a/b 0.226/0.082
+    V*+0.5checker  chg 0.52 flips 0.48 agree a/b/inv 0.49/0.50/0.48 subopt 0.817 pred a/b 0.065/0.068
+    V*+0.25iid     chg 0.47 flips 0.60 agree a/b/inv 0.43/0.45/0.53 subopt 0.619 pred a/b 0.040/0.023
+    V*+0.5iid      chg 0.57 flips 0.60 agree a/b/inv 0.44/0.47/0.43 subopt 0.669 pred a/b 0.158/0.065
+    V*+1iid        chg 0.60 flips 0.47 agree a/b/inv 0.49/0.49/0.40 subopt 0.798 pred a/b 0.096/0.085
+KILL TEST: KILLED. K7 (predictor b, amplified) agreement with shaped learner's greedy action on shaped runs 0.469 vs invariance baseline 0.488: margin -0.020 (>= +0.05) -> False. K8 median within-seed Spearman(predicted b, actual suboptimality) = 0.370 (>= 0.5) over 1 seeds -> False. (reported) predictor a: agreement 0.443, Spearman 0.527; among states changed vs unshaped (0.512 of states): a 0.298, b 0.310, invariance 0; pooled Spearman(pred, actual flip fraction from pi*) a 0.385, b 0.276
+  seed 999: learners + supervised done [41s]
+  seed 999: amplified done [75s]
+    none           chg 0.00 flips 0.19 agree a/b/inv 0.79/0.80/1.00 subopt 0.052 pred a/b 0.000/0.002 qerr 0.053 sup 0.005
+    V*             chg 0.57 flips 0.42 agree a/b/inv 0.58/0.59/0.43 subopt 0.359 pred a/b 0.009/0.002 qerr 0.334 sup 0.018
+    distance       chg 0.54 flips 0.48 agree a/b/inv 0.53/0.52/0.46 subopt 0.318 pred a/b 0.009/0.004 qerr 0.234 sup 0.010
+    smooth         chg 0.35 flips 0.34 agree a/b/inv 0.64/0.64/0.65 subopt 0.542 pred a/b 0.005/0.018 qerr 0.174 sup 0.016
+    V*+0.5smooth   chg 0.26 flips 0.20 agree a/b/inv 0.78/0.74/0.74 subopt 0.078 pred a/b 0.004/0.015 qerr 0.101 sup 0.026
+    checker        chg 0.35 flips 0.26 agree a/b/inv 0.67/0.67/0.65 subopt 0.851 pred a/b 0.038/0.039 qerr 0.838 sup 0.046
+    V*+0.5checker  chg 0.48 flips 0.37 agree a/b/inv 0.67/0.63/0.52 subopt 0.301 pred a/b 0.025/0.004 qerr 0.167 sup 0.018
+    V*+0.25iid     chg 0.18 flips 0.26 agree a/b/inv 0.75/0.74/0.82 subopt 0.093 pred a/b 0.022/0.015 qerr 0.053 sup 0.012
+    V*+0.5iid      chg 0.28 flips 0.33 agree a/b/inv 0.67/0.63/0.72 subopt 0.102 pred a/b 0.012/0.012 qerr 0.135 sup 0.013
+    V*+1iid        chg 0.29 flips 0.22 agree a/b/inv 0.76/0.78/0.71 subopt 0.639 pred a/b 0.016/0.027 qerr 0.461 sup 0.027
+KILL TEST: INCONCLUSIVE. K7 (predictor b, amplified) agreement with shaped learner's greedy action on shaped runs 0.659 vs invariance baseline 0.632: margin +0.027 (>= +0.05) -> False. K8 median within-seed Spearman(predicted b, actual suboptimality) = 0.588 (>= 0.5) over 1 seeds -> True. (reported) predictor a: agreement 0.673, Spearman 0.503; among states changed vs unshaped (0.368 of states): a 0.297, b 0.286, invariance 0; pooled Spearman(pred, actual flip fraction from pi*) a 0.474, b -0.140
+  seed 999: learners + supervised done [94s]
+  seed 999: amplified done [112s]
+    none           chg 0.00 flips 0.16 agree a/b/inv/rep 0.81/0.80/1.00/0.59 subopt 0.067 pred a/b 0.006/0.003 qerr 0.055 sup 0.006
+    V*             chg 0.52 flips 0.48 agree a/b/inv/rep 0.53/0.53/0.48/0.36 subopt 0.406 pred a/b 0.006/0.003 qerr 0.516 sup 0.015
+    distance       chg 0.57 flips 0.59 agree a/b/inv/rep 0.41/0.41/0.43/0.48 subopt 0.604 pred a/b 0.002/0.019 qerr 0.535 sup 0.013
+    smooth         chg 0.47 flips 0.47 agree a/b/inv/rep 0.54/0.55/0.53/0.54 subopt 0.829 pred a/b 0.008/0.013 qerr 0.862 sup 0.013
+    V*+0.5smooth   chg 0.27 flips 0.22 agree a/b/inv/rep 0.73/0.71/0.73/0.67 subopt 0.157 pred a/b 0.007/0.014 qerr 0.093 sup 0.016
+    checker        chg 0.50 flips 0.45 agree a/b/inv/rep 0.47/0.47/0.50/0.51 subopt 0.756 pred a/b 0.013/0.034 qerr 3.043 sup 0.028
+    V*+0.5checker  chg 0.40 flips 0.29 agree a/b/inv/rep 0.70/0.71/0.60/0.36 subopt 0.632 pred a/b 0.004/0.002 qerr 0.350 sup 0.008
+    V*+0.25iid     chg 0.21 flips 0.08 agree a/b/inv/rep 0.89/0.84/0.79/0.36 subopt 0.005 pred a/b 0.006/0.008 qerr 0.035 sup 0.011
+    V*+0.5iid      chg 0.34 flips 0.28 agree a/b/inv/rep 0.70/0.64/0.66/0.67 subopt 0.190 pred a/b 0.009/0.018 qerr 0.185 sup 0.017
+    V*+1iid        chg 0.36 flips 0.31 agree a/b/inv/rep 0.68/0.66/0.64/0.45 subopt 0.634 pred a/b 0.002/0.013 qerr 0.459 sup 0.014
+KILL TEST: KILLED. K7 (predictor b, amplified) agreement with shaped learner's greedy action on shaped runs 0.615 vs invariance baseline 0.594: margin +0.021 (>= +0.05) -> False. K8 median within-seed Spearman(predicted b, actual suboptimality) = 0.297 (>= 0.5) over 1 seeds -> False. (reported) predictor a: agreement 0.628, Spearman 0.127; among states changed vs unshaped (0.406 of states): a 0.204, b 0.221, invariance 0; pooled Spearman(pred, actual flip fraction from pi*) a -0.152, b 0.197
+  seed 999: learners + supervised done [170s]
+  seed 999: amplified done [191s]
+    none           chg 0.00 flips 0.12 agree a/b/inv/rep 0.83/0.78/1.00/0.62 subopt 0.007 pred a/b 0.006/0.005 qerr 0.016 sup 0.013
+    V*             chg 0.18 flips 0.20 agree a/b/inv/rep 0.79/0.79/0.82/0.76 subopt 0.015 pred a/b 0.003/0.011 qerr 0.030 sup 0.009
+    distance       chg 0.24 flips 0.13 agree a/b/inv/rep 0.87/0.84/0.76/0.78 subopt 0.010 pred a/b 0.000/0.001 qerr 0.016 sup 0.003
+    smooth         chg 0.27 flips 0.25 agree a/b/inv/rep 0.74/0.73/0.73/0.75 subopt 0.019 pred a/b 0.000/0.003 qerr 0.083 sup 0.008
+    V*+0.5smooth   chg 0.29 flips 0.23 agree a/b/inv/rep 0.76/0.74/0.71/0.76 subopt 0.014 pred a/b 0.010/0.012 qerr 0.107 sup 0.026
+    checker        chg 0.31 flips 0.34 agree a/b/inv/rep 0.67/0.64/0.69/0.47 subopt 0.085 pred a/b 0.032/0.054 qerr 0.095 sup 0.043
+    V*+0.5checker  chg 0.19 flips 0.11 agree a/b/inv/rep 0.81/0.78/0.81/0.83 subopt 0.012 pred a/b 0.012/0.006 qerr 0.018 sup 0.012
+    V*+0.25iid     chg 0.16 flips 0.18 agree a/b/inv/rep 0.82/0.84/0.84/0.85 subopt 0.014 pred a/b 0.007/0.014 qerr 0.024 sup 0.019
+    V*+0.5iid      chg 0.15 flips 0.12 agree a/b/inv/rep 0.85/0.86/0.85/0.60 subopt 0.020 pred a/b 0.012/0.016 qerr 0.028 sup 0.010
+    V*+1iid        chg 0.11 flips 0.11 agree a/b/inv/rep 0.84/0.87/0.89/0.51 subopt 0.005 pred a/b 0.005/0.009 qerr 0.021 sup 0.017
+KILL TEST: INCONCLUSIVE. K7 (predictor b, amplified) agreement with shaped learner's greedy action on shaped runs 0.788 vs invariance baseline 0.788: margin +0.000 (>= +0.05) -> False. K8 median within-seed Spearman(predicted b, actual suboptimality) = 0.588 (>= 0.5) over 1 seeds -> True. (reported) predictor a: agreement 0.797, Spearman 0.321; among states changed vs unshaped (0.212 of states): a 0.366, b 0.394, invariance 0; pooled Spearman(pred, actual flip fraction from pi*) a 0.031, b 0.132
+--- probe 4
+27:N, NA, G, SLIP, NTRAP = 12, 4, 0.9, 0.1, 14
+  seed 999: learners + supervised done [170s]
+  seed 999: amplified done [191s]
+    none           chg 0.00 flips 0.12 agree a/b/inv/rep 0.83/0.78/1.00/0.62 subopt 0.007 pred a/b 0.006/0.005 qerr 0.016 sup 0.013
+    V*             chg 0.18 flips 0.20 agree a/b/inv/rep 0.79/0.79/0.82/0.76 subopt 0.015 pred a/b 0.003/0.011 qerr 0.030 sup 0.009
+    distance       chg 0.24 flips 0.13 agree a/b/inv/rep 0.87/0.84/0.76/0.78 subopt 0.010 pred a/b 0.000/0.001 qerr 0.016 sup 0.003
+    smooth         chg 0.27 flips 0.25 agree a/b/inv/rep 0.74/0.73/0.73/0.75 subopt 0.019 pred a/b 0.000/0.003 qerr 0.083 sup 0.008
+    V*+0.5smooth   chg 0.29 flips 0.23 agree a/b/inv/rep 0.76/0.74/0.71/0.76 subopt 0.014 pred a/b 0.010/0.012 qerr 0.107 sup 0.026
+    checker        chg 0.31 flips 0.34 agree a/b/inv/rep 0.67/0.64/0.69/0.47 subopt 0.085 pred a/b 0.032/0.054 qerr 0.095 sup 0.043
+    V*+0.5checker  chg 0.19 flips 0.11 agree a/b/inv/rep 0.81/0.78/0.81/0.83 subopt 0.012 pred a/b 0.012/0.006 qerr 0.018 sup 0.012
+    V*+0.25iid     chg 0.16 flips 0.18 agree a/b/inv/rep 0.82/0.84/0.84/0.85 subopt 0.014 pred a/b 0.007/0.014 qerr 0.024 sup 0.019
+    V*+0.5iid      chg 0.15 flips 0.12 agree a/b/inv/rep 0.85/0.86/0.85/0.60 subopt 0.020 pred a/b 0.012/0.016 qerr 0.028 sup 0.010
+    V*+1iid        chg 0.11 flips 0.11 agree a/b/inv/rep 0.84/0.87/0.89/0.51 subopt 0.005 pred a/b 0.005/0.009 qerr 0.021 sup 0.017
+KILL TEST: INCONCLUSIVE. K7 (predictor b, amplified) agreement with shaped learner's greedy action on shaped runs 0.788 vs invariance baseline 0.788: margin +0.000 (>= +0.05) -> False. K8 median within-seed Spearman(predicted b, actual suboptimality) = 0.588 (>= 0.5) over 1 seeds -> True. (reported) predictor a: agreement 0.797, Spearman 0.321; among states changed vs unshaped (0.212 of states): a 0.366, b 0.394, invariance 0; pooled Spearman(pred, actual flip fraction from pi*) a 0.031, b 0.132
+
+[exited with code 0]

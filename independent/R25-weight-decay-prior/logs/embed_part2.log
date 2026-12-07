@@ -1,0 +1,40 @@
+  emb16 t=5000/40000 91s
+  emb16 t=10000/40000 184s
+  emb16 t=15000/40000 278s
+  emb16 t=20000/40000 374s
+  emb16 t=25000/40000 466s
+  emb16 t=30000/40000 552s
+  emb16 t=35000/40000 635s
+  emb16 t=40000/40000 720s
+  emb16 prediction group 1/32 0s
+  emb16 prediction group 2/32 0s
+  emb16 prediction group 3/32 0s
+  emb16 prediction group 4/32 0s
+  emb16 prediction group 5/32 0s
+  emb16 prediction group 6/32 0s
+  emb16 prediction group 7/32 0s
+  emb16 prediction group 8/32 0s
+  emb16 prediction group 9/32 0s
+  emb16 prediction group 10/32 1s
+  emb16 prediction group 11/32 1s
+  emb16 prediction group 12/32 1s
+  emb16 prediction group 13/32 1s
+  emb16 prediction group 14/32 1s
+  emb16 prediction group 15/32 1s
+  emb16 prediction group 16/32 1s
+  emb16 prediction group 17/32 1s
+  emb16 prediction group 18/32 1s
+  emb16 prediction group 19/32 1s
+  emb16 prediction group 20/32 1s
+  emb16 prediction group 21/32 1s
+  emb16 prediction group 22/32 1s
+  emb16 prediction group 23/32 1s
+  emb16 prediction group 24/32 1s
+  emb16 prediction group 25/32 1s
+  emb16 prediction group 26/32 1s
+  emb16 prediction group 27/32 1s
+  emb16 prediction group 28/32 2s
+  emb16 prediction group 29/32 2s
+  emb16 prediction group 30/32 2s
+  emb16 prediction group 31/32 2s
+  emb16 prediction group 32/32 2s

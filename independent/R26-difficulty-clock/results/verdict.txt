@@ -1,0 +1,1 @@
+KILL TEST: SUPPORTED. K1 clock (eta=0.05): median T / predicted T in [0.8,1.25] in 1.000 of 70 cells (>=0.85); Spearman=1.0000 (>=0.95); median ratio=1.004 -> True K2 local exponents within 0.15 of predicted: 60/60 (>=0.8) -> True K3 group-size slope at p0=0.0003: grpo measured -0.538 predicted -0.533; drgrpo measured -0.098 predicted -0.093 -> True

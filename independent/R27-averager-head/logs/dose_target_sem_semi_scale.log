@@ -1,0 +1,4 @@
+target sem_semi+scale tgt=0: diverged 1.00 [21s]
+target sem_semi+scale tgt=500: diverged 0.25 [402s]
+target dense_ln+scale tgt=0: diverged 0.10 [498s]
+target dense_ln+scale tgt=500: diverged 0.00 [591s]
