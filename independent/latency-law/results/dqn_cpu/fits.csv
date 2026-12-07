@@ -1,0 +1,5 @@
+L,kind,enc,reset,slope,intercept,r2,eta,n_knobs,n_runs,n_solved
+40,dqn,onehot,random,38.333333,1400.0,0.999899,1.043478,3,24,24
+40,polyak,onehot,random,38.165323,2312.5,0.999033,1.02187,3,24,24
+80,dqn,onehot,random,76.47619,2716.666667,0.999067,1.046077,3,24,24
+80,polyak,onehot,random,78.518145,2456.25,0.999909,1.006137,3,24,24

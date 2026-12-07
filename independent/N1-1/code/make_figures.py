@@ -117,8 +117,9 @@ def fixed_points() -> None:
 
 
 def cartpole() -> None:
-    data = json.loads((RES / "cartpole_runs.json").read_text())
-    runs = data["runs"]
+    runs = json.loads((RES / "cartpole_runs.json").read_text())["runs"]
+    if (RES / "cartpole_runs_extra.json").exists():
+        runs += json.loads((RES / "cartpole_runs_extra.json").read_text())["runs"]
     groups = [
         ("no target, lr 3e-3, γ=0.99", lambda r: r["tau"] >= 1 and r["damp_k"] == 0 and abs(r["lr"] - 3e-3) < 1e-9 and r["gamma"] == 0.99, "tab:red"),
         ("target net τ=0.005, lr 3e-3", lambda r: r["tau"] < 1 and r["damp_k"] == 0, "tab:blue"),

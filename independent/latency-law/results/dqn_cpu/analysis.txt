@@ -1,0 +1,25 @@
+== L = 40, dqn: 24/24 runs solved
+  knob 50: median 3450, IQR [2975, 4500], range [2400, 9900], leading term 1950, runs below 0.75x leading term: 0
+  knob 200: median 8900, IQR [8650, 9400], range [5300, 11700], leading term 7800, runs below 0.75x leading term: 1
+  knob 800: median 32100, IQR [32100, 33300], range [32100, 36100], leading term 31200, runs below 0.75x leading term: 0
+  per-seed slopes (8 seeds): median 38.71, range [36.00, 40.86], law 39; hops per sync 1.033
+== L = 40, polyak: 24/24 runs solved
+  knob 0.05: median 3350, IQR [1900, 4225], range [1800, 6300], leading term 780, runs below 0.75x leading term: 0
+  knob 0.01: median 5800, IQR [4900, 6700], range [4800, 10700], leading term 3900, runs below 0.75x leading term: 0
+  knob 0.002: median 21450, IQR [20000, 22575], range [19900, 23900], leading term 19500, runs below 0.75x leading term: 0
+  per-seed slopes (8 seeds): median 38.33, range [29.98, 40.10], law 39; hops per sync 1.044
+== L = 80, dqn: 24/24 runs solved
+  knob 50: median 7350, IQR [4475, 11475], range [3800, 20000], leading term 3950, runs below 0.75x leading term: 0
+  knob 200: median 17000, IQR [16400, 20450], range [9500, 26900], leading term 15800, runs below 0.75x leading term: 1
+  knob 800: median 64100, IQR [64100, 66100], range [33800, 77700], leading term 63200, runs below 0.75x leading term: 1
+  per-seed slopes (8 seeds): median 76.90, range [40.14, 79.24], law 79; hops per sync 1.040
+== L = 80, polyak: 24/24 runs solved
+  knob 0.05: median 4200, IQR [2475, 6525], range [2000, 12300], leading term 1580, runs below 0.75x leading term: 0
+  knob 0.01: median 10100, IQR [8750, 12775], range [6900, 15000], leading term 7900, runs below 0.75x leading term: 0
+  knob 0.002: median 41750, IQR [39875, 46475], range [39100, 52900], leading term 39500, runs below 0.75x leading term: 0
+  per-seed slopes (8 seeds): median 78.46, range [73.25, 97.18], law 79; hops per sync 1.020
+== fits on cell medians (results/dqn_cpu/fits.csv)
+  L = 40 dqn: slope 38.33 (law 39), intercept 1400, R2 0.9999, eta 1.043, solved 24/24
+  L = 40 polyak: slope 38.17 (law 39), intercept 2312, R2 0.9990, eta 1.022, solved 24/24
+  L = 80 dqn: slope 76.48 (law 79), intercept 2717, R2 0.9991, eta 1.046, solved 24/24
+  L = 80 polyak: slope 78.52 (law 79), intercept 2456, R2 0.9999, eta 1.006, solved 24/24
