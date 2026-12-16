@@ -1,0 +1,27 @@
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+Traceback (most recent call last):
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/gametheory.py", line 538, in <module>
+    main()
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/gametheory.py", line 521, in main
+    res["star_equilibrium"] = star_equilibrium()
+                              ^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/gametheory.py", line 377, in star_equilibrium
+    m = pd.read_csv(ROOT / "results" / "patterns" / "matchup_pairs.csv")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 2988, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/pandas/io/common.py", line 948, in get_handle
+    handle = open(handle, ioargs.mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/results/patterns/matchup_pairs.csv'

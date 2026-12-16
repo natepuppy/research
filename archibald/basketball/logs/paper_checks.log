@@ -1,0 +1,349 @@
+A. crash
+/Users/nathanclark/dev/havn/research/archibald/basketball/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+/Users/nathanclark/dev/havn/research/archibald/basketball/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+/Users/nathanclark/dev/havn/research/archibald/basketball/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+{
+ "1_published_spec": {
+  "net_rating": {
+   "per_crasher": 18.128,
+   "se": 2.415,
+   "team_games": 2444
+  },
+  "offensive_rating": {
+   "per_crasher": 17.277,
+   "se": 1.732,
+   "team_games": 2444
+  },
+  "defensive_rating": {
+   "per_crasher": -0.85,
+   "se": 1.795,
+   "team_games": 2444
+  },
+  "oreb_pct": {
+   "per_crasher": 0.244,
+   "se": 0.01,
+   "team_games": 2444
+  },
+  "opp_fb_per_100": {
+   "per_crasher": 0.39,
+   "se": 0.967,
+   "team_games": 2444
+  }
+ },
+ "2_hold_miss_kind_fixed": {
+  "net_rating": {
+   "per_crasher": 17.753,
+   "se": 2.421,
+   "team_games": 2444
+  },
+  "offensive_rating": {
+   "per_crasher": 17.539,
+   "se": 1.735,
+   "team_games": 2444
+  },
+  "defensive_rating": {
+   "per_crasher": -0.214,
+   "se": 1.816,
+   "team_games": 2444
+  },
+  "oreb_pct": {
+   "per_crasher": 0.237,
+   "se": 0.01,
+   "team_games": 2444
+  },
+  "opp_fb_per_100": {
+   "per_crasher": 0.184,
+   "se": 0.969,
+   "team_games": 2444
+  }
+ },
+ "3_plus_defenders_near_ball": {
+  "net_rating": {
+   "per_crasher": 23.663,
+   "se": 2.932,
+   "team_games": 2444
+  },
+  "offensive_rating": {
+   "per_crasher": 23.003,
+   "se": 2.083,
+   "team_games": 2444
+  },
+  "defensive_rating": {
+   "per_crasher": -0.66,
+   "se": 2.176,
+   "team_games": 2444
+  },
+  "oreb_pct": {
+   "per_crasher": 0.42,
+   "se": 0.011,
+   "team_games": 2444
+  },
+  "opp_fb_per_100": {
+   "per_crasher": -0.142,
+   "se": 1.163,
+   "team_games": 2444
+  }
+ },
+ "3_note": "opp_def_near_per_miss = opponent's defensive rebound chances per own miss",
+ "3_coef_defenders_near_ball_on_net": {
+  "per_crasher": -6.37,
+  "se": 1.632,
+  "team_games": 2444
+ },
+ "4_previous_five_games": {
+  "team_games": 2294,
+  "first_stage": {
+   "coef": 0.57,
+   "se": 0.033,
+   "F": 292.2
+  },
+  "net_rating": {
+   "reduced_form": {
+    "coef": 7.665,
+    "se": 4.241
+   },
+   "iv_per_crasher": 13.452,
+   "iv_se": 7.361
+  },
+  "offensive_rating": {
+   "reduced_form": {
+    "coef": 8.067,
+    "se": 3.004
+   },
+   "iv_per_crasher": 14.158,
+   "iv_se": 5.193
+  },
+  "defensive_rating": {
+   "reduced_form": {
+    "coef": 0.416,
+    "se": 3.095
+   },
+   "iv_per_crasher": 0.73,
+   "iv_se": 5.435
+  },
+  "oreb_pct": {
+   "reduced_form": {
+    "coef": 0.059,
+    "se": 0.019
+   },
+   "iv_per_crasher": 0.103,
+   "iv_se": 0.031
+  },
+  "opp_fb_per_100": {
+   "reduced_form": {
+    "coef": 1.153,
+    "se": 1.674
+   },
+   "iv_per_crasher": 2.024,
+   "iv_se": 2.933
+  }
+ },
+ "4_note": "Within team. The instrument is the mean crash rate of the team's previous five games. It cannot contain this game's bounces or respond to this game's score. It does move with anything else that drifts over a season (opponents, health), so it is a check, not proof.",
+ "4_ols_same_games": {
+  "net_rating": {
+   "per_crasher": 19.692,
+   "se": 2.561,
+   "team_games": 2294
+  },
+  "offensive_rating": {
+   "per_crasher": 18.275,
+   "se": 1.861,
+   "team_games": 2294
+  },
+  "defensive_rating": {
+   "per_crasher": -1.416,
+   "se": 1.88,
+   "team_games": 2294
+  },
+  "oreb_pct": {
+   "per_crasher": 0.252,
+   "se": 0.011,
+   "team_games": 2294
+  },
+  "opp_fb_per_100": {
+   "per_crasher": 0.349,
+   "se": 1.019,
+   "team_games": 2294
+  }
+ },
+ "sd_within_team_crash": 0.126
+}
+B. after the offensive rebound
+/Users/nathanclark/dev/havn/research/archibald/basketball/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+/Users/nathanclark/dev/havn/research/archibald/basketball/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+{
+ "offensive_rebounds": 38230,
+ "raw": {
+  "fouled": {
+   "points": 1.098,
+   "se": 0.007,
+   "n": 8682
+  },
+  "kickout_three": {
+   "points": 1.362,
+   "se": 0.017,
+   "n": 7161
+  },
+  "putback_now": {
+   "points": 1.522,
+   "se": 0.009,
+   "n": 10096
+  },
+  "quick_other_two": {
+   "points": 1.166,
+   "se": 0.018,
+   "n": 3423
+  },
+  "reset": {
+   "points": 1.171,
+   "se": 0.02,
+   "n": 3838
+  },
+  "rim_within_8": {
+   "points": 1.497,
+   "se": 0.023,
+   "n": 1689
+  },
+  "turnover": {
+   "points": 0.0,
+   "se": 0.0,
+   "n": 3341
+  }
+ },
+ "situation_mix": {
+  "team_rebound_share": {
+   "kickout_three": 0.178,
+   "putback_now": 0.021,
+   "reset": 0.452
+  },
+  "miss_three_share": {
+   "kickout_three": 0.517,
+   "putback_now": 0.31,
+   "reset": 0.54
+  },
+  "miss_free_throw_share": {
+   "kickout_three": 0.027,
+   "putback_now": 0.012,
+   "reset": 0.036
+  },
+  "rebounder": {
+   "kickout_three": {
+    "big": 0.227,
+    "forward": 0.255,
+    "guard": 0.327,
+    "team": 0.178,
+    "unknown": 0.012
+   },
+   "putback_now": {
+    "big": 0.438,
+    "forward": 0.304,
+    "guard": 0.226,
+    "team": 0.021,
+    "unknown": 0.011
+   },
+   "reset": {
+    "big": 0.17,
+    "forward": 0.163,
+    "guard": 0.208,
+    "team": 0.452,
+    "unknown": 0.007
+   }
+  }
+ },
+ "vs_reset_no_controls": {
+  "putback_now": {
+   "vs_reset": 0.351,
+   "se": 0.022
+  },
+  "rim_within_8": {
+   "vs_reset": 0.326,
+   "se": 0.031
+  },
+  "kickout_three": {
+   "vs_reset": 0.192,
+   "se": 0.026
+  },
+  "quick_other_two": {
+   "vs_reset": -0.005,
+   "se": 0.027
+  },
+  "n": 26207
+ },
+ "vs_reset_with_controls": {
+  "putback_now": {
+   "vs_reset": 0.346,
+   "se": 0.024
+  },
+  "rim_within_8": {
+   "vs_reset": 0.321,
+   "se": 0.031
+  },
+  "kickout_three": {
+   "vs_reset": 0.181,
+   "se": 0.027
+  },
+  "quick_other_two": {
+   "vs_reset": -0.004,
+   "se": 0.027
+  },
+  "n": 26207
+ },
+ "vs_reset_with_controls_no_garbage": {
+  "putback_now": {
+   "vs_reset": 0.327,
+   "se": 0.027
+  },
+  "rim_within_8": {
+   "vs_reset": 0.337,
+   "se": 0.034
+  },
+  "kickout_three": {
+   "vs_reset": 0.174,
+   "se": 0.029
+  },
+  "quick_other_two": {
+   "vs_reset": -0.017,
+   "se": 0.03
+  },
+  "n": 22331
+ },
+ "vs_reset_player_rebound_of_two_with_controls": {
+  "putback_now": {
+   "vs_reset": 0.333,
+   "se": 0.046
+  },
+  "rim_within_8": {
+   "vs_reset": 0.315,
+   "se": 0.06
+  },
+  "kickout_three": {
+   "vs_reset": 0.197,
+   "se": 0.054
+  },
+  "quick_other_two": {
+   "vs_reset": -0.023,
+   "se": 0.054
+  },
+  "n": 11630
+ },
+ "controls": "miss distance bin (or free throw), rebounder position or team rebound, time left in period bin, score margin bin, period, earlier offensive rebounds this trip, offense team fixed effect",
+ "reset_by_seconds": {
+  "(8, 12]": {
+   "points": 1.219,
+   "n": 2597
+  },
+  "(12, 16]": {
+   "points": 1.038,
+   "n": 956
+  },
+  "(16, 24]": {
+   "points": 1.25,
+   "n": 184
+  }
+ }
+}

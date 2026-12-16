@@ -91,4 +91,27 @@ These were dead ends. A dead end that comes alive in a new season is as informat
 
 ## Results
 
-To be filled in. 2024–25 unseen games: pending the download. 2026–27: after the season.
+### 2024–25 unseen games (run 14 Dec 2026)
+
+1,074 games with play-by-play (1,077 loaded; three have no play-by-play). Full report, every deviation from the procedure and every file: `prereg_2425/RESULTS.md`.
+
+| # | verdict | held-out 2024–25 |
+|---|---|---|
+| 1 Crash | Held strongly | +19.1 ± 2.9 |
+| 2a Push after a steal | Held strongly | +0.23 ± 0.02 |
+| 2b No push after a make | Held strongly | −0.15 ± 0.02 |
+| 3 No reset | Held strongly | +0.18 ± 0.03 |
+| 4 Two-for-one | Held strongly | +0.40 ± 0.09 |
+| 5 Late free throws | Held strongly as coded (−9.2 ± 1.8); Unclear corrected (−4.3 ± 1.5) | The coded version reads the score after the shot and is biased; corrected 2025–26 is −5.3 ± 1.9 |
+| 6 Houston | Not run | 2026–27 only |
+| 7a Cold, free throws | Held | −1.2 ± 0.6 |
+| 7b Cold, threes | Held strongly | −3.3 ± 0.9 |
+| 8 Star and defender | Could not run | No 2024–25 matchup data |
+| 9 Foul trouble | Did not hold | Foul rate −46% (part held); opponent's points +0.046 ± 0.013 (failed) |
+| 10 No hot hand | Held | −2.0 ± 0.6 |
+
+Game theory: G1, G3–G7 held; G2 did not hold (leaking out very slightly better for the defense, +0.1 and +0.25 per 100); G8, G9 could not run. Predicted-empty: all stayed empty except attacking a defender in foul trouble (test 9); the first possession of a quarter held (−0.10).
+
+### 2026–27
+
+After the season. Test 5 should be run in both forms (score after the shot, as coded; score before the shot, corrected) and both reported.

@@ -2,6 +2,14 @@
 
 Condensed 30 Nov 2026. The full-length wording is kept unchanged in `FINDINGS_full.md`. Every finding, dead end and number is still here; repeats were merged and sentences cut. A much shorter reading copy is `FINDINGS_short.md`.
 
+> **Corrections, 14 Dec 2026** (from running the preregistered test; details in `prereg_2425/RESULTS.md`). The text below is not yet edited; read these first.
+>
+> - **Finding 6 is about half as large.** The late free-throw numbers read the score *after* each free throw, so a made shot by a team up 3 drops out of "within 3" and a miss stays in. Measured before the shot: **−5.3 ± 1.9** in the last 30 seconds (2025–26), −4.3 ± 1.5 held-out, not −10. "The leading team drops most" is probably the same artifact. Use the shooter's rate minus about 5, not 10, for whom to foul.
+> - **Foul trouble (s2, s5, s6) did not hold.** In the held-out games, opponents scored +0.046 ± 0.013 more a trip with a defender in foul trouble on the floor. "Leave him in, the defense is the same" is not established.
+> - **Guard crashes may cost on defense.** Held-out: +13.3 ± 3.9 defensive rating per extra guard near the miss (2025–26: +3.0 ± 3.6). Bigs and forwards still show none.
+> - **"Shots with 12 to 16 seconds used score 0.96"** (finding 3) counts every trip whose first action came then, turnovers and trips to the line included. Resets that end in a shot: 1.04.
+> - The held-out 2024–25 count: 1,077 loaded, 1,074 with play-by-play. Both numbers in these files are right.
+
 ## How to read this
 
 - **This season:** play-by-play for 1,228 of 1,230 games (246,709 possessions). League tables are the full season. Hustle, defensive and matchup boxes exist for 766 team-games only (backfilled games are marked `partial`).

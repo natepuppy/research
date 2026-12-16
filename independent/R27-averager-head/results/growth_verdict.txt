@@ -1,0 +1,27 @@
+KILL TEST: INCONCLUSIVE. K11 (a) every ball cell <= 0.05: max 0.30 False; (b) mean grow - mean ball 0.408 - 0.067 = 0.342 >= 0.20 True -> False K12 unconstrained pool (dense, topk, sem_semi+scale; n=60, diverged 48, stable 12; >= 5 each True): AUC of G = ||phi||(500)/||phi||(0) for divergence 0.856 >= 0.80 True; precedence (t_phi <= t_q) in 48/48 = 1.00 of diverging runs >= 0.80 True -> True
+K11 (a) every ball cell <= 0.05: max 0.30 False; (b) mean grow - mean ball 0.408 - 0.067 = 0.342 >= 0.20 True -> False
+K12 unconstrained pool (dense, topk, sem_semi+scale; n=60, diverged 48, stable 12; >= 5 each True): AUC of G = ||phi||(500)/||phi||(0) for divergence 0.856 >= 0.80 True; precedence (t_phi <= t_q) in 48/48 = 1.00 of diverging runs >= 0.80 True -> True
+  reported: mean fixed 0.033, mean ball 0.067, mean grow 0.408, mean unconstrained (dense, topk) 0.700; grow between fixed and unconstrained: True
+  topk  fix   c=1   n=20 diverged 0.00  median q_rmse    7.79  median peak/bound   0.70  median phi0   1.00  median final phi     1.00  median G 1.00
+  topk  fix   c=8   n=20 diverged 0.00  median q_rmse   12.63  median peak/bound   0.94  median phi0   8.00  median final phi     8.00  median G 1.00
+  topk  fix   c=32  n=20 diverged 0.15  median q_rmse   23.12  median peak/bound   1.30  median phi0  32.00  median final phi    32.00  median G 1.00
+  topk  ball  c=1   n=20 diverged 0.00  median q_rmse    7.79  median peak/bound   0.70  median phi0   1.00  median final phi     1.00  median G 1.00
+  topk  ball  c=8   n=20 diverged 0.00  median q_rmse   31.35  median peak/bound   1.07  median phi0   6.40  median final phi     8.00  median G 1.25
+  topk  ball  c=32  n=20 diverged 0.30  median q_rmse   51.60  median peak/bound   2.13  median phi0   6.51  median final phi    31.59  median G 4.25
+  topk  grow  c=1   n=20 diverged 0.15  median q_rmse  133.45  median peak/bound   2.48  median phi0   1.00  median final phi    10.97  median G 1.25
+  topk  grow  c=8   n=20 diverged 0.45  median q_rmse  326.12  median peak/bound   9.25  median phi0   6.40  median final phi    50.27  median G 1.55
+  topk  grow  c=32  n=20 diverged 0.65  median q_rmse   73.36  median peak/bound  10.04  median phi0   6.51  median final phi    79.55  median G 4.37
+  topk  none  c=-   n=20 diverged 0.65  median q_rmse   64.07  median peak/bound  10.19  median phi0   6.51  median final phi    95.88  median G 4.37
+  dense fix   c=1   n=20 diverged 0.00  median q_rmse    6.16  median peak/bound   0.64  median phi0   1.00  median final phi     1.00  median G 1.00
+  dense fix   c=8   n=20 diverged 0.00  median q_rmse   10.39  median peak/bound   0.90  median phi0   8.00  median final phi     8.00  median G 1.00
+  dense fix   c=32  n=20 diverged 0.05  median q_rmse    6.94  median peak/bound   1.07  median phi0  32.00  median final phi    32.00  median G 1.00
+  dense ball  c=1   n=20 diverged 0.00  median q_rmse    6.16  median peak/bound   0.64  median phi0   1.00  median final phi     1.00  median G 1.00
+  dense ball  c=8   n=20 diverged 0.00  median q_rmse    8.78  median peak/bound   0.87  median phi0   7.17  median final phi     8.00  median G 1.12
+  dense ball  c=32  n=20 diverged 0.10  median q_rmse   42.37  median peak/bound   2.75  median phi0   7.78  median final phi    31.00  median G 3.24
+  dense grow  c=1   n=20 diverged 0.00  median q_rmse   80.02  median peak/bound   1.57  median phi0   1.00  median final phi    11.00  median G 1.25
+  dense grow  c=8   n=20 diverged 0.50  median q_rmse  115.10  median peak/bound   9.63  median phi0   7.17  median final phi    49.34  median G 1.39
+  dense grow  c=32  n=20 diverged 0.70  median q_rmse   54.26  median peak/bound  10.15  median phi0   7.78  median final phi    56.12  median G 3.24
+  dense none  c=-   n=20 diverged 0.75  median q_rmse   24.46  median peak/bound  10.16  median phi0   7.78  median final phi    63.77  median G 3.24
+  dense           diverged 0.75  AUC(G) within arm 0.907  median G diverged 4.14 / stable 2.78  precedence 15/15  median t_phi 200  median t_q 350  stable runs ever with phi >= 2x: 5/5
+  topk            diverged 0.65  AUC(G) within arm 0.692  median G diverged 4.40 / stable 3.82  precedence 13/13  median t_phi 200  median t_q 650  stable runs ever with phi >= 2x: 7/7
+  sem_semi+scale  diverged 1.00  AUC(G) within arm nan  median G diverged 162.05 / stable nan  precedence 20/20  median t_phi 50  median t_q 150  stable runs ever with phi >= 2x: 0/0

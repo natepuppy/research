@@ -1,0 +1,13 @@
+  seed 999: ensembles A, B, C and supervised done [644s]
+  seed 999: secondary amplified done [787s]
+    none           chg 0.00 off* 0.27 agree C/S/inv/repE/rep1 0.75/0.74/1.00/0.78/0.82 subopt 0.048 pred C/S 0.001/0.004 qerr 0.114 eC 0.011
+    V*             chg 0.26 off* 0.12 agree C/S/inv/repE/rep1 0.84/0.83/0.74/0.90/0.79 subopt 0.005 pred C/S 0.012/0.003 qerr 0.021 eC 0.015
+    distance       chg 0.19 off* 0.22 agree C/S/inv/repE/rep1 0.78/0.78/0.81/0.78/0.78 subopt 0.076 pred C/S 0.004/0.001 qerr 0.081 eC 0.012
+    smooth         chg 0.21 off* 0.15 agree C/S/inv/repE/rep1 0.83/0.88/0.79/0.82/0.74 subopt 0.029 pred C/S 0.003/0.001 qerr 0.066 eC 0.013
+    V*+0.5smooth   chg 0.27 off* 0.09 agree C/S/inv/repE/rep1 0.92/0.87/0.73/0.83/0.73 subopt 0.006 pred C/S 0.002/0.004 qerr 0.017 eC 0.012
+    checker        chg 0.48 off* 0.42 agree C/S/inv/repE/rep1 0.55/0.59/0.52/0.59/0.44 subopt 0.256 pred C/S 0.030/0.022 qerr 0.378 eC 0.053
+    V*+0.5checker  chg 0.35 off* 0.25 agree C/S/inv/repE/rep1 0.78/0.77/0.65/0.79/0.64 subopt 0.058 pred C/S 0.002/0.008 qerr 0.120 eC 0.018
+    V*+0.25iid     chg 0.27 off* 0.19 agree C/S/inv/repE/rep1 0.83/0.81/0.73/0.80/0.59 subopt 0.047 pred C/S 0.003/0.002 qerr 0.057 eC 0.016
+    V*+0.5iid      chg 0.30 off* 0.26 agree C/S/inv/repE/rep1 0.74/0.75/0.70/0.81/0.84 subopt 0.059 pred C/S 0.001/0.008 qerr 0.095 eC 0.010
+    V*+1iid        chg 0.40 off* 0.34 agree C/S/inv/repE/rep1 0.64/0.67/0.60/0.64/0.68 subopt 0.127 pred C/S 0.013/0.001 qerr 0.174 eC 0.029
+KILL TEST: INCONCLUSIVE. K9 (predictor C, in-loop FQE of pi*) agreement with ensemble shaped greedy action on shaped runs 0.767 vs invariance 0.696: margin +0.071 (>= +0.03) -> True; ensemble replicate ceiling 0.773. K10 median within-seed Spearman(pred C, actual suboptimality) = 0.370 (>= 0.6) and pooled mean predicted/actual suboptimality = 0.10 (in [0.5, 2]) over 1 seeds -> False. (reported) secondary S (supervised + Neumann, ensembled): agreement 0.771, Spearman 0.236, ratio 0.08; C on states changed vs unshaped (0.304 of states) 0.490; invariance with other-init unshaped ensemble 0.794; single-net replicate 0.693

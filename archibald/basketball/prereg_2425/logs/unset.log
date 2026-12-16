@@ -1,0 +1,38 @@
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:31: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:31: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:31: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:90: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  f["och_total"] = f[["och_big", "och_forward", "och_guard"]].sum(axis=1)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:91: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  f["crash_per_miss"] = f["och_total"] / f["misses"]
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:93: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  f[f"{c}_per_miss"] = f[f"och_{c}"] / f["misses"]
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:94: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  f["opp_fb_per_100"] = 100 * f["opp_fb_pts"] / f["d_poss"]
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:95: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  f["second_chance_per_100"] = 100 * f["second_chance_pts"] / f["o_poss"]
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:31: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:31: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+Traceback (most recent call last):
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py", line 247, in <module>
+    main()
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py", line 241, in main
+    summary = {"crash_structure": crash_structure(tg), "unset_defense": unset_defense(poss, tg)}
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py", line 225, in unset_defense
+    b, se = ols(dm[[x]].to_numpy(), dm[y].to_numpy())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py", line 41, in ols
+    se = np.sqrt(np.diag(s2 * np.linalg.inv((X * sw[:, None]).T @ (X * sw[:, None]))))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 659, in inv
+    ainv = _umath_linalg.inv(a, signature=signature)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 144, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix

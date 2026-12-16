@@ -113,3 +113,39 @@ Means over 12 seeds. "Changed" is the fraction of states whose greedy action dif
 **What this means for the paper.** The deep claim stays at the value level and at ranking potentials. The per-state flip criterion is exact for linear FA (follow-up 1). For a neural critic, its per-state predictions are swamped by initialisation noise, and its supervised stand-in for Π underestimates how much of a noisy potential FQI leaves unfit. A neural criterion would need a Π measured inside the bootstrapped learner, for example the residual of a fitted-Q-evaluation run of π* on the shaped reward, and a comparison at the level of the policy distribution over initialisations, not a single run.
 
 **Odds revision.** 33–37 % (from 35–40 %). Nothing in the paper's core is contradicted. The K8 pass and the ranking add a little to the deep story. But the hoped-for "flip criterion works for neural critics" claim is not available, so the paper must present the criterion as a linear result with a neural ranking analogue.
+
+## Follow-up 3 result (7 Dec 2026): ensemble target, in-loop Π
+
+**KILLED** (`results/ensflip_verdict.txt`; 6 fresh gridworlds, seeds 7000–7005; 10 potentials; environment as in follow-up 2). Here the target is the greedy action of a 5-network shaped-FQI ensemble (mean Q). The primary predictor C is a 5-network fitted Q-evaluation of π* on the shaped reward. It uses the same network, schedule and budget as the learner, so Π is the network inside the bootstrapped loop. C never sees the learner's output. Run: `code/followup_ensflip.py --job SEED`, then `--summarize`. Logs: `logs/ensflip_*.log`. The design was pre-registered in the README after a probe on seed 999.
+- **K9 failed.** On shaped runs, C agrees with the ensemble's greedy action in 84.5 % of states and invariance in 85.1 %, a margin of −0.6 points (threshold +3). C beats invariance in 2 of 6 seeds.
+- **K10 failed.** The ranking clause passed: the median within-seed Spearman(predicted, actual suboptimality) is 0.648 (threshold 0.6; per seed 0.66, 0.49, 0.89, 0.50, 0.64, 0.70). The magnitude clause failed: the pooled ratio of mean predicted to mean actual suboptimality is 0.19 (required: 0.5–2).
+- **Reported:**
+  - The ensemble replicate ceiling is 83.1 %. The single-network replicate is 76.6 %.
+  - Invariance measured against the *other* ensemble's unshaped run agrees in 85.2 %, so invariance's score does not come from a shared initialisation.
+  - On the 14.9 % of states where shaping changed the ensemble's action, C predicts the new action in 39.7 %.
+
+Means over 6 seeds. "Changed" is the fraction of states whose ensemble greedy action differs from the unshaped ensemble's. "Replicate (ens.)" compares the disjoint ensembles A and B; "replicate (1 net)" compares one member of each.
+
+| Φ | changed | off π* | agree C | agree invariance | replicate (ens.) | replicate (1 net) | suboptimality | predicted C |
+|---|---|---|---|---|---|---|---|---|
+| none | 0.00 | 0.11 | 0.91 | 1.00 | 0.92 | 0.85 | 0.026 | 0.002 |
+| V* | 0.08 | 0.09 | 0.90 | 0.92 | 0.92 | 0.87 | 0.007 | 0.001 |
+| distance | 0.08 | 0.10 | 0.90 | 0.92 | 0.90 | 0.82 | 0.005 | 0.003 |
+| smooth | 0.10 | 0.08 | 0.91 | 0.90 | 0.91 | 0.85 | 0.004 | 0.002 |
+| V* + 0.5 smooth | 0.08 | 0.08 | 0.92 | 0.92 | 0.90 | 0.86 | 0.004 | 0.002 |
+| checkerboard | 0.36 | 0.38 | 0.64 | 0.64 | 0.63 | 0.57 | 0.167 | 0.024 |
+| V* + 0.5 checkerboard | 0.14 | 0.16 | 0.85 | 0.86 | 0.80 | 0.70 | 0.024 | 0.007 |
+| V* + 0.25 iid | 0.13 | 0.13 | 0.89 | 0.88 | 0.85 | 0.80 | 0.015 | 0.002 |
+| V* + 0.5 iid | 0.15 | 0.14 | 0.84 | 0.85 | 0.85 | 0.77 | 0.021 | 0.004 |
+| V* + 1 iid | 0.22 | 0.23 | 0.77 | 0.78 | 0.74 | 0.67 | 0.048 | 0.013 |
+
+**Reading.**
+- **Ensembling raised the ceiling, but not above the signal.** Five-network ensembles agree with each other in 83.1 % of states, against 76.6 % for single networks. But shaping changes the ensemble's action in only 14.9 % of states, while two ensembles disagree in 16.9 %. So most per-state "changes" are still initialisation noise. Invariance (85.1 %) sits above the replicate ceiling, and C (84.5 %) sits at it.
+- **The in-loop Π did not fix the magnitude.** Predicted suboptimality is 0.19 of the actual, pooled. Follow-up 2's supervised predictor, recomputed the same way, gives 0.18, so there is no improvement. The median per-run underestimate is 2.95× here and 2.4× there. An evaluation of π* stays close to π*. It cannot produce the error that the max operator adds: the unshaped ensemble is already off π* in 11 % of states (suboptimality 0.026), while C predicts 0.002. That error is the dominant term, and it is outside the linearisation around π*.
+- **The ranking holds and improves.** C ranks potentials within a seed at a median 0.65 (follow-up 2: 0.53). Pooled, it ranks suboptimality at 0.68 and the fraction of states off π* at 0.70. Its error norm ranks the learner's value error at 0.82. The order of the potentials, with smooth and V*-based potentials best and checkerboard and large iid noise worst, is the same as in follow-up 2.
+- **Probe vs. test.** On seed 999, C beat invariance by 7 points. On the 6 test seeds it did not. Seed 999's learners were less converged (unshaped ensemble off π* in 27 % of states, against 11 % here), so shaping moved them more. One probe seed was not enough to set expectations for K9.
+- Exploratory statistics are in `logs/ensflip_summary.log`, computed after the verdict.
+
+**What this means for the paper.** Two follow-ups have now tested the per-state neural criterion; this one fixed both stated causes of the first failure, and it still fails. At the per-state level, a neural critic's greedy actions under shaping are not predictable from (Φ, Q*, architecture) above the invariance baseline in this environment, and a linearisation around π* misses most of the harm, which comes from the max operator. The neural claim is now firmly a ranking claim: the in-loop predictor ranks potentials at 0.65 within seeds and the value error at 0.82. The per-state flip criterion is a linear-FA result only. A future attempt would need to linearise around the learner's own greedy policy, not π*, which would use the learner's output.
+
+**Odds revision.** 31–35 % (from 33–37 %). The paper's core, the identity and the linear criterion, is untouched. The neural ranking result gets a little stronger. A clean negative closes the per-state neural question, which costs some ambition but removes an open end that reviewers would push on.

@@ -116,3 +116,43 @@ At σ = 0 every arm's bias is within ±0.001.
 **What this changes.** The claim "the AdamW prior disappears in a dense network" (K4) is wrong as stated. It persists with the tabular law's shape (noise × rarity) at about one tenth of its size, in dense and embedding networks alike. An embedding table does not restore the full private-parameter prior. The per-parameter law is exact for linear/sparse features (pilot, follow-up 1). For learned torsos it predicts the dependence correctly but not the scale.
 
 **Odds revision.** 30–35 %, unchanged. In favour: a clean, pre-registered "law shape survives in learned networks" result (r ≥ 0.997 in 3/3 arms) replaces a null. Against: the hypothesised embedding route failed, the attenuation factor is fitted rather than derived, and at ~10 % of tabular the effect does not move the policy here. 40 %+ still needs the factor derived, or a per-action-head / MinAtar setting where it moves decisions.
+
+## Follow-up 3 result (8 Dec 2026): predicting the attenuation in learned networks
+
+**Recorded verdict: INCONCLUSIVE** (`results/atten_verdict.txt`). K13 failed on Pearson (0.864 against ≥ 0.9; its ratio, 0.927, was inside [0.6, 1.5]). K14 passed (Spearman 0.738 against ≥ 0.7). There were 288 learners: 8 new configs × σ ∈ {0, 1} × wd ∈ {0, 0.1, 0.3} × fresh seeds 100–105, with paired measurement.
+
+**Law (pre-registered).** The AdamW per-parameter equilibrium is contracted with the Jacobian, and only one pair (the last Risky state) is noisy. For that pair this gives the tabular law with wd_eff = α·wd, where α = (Jθ)_n / (Q_n‖J_n‖₁) ≈ (L+1)/‖J_n‖₁. α is measured on the noise-free (σ = 0) network with the same config, seed and wd. No constant is fitted.
+
+| config | tabular NIB (wd = 0.3) | measured NIB (wd = 0.3) | law | measured attenuation | predicted α |
+|---|---|---|---|---|---|
+| H16 | 0.289 | 0.045 | 0.048 | 0.151 | 0.138 |
+| H32, D = 5, ρ = 0.2 | 0.248 | 0.032 | 0.030 | 0.127 | 0.102 |
+| H64, D = 1 | 0.225 | 0.023 | 0.020 | 0.103 | 0.077 |
+| H64, lr 2e-3, ρ = 0.3 | 0.176 | 0.027 | 0.016 | 0.163 | 0.083 |
+| H32, 2 layers | 0.289 | 0.018 | 0.028 | 0.057 | 0.080 |
+| H128, lr 5e-4 | 0.289 | 0.016 | 0.019 | 0.056 | 0.055 |
+| H128, 2 layers, ρ = 0.5 | 0.142 | 0.008 | 0.006 | 0.061 | 0.041 |
+| H256 | 0.289 | 0.004 (s.e. 0.012) | 0.015 | 0.011 | 0.046 |
+
+Measured attenuation is the through-origin ratio of measured to tabular NIB over the config's two wd cells. At σ = 0 every bias is within 0.003.
+
+**Reading.**
+- **The law gets the size right on average.** Over the 16 cells the ratio of measured to predicted is 0.93. The OLS slope is 0.88.
+- **It explains part of what the constant factor misses.** Its RMSE is 0.0061, against 0.0103 for follow-up 2's constant 0.102 × tabular. Its Pearson is 0.86, against 0.56 for the constant.
+- **It orders the configs** (K14, Spearman 0.74). The 14-fold range of measured attenuation (0.011 at H = 256 to 0.16) is tracked in direction by α, which ranges 0.04–0.14 across configs.
+- **Width is the main lever.** Attenuation falls from 0.15 at H = 16 to about 0.1 at H = 64, 0.056 at H = 128 and about 0.01 at H = 256. The law predicts the fall, through ‖J_n‖₁ growing with width, but less steeply.
+- **Where it fails.**
+  - At H = 256 the measured NIB is indistinguishable from zero (s.e. 0.007–0.012), while the law predicts 0.006–0.015.
+  - At lr 2e-3 the measured attenuation is twice α (0.163 against 0.083). The probe showed the same residual learning-rate effect (lr 3e-3: 0.127 against 0.094). The law has no learning rate in it, so this is a real omission, not seed noise. A likely candidate is Adam's E[m/√v] ≠ E[m]/√E[v] (follow-up 1's high-k under-prediction), or parameter jitter adding noise to the deterministic pairs.
+- **K13's miss is mostly these two configs.** The probe ran one seed, and the threshold was set without knowing the lr effect would recur at a new lr.
+- **Same-network α** (reported, not tested) does no better: Pearson 0.858, ratio 0.84.
+- **Policy.** Decay adds at most 1 of 6 extra wrong greedy choices in any config. As in follow-up 2, the attenuated prior does not move the policy at these settings.
+
+**What this changes.** The ≈ 0.1 factor is no longer a bare constant. To first order it is (L+1)/‖J_n‖₁: Adam takes roughly equal steps on every parameter, so a value spread over many parameters needs only a small error to balance the decay. That explains why the prior shrinks with width and depth. It also predicts the right size on average and the ordering across eight unseen configs without a fitted constant. It does not reach the pre-registered precision, and it misses a learning-rate effect, so it is a partial derivation, not a closed law. It also implies that at production widths (hundreds of units, several layers) the AdamW noise prior on shared-torso values is likely to be at most a few percent of the tabular law. The prior matters in practice only where values sit on parameters private to a pair (per-action heads, tables, sparse codes).
+
+**Disclosures.**
+- The law's form, the choice to measure α on the σ = 0 network, and both thresholds were chosen after a one-seed probe (seed 999, 8 configs), as stated in the pre-registration.
+- A full 8-equation version was tried in the probe and dropped because it had no consistent solution.
+- Because of external load (load average about 350), part 1 was restarted split into two processes, with identical seeds and code. Total wall-clock time was about 17 h against the planned ~45 min; the H128 two-layer config alone took 60 500 s.
+
+**Odds revision.** 30–35 %, unchanged. In favour: a mechanism for the attenuation that sets its order of magnitude and ordering with no fitted constant, and beats the constant factor. Against: the pre-registered size test missed (0.864 against 0.9); there is an unexplained learning-rate effect; and the law itself says the prior vanishes at realistic widths (H = 256: ≈ 0). The paper's AdamW claim is therefore best scoped to private parameters, with this follow-up as the account of why shared torsos suppress it.

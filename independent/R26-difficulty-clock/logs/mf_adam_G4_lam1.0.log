@@ -1,0 +1,6 @@
+main adam G=4 lam=1.0 grpo seed 300: solved 0.66 (pred 0.66)
+main adam G=4 lam=1.0 grpo seed 301: solved 0.70 (pred 0.69)
+main adam G=4 lam=1.0 grpo seed 302: solved 0.66 (pred 0.66)
+main adam G=4 lam=1.0 drgrpo seed 300: solved 0.66 (pred 0.64)
+main adam G=4 lam=1.0 drgrpo seed 301: solved 0.71 (pred 0.71)
+main adam G=4 lam=1.0 drgrpo seed 302: solved 0.68 (pred 0.63)

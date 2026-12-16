@@ -26,6 +26,11 @@ The norm bound is causal. Stability tracks feature normalisation, not sparsity.
 - A target network alone cuts unbounded-arm divergence from 0.575 to 0.062. The bounded vs unbounded gap with a target network is 0.06, below the pre-registered 0.20.
 - The claim is now: stability follows a *fixed* feature norm, in target-free critics. LayerNorm and SEM match (Q-RMSE 4.6 vs 5.0). The averager's guarantee costs accuracy (Q-RMSE 34, policy value 0.71 vs 0.87). The K3 predictions for the LayerNorm and top-k arms followed a 4-seed sanity run (see the smoke-test notes). See `notes/pilot_notes.md`.
 
+**Follow-up 3 (fixed vs bounded vs growing norm; growth as a predictor): INCONCLUSIVE as pre-registered** (`results/growth_verdict.txt`; lr = 3·10⁻³, 20 runs per cell).
+- K11 failed on clause (a). Ball projection was stable at c = 1 and 8 (0/20 in all four cells) but not at c = 32 (top-k 0.30, dense 0.10). Clause (b) held: growing-cap arms diverged 0.41 on average against 0.07 for ball arms, between fixed (0.03) and unconstrained (0.70).
+- K12 held. Early growth G = ‖φ‖(500)/‖φ‖(0) predicts divergence with pooled AUC 0.86, and the feature norm doubled before |Q| passed R/(1−γ) in 48/48 diverging runs. But the pooled AUC is helped by `sem_semi+scale` (all diverge, G ≈ 160). Within-arm AUC was 0.91 (dense) and 0.69 (top-k). Every stable unconstrained run also doubled its norm (12/12), so precedence is necessary but not specific.
+- A *fixed* norm of 32 diverged for the first time (top-k 0.15, dense 0.05). This corrects follow-up 2's "not small": the size of the norm matters after all, but the threshold lies above 16 at these settings. The claim is now: stability follows a feature norm that is held at or below a moderate level (≤ 8–16 here). Unconstrained critics diverge because their features grow past that level, which they do within the first few hundred updates.
+
 Prior work:
 - 2510.13704 (SEM: credits sparsity, discreteness, effective rank, fewer dormant units).
 - TD-MPC2 2310.16828 (SimNorm).
@@ -81,7 +86,7 @@ SUPPORTED if K1, K2 and K3. INCONCLUSIVE if two. KILLED otherwise. Reported (K4)
 
 | folder | contents |
 |---|---|
-| `code/` | `r27_averager.py`; `code/lib/io_utils.py` |
+| `code/` | `r27_averager.py`; `followup_norm.py`, `followup_dose.py`, `followup_growth.py`; `code/lib/io_utils.py` |
 | `results/` | `exact.csv`, `sampled.csv`, `deep_g0.9.csv`, `deep_g0.99.csv`, `verdict.txt`, `details.txt` |
 | `logs/` | `exact_sampled.log`, `deep_g0.9.log`, `deep_g0.99.log` |
 | `notes/` | `pilot_notes.md` |
@@ -153,3 +158,33 @@ SUPPORTED if K9 and K10 both hold. INCONCLUSIVE if exactly one holds. KILLED if 
 - It timed one full run (`topk+l2`, c = 1, N = 500): 8 s.
 
 The probe informed no threshold. The c grid, N = 500 and the thresholds were chosen before it ran. The (4, 16] prediction uses only follow-up 1's published c = 4 result.
+
+## Follow-up 3: fixed vs bounded vs growing norm, and feature-norm growth as a predictor (pre-registered 7 Dec 2026 15:55, before running)
+
+Follow-up 2 found that any *fixed* norm c ∈ [0.5, 16] is stable. The revised claim is that stability follows a norm that cannot grow, not a small one. This follow-up tests that claim in two ways. Script: `code/followup_growth.py`. Same learner as follow-ups 1–2: semi-gradient offline Q-learning, linear head, Adam, no target network, 20 000 updates, γ = 0.99, random family. One learning rate, lr = 3·10⁻³ (the rate at which the unbounded arms diverged most in follow-up 2). Divergence again means max |Q| > 10·R_max/(1 − γ) at any check (every 100 updates).
+
+**Part A: discriminating arms.** Torsos `topk` and `dense`. Head input f is transformed as follows:
+- `fix@c`: f' = c·f/‖f‖ (‖φ‖ = c exactly; identical to follow-up 2's `+l2` at c);
+- `ball@c`: f' = f·min(1, c/‖f‖) (rescaled only if ‖f‖ > c; features may shrink and vary);
+- `grow@c`: f' = f·min(1, c(t)/‖f‖) with c(t) = c·(1 + t/τ), τ = 2 000 (the cap grows linearly to 11c at t = 20 000);
+- unconstrained (`dense`, `topk`).
+
+c ∈ {1, 8, 32}. For reference, the initial mean ‖f‖ of these torsos is about 6–8, so c = 1 is always active, c = 8 is near the initial norm, and `ball@32` lets features grow about 4–5× before the cap binds. Fresh seeds 400–419, 20 runs per cell (18 constrained cells plus 2 unconstrained).
+
+**Part B: does early feature-norm growth predict divergence?** Unconstrained arms `dense`, `topk`, `sem_semi+scale`, seeds 400–419 (20 runs each, 60 pooled; the `dense` and `topk` runs are shared with part A). At t = 0 and every 50 updates the script logs m(t) = mean over all 40 states of ‖φ(s)‖ (the head input after any transform) and max |Q|. Statistics, defined before any study run:
+- **G** = m(500)/m(0). If a run stops before update 500, the last finite logged point before 500 is used instead of m(500).
+- **t_φ** = first logged t with m(t) ≥ 2·m(0) (feature norm has doubled).
+- **t_Q** = first logged t with max |Q| > R_max/(1 − γ) (the value bound, 1×, not the 10× divergence threshold).
+- **Precedence** holds in a diverging run if t_φ exists and t_φ ≤ t_Q (or t_Q never occurs).
+
+**Kill tests.**
+- **K11 (fixed vs bounded vs growing).** (a) every `ball@c` cell (2 torsos × 3 c) diverges in ≤ 5 % of runs (0 or 1 of 20); and (b) mean divergence over the six `grow@c` cells minus mean over the six `ball@c` cells ≥ 0.20. K11 holds if (a) and (b) hold. Reported only: whether mean `grow` lies between mean `fix` and mean unconstrained.
+- **K12 (growth precedes and predicts divergence).** On the 60 pooled unconstrained runs: (a) AUC of G for eventual divergence ≥ 0.80; and (b) precedence holds in ≥ 80 % of diverging runs. If either class (diverged / stable) has fewer than 5 runs, K12 is counted as not holding. Within-arm AUCs are reported only.
+
+SUPPORTED if K11 and K12 both hold. INCONCLUSIVE if exactly one holds. KILLED if neither holds.
+
+**Probe (disclosed).** After the script and the statistics above were written, and before this section, one probe ran on seed 999, which the study does not use.
+- It checked bit-for-bit equivalence with `followup_dose.run` for `topk`, `dense`, `sem_semi+scale` and `fix@8` vs `topk+l2` at c = 8 (T = 1 500). All matched.
+- It timed full runs (about 5 s for a run that does not diverge) and printed five trajectories. In that probe the unconstrained `topk` run did not diverge, yet its feature norm grew about 8× (G = 3.85). `dense` (G = 2.9) and `sem_semi+scale` (G = 170) diverged, with t_φ before t_Q in all three. `topk+ball@8` sat on its cap (‖φ‖ ≈ 8) and did not diverge.
+
+The probe changed one thing: 20 runs per cell instead of the planned 15, because runs were faster than expected. It changed no statistic or threshold. The stable-but-growing `topk` probe run suggests K12(a) may be hard to meet; the 0.80 threshold was kept as written.

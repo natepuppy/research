@@ -1,0 +1,68 @@
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/early_shots.py:31: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/early_shots.py:31: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+
+== def_reb: half-court alternative 1.267 PPP, 22661 early shots
+                 zone  early_shots  share_of_early_shots  fg_pct  points_per_shot  possession_ppp    se  vs_half_court
+mid-range (14+ ft, 2)          937                 0.041   0.440            0.879           1.043 0.034         -0.225
+      paint (5-14 ft)         3369                 0.149   0.443            0.886           1.147 0.019         -0.121
+          rim (<5 ft)         7964                 0.351   0.667            1.335           1.554 0.011          0.287
+                three        10391                 0.459   0.376            1.129           1.323 0.014          0.055
+ late:
+                 zone  shots  fg_pct  points_per_shot  possession_ppp
+mid-range (14+ ft, 2)   2539   0.433            0.866           0.991
+      paint (5-14 ft)   6173   0.441            0.882           1.109
+          rim (<5 ft)   5868   0.647            1.293           1.481
+                three  10670   0.378            1.133           1.307
+
+== steal: half-court alternative 1.269 PPP, 8298 early shots
+                 zone  early_shots  share_of_early_shots  fg_pct  points_per_shot  possession_ppp    se  vs_half_court
+mid-range (14+ ft, 2)          123                 0.015   0.602            1.203           1.350 0.089          0.080
+      paint (5-14 ft)          863                 0.104   0.541            1.082           1.333 0.035          0.063
+          rim (<5 ft)         4686                 0.565   0.764            1.528           1.716 0.012          0.447
+                three         2626                 0.316   0.383            1.150           1.384 0.028          0.115
+ late:
+                 zone  shots  fg_pct  points_per_shot  possession_ppp
+mid-range (14+ ft, 2)    335   0.397            0.794           0.931
+      paint (5-14 ft)    749   0.437            0.873           1.084
+          rim (<5 ft)    764   0.647            1.293           1.469
+                three   1410   0.385            1.155           1.340
+
+== made_fg: half-court alternative 1.250 PPP, 3013 early shots
+                 zone  early_shots  share_of_early_shots  fg_pct  points_per_shot  possession_ppp    se  vs_half_court
+mid-range (14+ ft, 2)          123                 0.041   0.512            1.024           1.203 0.097         -0.047
+      paint (5-14 ft)          506                 0.168   0.405            0.810           1.069 0.050         -0.181
+          rim (<5 ft)         1083                 0.359   0.541            1.082           1.326 0.033          0.075
+                three         1301                 0.432   0.352            1.056           1.213 0.040         -0.038
+ late:
+                 zone  shots  fg_pct  points_per_shot  possession_ppp
+mid-range (14+ ft, 2)   5326   0.412            0.825           0.993
+      paint (5-14 ft)  12713   0.438            0.875           1.094
+          rim (<5 ft)  12412   0.637            1.273           1.476
+                three  23741   0.366            1.098           1.274
+
+== rule summary
+         early_ppp  early_tov_rate  slow_ppp  slow_tov_rate
+def_reb      1.193           0.145     1.154          0.122
+steal        1.385           0.116     1.156          0.117
+made_fg      0.967           0.257     1.125          0.136
+
+== after-rebound curve
+sec_bin                  0-4  12-16  16-24    4-8   8-12
+zone                                                    
+mid-range (14+ ft, 2)  1.048  1.021  0.898  1.049  1.045
+paint (5-14 ft)        1.181  1.098  1.065  1.150  1.147
+rim (<5 ft)            1.650  1.491  1.405  1.505  1.506
+three                  1.339  1.331  1.266  1.316  1.310
+
+== flips, sample 1074 games; {'stop_pushing_after_opponent_score': 0.10586882658162144, 'push_after_rebound': 0.0419374745620813}
+  A. never push after being scored on: flipped 4.0 of 1074 losses in 2148 team-games -> 0.2 wins per 82 for one team; mean shift 0.43 pts
+  B. push after 25% more of defensive rebounds: flipped 0.0 of 1074 losses in 2148 team-games -> 0.0 wins per 82 for one team; mean shift 0.19 pts
+  B. push after 50% more of defensive rebounds: flipped 0.0 of 1074 losses in 2148 team-games -> 0.0 wins per 82 for one team; mean shift 0.38 pts
+  A + B(25%): flipped 5.0 of 1074 losses in 2148 team-games -> 0.2 wins per 82 for one team; mean shift 0.62 pts
+  C. +0.05 crashers per miss: flipped 0.0 of 1074 losses in 2148 team-games -> 0.0 wins per 82 for one team; mean shift 0.60 pts
+  C. +0.10 crashers per miss: flipped 50.0 of 1074 losses in 2148 team-games -> 1.9 wins per 82 for one team; mean shift 1.19 pts
+  A + B(25%) + C(0.10): flipped 60.0 of 1074 losses in 2148 team-games -> 2.3 wins per 82 for one team; mean shift 1.81 pts
+  season, +0.05 crashers per miss: flipped 0 of 0 losses -> 0.0 wins per team
+  season, +0.10 crashers per miss: flipped 0 of 0 losses -> 0.0 wins per team

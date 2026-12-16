@@ -1,0 +1,11 @@
+  seed 7003: ensembles done [1430s]
+    none           chg 0.00 off* 0.13 agree C/S/inv/repE/rep1 0.89/nan/1.00/0.86/0.66 subopt 0.121 pred C/S 0.001/nan qerr 0.041 eC 0.006
+    V*             chg 0.13 off* 0.08 agree C/S/inv/repE/rep1 0.92/nan/0.87/0.92/0.84 subopt 0.002 pred C/S 0.002/nan qerr 0.008 eC 0.009
+    distance       chg 0.12 off* 0.08 agree C/S/inv/repE/rep1 0.88/nan/0.88/0.90/0.87 subopt 0.005 pred C/S 0.003/nan qerr 0.009 eC 0.011
+    smooth         chg 0.14 off* 0.05 agree C/S/inv/repE/rep1 0.88/nan/0.86/0.93/0.85 subopt 0.002 pred C/S 0.002/nan qerr 0.009 eC 0.009
+    V*+0.5smooth   chg 0.12 off* 0.05 agree C/S/inv/repE/rep1 0.88/nan/0.88/0.90/0.80 subopt 0.001 pred C/S 0.003/nan qerr 0.008 eC 0.009
+    checker        chg 0.31 off* 0.28 agree C/S/inv/repE/rep1 0.71/nan/0.69/0.57/0.53 subopt 0.198 pred C/S 0.032/nan qerr 0.182 eC 0.061
+    V*+0.5checker  chg 0.23 off* 0.24 agree C/S/inv/repE/rep1 0.74/nan/0.77/0.72/0.78 subopt 0.049 pred C/S 0.012/nan qerr 0.063 eC 0.026
+    V*+0.25iid     chg 0.13 off* 0.13 agree C/S/inv/repE/rep1 0.89/nan/0.87/0.87/0.83 subopt 0.006 pred C/S 0.004/nan qerr 0.018 eC 0.010
+    V*+0.5iid      chg 0.29 off* 0.22 agree C/S/inv/repE/rep1 0.74/nan/0.71/0.74/0.60 subopt 0.073 pred C/S 0.008/nan qerr 0.095 eC 0.022
+    V*+1iid        chg 0.33 off* 0.28 agree C/S/inv/repE/rep1 0.72/nan/0.67/0.72/0.59 subopt 0.098 pred C/S 0.018/nan qerr 0.129 eC 0.019

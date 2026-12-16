@@ -1,0 +1,24 @@
+  H32 done 14s
+  H128 done 41s
+  base done 21s
+H32     sigma=0.0 meas +0.0013 pred +0.0000 tab +0.0000 alpha 0.136 (wd-net 0.102, pred +0.0000) l1 13.4 act 0.22
+H32     sigma=1.0 meas +0.0331 pred +0.0478 tab +0.2989 alpha 0.133 (wd-net 0.102, pred +0.0362) l1 13.4 act 0.23
+H128    sigma=0.0 meas +0.0015 pred +0.0000 tab +0.0000 alpha 0.056 (wd-net 0.057, pred +0.0000) l1 34.4 act 0.21
+H128    sigma=1.0 meas +0.0134 pred +0.0383 tab +0.2989 alpha 0.105 (wd-net 0.059, pred +0.0214) l1 17.5 act 0.07
+base    sigma=0.0 meas +0.0004 pred +0.0000 tab +0.0000 alpha 0.073 (wd-net 0.075, pred +0.0000) l1 26.2 act 0.23
+base    sigma=1.0 meas +0.0222 pred +0.0406 tab +0.2989 alpha 0.112 (wd-net 0.077, pred +0.0276) l1 16.3 act 0.15
+  L2 done 72s
+  rho0.5 done 21s
+L2      sigma=0.0 meas +0.0025 pred +0.0000 tab +0.0000 alpha 0.062 (wd-net 0.055, pred +0.0000) l1 44.3 act 0.17
+L2      sigma=1.0 meas +0.0144 pred +0.0466 tab +0.2989 alpha 0.129 (wd-net 0.062, pred +0.0226) l1 18.0 act 0.05
+rho0.5  sigma=0.0 meas -0.0002 pred +0.0000 tab +0.0000 alpha 0.064 (wd-net 0.071, pred +0.0000) l1 29.9 act 0.30
+rho0.5  sigma=1.0 meas +0.0126 pred +0.0203 tab +0.1606 alpha 0.117 (wd-net 0.080, pred +0.0138) l1 15.7 act 0.16
+  lr3e-4 done 22s
+  lr3e-3 done 24s
+  T20k done 14s
+lr3e-4  sigma=0.0 meas +0.0005 pred +0.0000 tab +0.0000 alpha 0.066 (wd-net 0.072, pred +0.0000) l1 29.3 act 0.23
+lr3e-4  sigma=1.0 meas +0.0287 pred +0.0257 tab +0.2989 alpha 0.070 (wd-net 0.075, pred +0.0269) l1 27.5 act 0.29
+lr3e-3  sigma=0.0 meas -0.0005 pred +0.0000 tab +0.0000 alpha 0.092 (wd-net 0.094, pred +0.0000) l1 19.8 act 0.18
+lr3e-3  sigma=1.0 meas +0.0374 pred +0.1283 tab +0.2989 alpha 0.379 (wd-net 0.092, pred +0.0326) l1 3.6 act 0.01
+T20k    sigma=0.0 meas +0.0024 pred +0.0000 tab +0.0000 alpha 0.073 (wd-net 0.075, pred +0.0000) l1 26.2 act 0.23
+T20k    sigma=1.0 meas +0.0207 pred +0.0321 tab +0.2989 alpha 0.089 (wd-net 0.078, pred +0.0275) l1 21.1 act 0.22

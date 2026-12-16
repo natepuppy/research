@@ -8,3 +8,6 @@ __pycache__/
 *.pyc
 .DS_Store
 archibald/basketball/results/exploit/events_games.pkl
+archibald/basketball/prereg_2425/results/exploit/events_h2425.pkl
+archibald/basketball/prereg_2425/results/exploit/events_s2425.pkl
+archibald/basketball/prereg_2425/results/exploit/possessions_s2425.pkl

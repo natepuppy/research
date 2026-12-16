@@ -1,0 +1,24 @@
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+== hustle
+Traceback (most recent call last):
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/more3.py", line 263, in <module>
+    main()
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/more3.py", line 247, in main
+    res[name] = fn()
+                ^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/more3.py", line 240, in <lambda>
+    ("hustle", lambda: hustle(tg)),
+                       ^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/more3.py", line 59, in hustle
+    b, se = L.ols(dm[["defensive_box_outs"]].to_numpy(), dm["opp_oreb_pct"].to_numpy())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py", line 49, in ols
+    b, *_ = np.linalg.lstsq(X, y, rcond=None)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 2556, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 156, in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares

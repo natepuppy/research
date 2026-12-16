@@ -1,0 +1,1723 @@
+{
+  "push_by_rebounder": {
+    "n": 60488,
+    "rebounder_mix": {
+      "guard": 0.36,
+      "forward": 0.295,
+      "big": 0.271,
+      "team": 0.074
+    },
+    "by_rebounder": {
+      "big": {
+        "push_rate": 0.4837608920845774,
+        "ppp": {
+          "mean": 1.1658034245323259,
+          "se": 0.009400020221145229,
+          "n": 16411
+        },
+        "push_vs_walk": {
+          "all": {
+            "push": {
+              "mean": 1.1769744300289708,
+              "se": 0.013527591383530454,
+              "n": 7939
+            },
+            "walk": {
+              "mean": 1.15533522190746,
+              "se": 0.013071122451433775,
+              "n": 8472
+            },
+            "gap": 0.021639208121510878,
+            "noise": 0.018810900318170405
+          },
+          "even": {
+            "push": {
+              "mean": 1.1821321667050426,
+              "se": 0.018354701622675374,
+              "n": 4343
+            },
+            "walk": {
+              "mean": 1.164065983058404,
+              "se": 0.018030984101955236,
+              "n": 4486
+            },
+            "gap": 0.0180661836466387,
+            "noise": 0.025729583349568732
+          },
+          "odd": {
+            "push": {
+              "mean": 1.1707452725250278,
+              "se": 0.020015685837545722,
+              "n": 3596
+            },
+            "walk": {
+              "mean": 1.1455092824887105,
+              "se": 0.018975804351539158,
+              "n": 3986
+            },
+            "gap": 0.02523599003631727,
+            "noise": 0.02758095049731283
+          }
+        },
+        "ppp_by_miss": {
+          "short": {
+            "mean": 1.1708116157855548,
+            "se": 0.014714152017587507,
+            "n": 6715
+          },
+          "long": {
+            "mean": 1.1623349834983498,
+            "se": 0.012218785085811385,
+            "n": 9696
+          }
+        },
+        "push_rate_by_miss": {
+          "short": 0.5618763961280715,
+          "long": 0.42966171617161714
+        }
+      },
+      "forward": {
+        "push_rate": 0.5174578265986661,
+        "ppp": {
+          "mean": 1.1707672476601467,
+          "se": 0.00897202348199267,
+          "n": 17843
+        },
+        "push_vs_walk": {
+          "all": {
+            "push": {
+              "mean": 1.18249756308892,
+              "se": 0.012393912375601638,
+              "n": 9233
+            },
+            "walk": {
+              "mean": 1.1581881533101046,
+              "se": 0.013001908278732866,
+              "n": 8610
+            },
+            "gap": 0.02430940977881546,
+            "noise": 0.017962702548967226
+          },
+          "even": {
+            "push": {
+              "mean": 1.1685347462808233,
+              "se": 0.017061355233474382,
+              "n": 4907
+            },
+            "walk": {
+              "mean": 1.1521077792264234,
+              "se": 0.017742619644755046,
+              "n": 4602
+            },
+            "gap": 0.016426967054399944,
+            "noise": 0.024614840935119838
+          },
+          "odd": {
+            "push": {
+              "mean": 1.1983356449375866,
+              "se": 0.018032342632274045,
+              "n": 4326
+            },
+            "walk": {
+              "mean": 1.1651696606786428,
+              "se": 0.019109433221584562,
+              "n": 4008
+            },
+            "gap": 0.03316598425894379,
+            "noise": 0.026274242498270577
+          }
+        },
+        "ppp_by_miss": {
+          "short": {
+            "mean": 1.1876436781609196,
+            "se": 0.0144626133894831,
+            "n": 6960
+          },
+          "long": {
+            "mean": 1.1599742718000552,
+            "se": 0.011437519931404919,
+            "n": 10883
+          }
+        },
+        "push_rate_by_miss": {
+          "short": 0.5890804597701149,
+          "long": 0.47165303684645776
+        }
+      },
+      "guard": {
+        "push_rate": 0.5652074050254949,
+        "ppp": {
+          "mean": 1.1909596214800864,
+          "se": 0.008142450029475536,
+          "n": 21769
+        },
+        "push_vs_walk": {
+          "all": {
+            "push": {
+              "mean": 1.2088751625487646,
+              "se": 0.010798984921239074,
+              "n": 12304
+            },
+            "walk": {
+              "mean": 1.1676703645007924,
+              "se": 0.012391707577991509,
+              "n": 9465
+            },
+            "gap": 0.04120479804797217,
+            "noise": 0.016436924652367336
+          },
+          "even": {
+            "push": {
+              "mean": 1.222507941309938,
+              "se": 0.014781376021851674,
+              "n": 6611
+            },
+            "walk": {
+              "mean": 1.1639085894405043,
+              "se": 0.01695745814775521,
+              "n": 5076
+            },
+            "gap": 0.05859935186943366,
+            "noise": 0.022495432068138657
+          },
+          "odd": {
+            "push": {
+              "mean": 1.1930440892323906,
+              "se": 0.015813052611861396,
+              "n": 5693
+            },
+            "walk": {
+              "mean": 1.1720209614946457,
+              "se": 0.018154002777580135,
+              "n": 4389
+            },
+            "gap": 0.02102312773774484,
+            "noise": 0.024075307884924
+          }
+        },
+        "ppp_by_miss": {
+          "short": {
+            "mean": 1.2208765139218378,
+            "se": 0.01346036758785014,
+            "n": 8009
+          },
+          "long": {
+            "mean": 1.173546511627907,
+            "se": 0.010222841823933921,
+            "n": 13760
+          }
+        },
+        "push_rate_by_miss": {
+          "short": 0.6349107254338868,
+          "long": 0.5246366279069767
+        }
+      }
+    },
+    "ppp_vs_forward_rebound": {
+      "guard": {
+        "coef": 0.030207801217144604,
+        "se": 0.011432539073246506
+      },
+      "big": {
+        "coef": 0.004118283304522636,
+        "se": 0.012341633061876068
+      }
+    },
+    "teams": {
+      "OKC": {
+        "guard_share": 0.593,
+        "push_rate": 0.506,
+        "n": 1925,
+        "push_after_guard": 0.541,
+        "push_after_big": 0.516
+      },
+      "LAC": {
+        "guard_share": 0.492,
+        "push_rate": 0.503,
+        "n": 1802,
+        "push_after_guard": 0.591,
+        "push_after_big": 0.448
+      },
+      "NYK": {
+        "guard_share": 0.438,
+        "push_rate": 0.471,
+        "n": 1899,
+        "push_after_guard": 0.552,
+        "push_after_big": 0.495
+      },
+      "CHI": {
+        "guard_share": 0.435,
+        "push_rate": 0.545,
+        "n": 2201,
+        "push_after_guard": 0.594,
+        "push_after_big": 0.536
+      },
+      "IND": {
+        "guard_share": 0.425,
+        "push_rate": 0.513,
+        "n": 2035,
+        "push_after_guard": 0.568,
+        "push_after_big": 0.525
+      },
+      "HOU": {
+        "guard_share": 0.418,
+        "push_rate": 0.477,
+        "n": 1943,
+        "push_after_guard": 0.534,
+        "push_after_big": 0.464
+      },
+      "WAS": {
+        "guard_share": 0.4,
+        "push_rate": 0.522,
+        "n": 2086,
+        "push_after_guard": 0.571,
+        "push_after_big": 0.531
+      },
+      "DET": {
+        "guard_share": 0.4,
+        "push_rate": 0.567,
+        "n": 2104,
+        "push_after_guard": 0.643,
+        "push_after_big": 0.538
+      },
+      "GSW": {
+        "guard_share": 0.39,
+        "push_rate": 0.455,
+        "n": 2051,
+        "push_after_guard": 0.503,
+        "push_after_big": 0.337
+      },
+      "MEM": {
+        "guard_share": 0.38,
+        "push_rate": 0.584,
+        "n": 2075,
+        "push_after_guard": 0.626,
+        "push_after_big": 0.569
+      },
+      "SAC": {
+        "guard_share": 0.38,
+        "push_rate": 0.484,
+        "n": 2084,
+        "push_after_guard": 0.568,
+        "push_after_big": 0.472
+      },
+      "DEN": {
+        "guard_share": 0.379,
+        "push_rate": 0.546,
+        "n": 2278,
+        "push_after_guard": 0.578,
+        "push_after_big": 0.582
+      },
+      "NOP": {
+        "guard_share": 0.371,
+        "push_rate": 0.516,
+        "n": 1985,
+        "push_after_guard": 0.579,
+        "push_after_big": 0.47
+      },
+      "MIN": {
+        "guard_share": 0.361,
+        "push_rate": 0.433,
+        "n": 2032,
+        "push_after_guard": 0.51,
+        "push_after_big": 0.413
+      },
+      "ATL": {
+        "guard_share": 0.358,
+        "push_rate": 0.582,
+        "n": 2114,
+        "push_after_guard": 0.645,
+        "push_after_big": 0.59
+      },
+      "DAL": {
+        "guard_share": 0.357,
+        "push_rate": 0.514,
+        "n": 2063,
+        "push_after_guard": 0.557,
+        "push_after_big": 0.472
+      },
+      "BOS": {
+        "guard_share": 0.348,
+        "push_rate": 0.419,
+        "n": 2030,
+        "push_after_guard": 0.504,
+        "push_after_big": 0.389
+      },
+      "CLE": {
+        "guard_share": 0.347,
+        "push_rate": 0.52,
+        "n": 1962,
+        "push_after_guard": 0.582,
+        "push_after_big": 0.518
+      },
+      "MIA": {
+        "guard_share": 0.347,
+        "push_rate": 0.452,
+        "n": 1942,
+        "push_after_guard": 0.548,
+        "push_after_big": 0.426
+      },
+      "MIL": {
+        "guard_share": 0.317,
+        "push_rate": 0.49,
+        "n": 2234,
+        "push_after_guard": 0.545,
+        "push_after_big": 0.419
+      },
+      "SAS": {
+        "guard_share": 0.312,
+        "push_rate": 0.516,
+        "n": 1948,
+        "push_after_guard": 0.6,
+        "push_after_big": 0.512
+      },
+      "BKN": {
+        "guard_share": 0.31,
+        "push_rate": 0.485,
+        "n": 1819,
+        "push_after_guard": 0.552,
+        "push_after_big": 0.47
+      },
+      "CHA": {
+        "guard_share": 0.305,
+        "push_rate": 0.417,
+        "n": 2036,
+        "push_after_guard": 0.498,
+        "push_after_big": 0.332
+      },
+      "UTA": {
+        "guard_share": 0.301,
+        "push_rate": 0.502,
+        "n": 1985,
+        "push_after_guard": 0.62,
+        "push_after_big": 0.469
+      },
+      "TOR": {
+        "guard_share": 0.298,
+        "push_rate": 0.567,
+        "n": 1973,
+        "push_after_guard": 0.612,
+        "push_after_big": 0.554
+      },
+      "ORL": {
+        "guard_share": 0.297,
+        "push_rate": 0.457,
+        "n": 1789,
+        "push_after_guard": 0.508,
+        "push_after_big": 0.47
+      },
+      "PHX": {
+        "guard_share": 0.295,
+        "push_rate": 0.417,
+        "n": 2132,
+        "push_after_guard": 0.493,
+        "push_after_big": 0.392
+      },
+      "PHI": {
+        "guard_share": 0.289,
+        "push_rate": 0.479,
+        "n": 1937,
+        "push_after_guard": 0.539,
+        "push_after_big": 0.446
+      },
+      "POR": {
+        "guard_share": 0.24,
+        "push_rate": 0.544,
+        "n": 1953,
+        "push_after_guard": 0.635,
+        "push_after_big": 0.502
+      },
+      "LAL": {
+        "guard_share": 0.225,
+        "push_rate": 0.495,
+        "n": 2071,
+        "push_after_guard": 0.536,
+        "push_after_big": 0.464
+      }
+    }
+  },
+  "after_block": {
+    "def_reb_starts": 60488,
+    "share_after_block": 0.08001587091654543,
+    "blocked_shot_was_short": 0.8723140495867768,
+    "push_rate": {
+      "after_block": 0.6264462809917355,
+      "other_def_reb": 0.4888405692926969
+    },
+    "ppp": {
+      "all": {
+        "after_block": {
+          "mean": 1.237396694214876,
+          "se": 0.01717693993959698,
+          "n": 4840
+        },
+        "other_def_reb": {
+          "mean": 1.1676430419781483,
+          "se": 0.005087743715382622,
+          "n": 55648
+        },
+        "gap": 0.06975365223672769,
+        "noise": 0.01791458628609484
+      },
+      "even": {
+        "after_block": {
+          "mean": 1.250095895665516,
+          "se": 0.023465645400682005,
+          "n": 2607
+        },
+        "other_def_reb": {
+          "mean": 1.1678432163506791,
+          "se": 0.006975595502331076,
+          "n": 29748
+        },
+        "gap": 0.08225267931483682,
+        "noise": 0.02448051156905611
+      },
+      "odd": {
+        "after_block": {
+          "mean": 1.2225705329153604,
+          "se": 0.02521316363993241,
+          "n": 2233
+        },
+        "other_def_reb": {
+          "mean": 1.1674131274131274,
+          "se": 0.007436771445061125,
+          "n": 25900
+        },
+        "gap": 0.055157405502233026,
+        "noise": 0.026287053662593804
+      }
+    },
+    "after_block_push_vs_walk": {
+      "all": {
+        "push": {
+          "mean": 1.2806728232189974,
+          "se": 0.02158605309590454,
+          "n": 3032
+        },
+        "walk": {
+          "mean": 1.1648230088495575,
+          "se": 0.028280147544808495,
+          "n": 1808
+        },
+        "gap": 0.11584981436943997,
+        "noise": 0.03557702114308262
+      },
+      "even": {
+        "push": {
+          "mean": 1.2711246200607902,
+          "se": 0.029220354700793937,
+          "n": 1645
+        },
+        "walk": {
+          "mean": 1.2141372141372142,
+          "se": 0.03932798906607555,
+          "n": 962
+        },
+        "gap": 0.056987405923575984,
+        "noise": 0.04899510029402499
+      },
+      "odd": {
+        "push": {
+          "mean": 1.2919971160778658,
+          "se": 0.032034297770124204,
+          "n": 1387
+        },
+        "walk": {
+          "mean": 1.1087470449172576,
+          "se": 0.04059366259703907,
+          "n": 846
+        },
+        "gap": 0.1832500711606082,
+        "noise": 0.05171113687270115
+      }
+    },
+    "short_miss_only_block_vs_not": {
+      "all": {
+        "after_block": {
+          "mean": 1.2375651350071057,
+          "se": 0.018441464096192448,
+          "n": 4222
+        },
+        "other_short_miss": {
+          "mean": 1.1766396655343612,
+          "se": 0.008703867995483035,
+          "n": 19135
+        },
+        "gap": 0.060925469472744576,
+        "noise": 0.0203922758929441
+      },
+      "even": {
+        "after_block": {
+          "mean": 1.2550130775937227,
+          "se": 0.025008472098484558,
+          "n": 2294
+        },
+        "other_short_miss": {
+          "mean": 1.180631332813718,
+          "se": 0.011927089395940536,
+          "n": 10264
+        },
+        "gap": 0.07438174478000481,
+        "noise": 0.027707023264137157
+      },
+      "odd": {
+        "after_block": {
+          "mean": 1.216804979253112,
+          "se": 0.027302131383821236,
+          "n": 1928
+        },
+        "other_short_miss": {
+          "mean": 1.1720211926502087,
+          "se": 0.012730119022084773,
+          "n": 8871
+        },
+        "gap": 0.044783786602903275,
+        "noise": 0.030124115064444318
+      }
+    },
+    "short_miss_only_push_vs_walk": {
+      "after_block": {
+        "all": {
+          "push": {
+            "mean": 1.2764838467317807,
+            "se": 0.023114166885717467,
+            "n": 2662
+          },
+          "walk": {
+            "mean": 1.1711538461538462,
+            "se": 0.030519519378420797,
+            "n": 1560
+          },
+          "gap": 0.10533000057793451,
+          "noise": 0.038284537007917445
+        },
+        "even": {
+          "push": {
+            "mean": 1.2700276243093922,
+            "se": 0.03109130238990403,
+            "n": 1448
+          },
+          "walk": {
+            "mean": 1.2293144208037825,
+            "se": 0.042041317901293195,
+            "n": 846
+          },
+          "gap": 0.040713203505609696,
+          "noise": 0.05228901887756212
+        },
+        "odd": {
+          "push": {
+            "mean": 1.2841845140032948,
+            "se": 0.034561118285601024,
+            "n": 1214
+          },
+          "walk": {
+            "mean": 1.1022408963585435,
+            "se": 0.044221625697683384,
+            "n": 714
+          },
+          "gap": 0.1819436176447513,
+          "noise": 0.05612506638301033
+        }
+      },
+      "not_block": {
+        "all": {
+          "push": {
+            "mean": 1.1949655887621382,
+            "se": 0.011644780915540682,
+            "n": 10607
+          },
+          "walk": {
+            "mean": 1.1538461538461537,
+            "se": 0.013097361681777464,
+            "n": 8528
+          },
+          "gap": 0.041119434915984465,
+          "noise": 0.017525461637121948
+        },
+        "even": {
+          "push": {
+            "mean": 1.1975287156282632,
+            "se": 0.015849767535626096,
+            "n": 5746
+          },
+          "walk": {
+            "mean": 1.1591412129260734,
+            "se": 0.01810375744008583,
+            "n": 4518
+          },
+          "gap": 0.038387502702189824,
+          "noise": 0.024061611840914772
+        },
+        "odd": {
+          "push": {
+            "mean": 1.1919358156757869,
+            "se": 0.01716657638108556,
+            "n": 4861
+          },
+          "walk": {
+            "mean": 1.1478802992518704,
+            "se": 0.018970247186493323,
+            "n": 4010
+          },
+          "gap": 0.044055516423916474,
+          "noise": 0.025584401946582656
+        }
+      }
+    }
+  },
+  "after_ft_miss": {
+    "def_reb_ft": {
+      "n": 3492,
+      "push_rate": 0.15778923253150057,
+      "ppp": {
+        "mean": 1.134020618556701,
+        "se": 0.02017366268451236,
+        "n": 3492
+      },
+      "push_vs_walk": {
+        "all": {
+          "push": {
+            "mean": 1.1215970961887478,
+            "se": 0.05082565268621304,
+            "n": 551
+          },
+          "walk": {
+            "mean": 1.1363481808908535,
+            "se": 0.021982642595760517,
+            "n": 2941
+          },
+          "gap": -0.014751084702105732,
+          "noise": 0.05537583901371156
+        },
+        "even": {
+          "push": {
+            "mean": 1.0472972972972974,
+            "se": 0.06762594820964285,
+            "n": 296
+          },
+          "walk": {
+            "mean": 1.1342239185750635,
+            "se": 0.030148293497376546,
+            "n": 1572
+          },
+          "gap": -0.08692662127776618,
+          "noise": 0.07404180219347213
+        },
+        "odd": {
+          "push": {
+            "mean": 1.2078431372549019,
+            "se": 0.07659420023965172,
+            "n": 255
+          },
+          "walk": {
+            "mean": 1.1387874360847334,
+            "se": 0.03213231075741012,
+            "n": 1369
+          },
+          "gap": 0.06905570117016846,
+          "noise": 0.0830611636383854
+        }
+      }
+    },
+    "def_reb": {
+      "n": 60488,
+      "push_rate": 0.4998512101573866,
+      "ppp": {
+        "mean": 1.17322444121148,
+        "se": 0.0048788324402454075,
+        "n": 60488
+      },
+      "push_vs_walk": {
+        "all": {
+          "push": {
+            "mean": 1.1926244418720027,
+            "se": 0.006877184853908627,
+            "n": 30235
+          },
+          "walk": {
+            "mean": 1.153835983208277,
+            "se": 0.006920454357033634,
+            "n": 30253
+          },
+          "gap": 0.03878845866372571,
+          "noise": 0.009756452225200307
+        },
+        "even": {
+          "push": {
+            "mean": 1.1928289797930014,
+            "se": 0.009415931942045465,
+            "n": 16232
+          },
+          "walk": {
+            "mean": 1.155988339639025,
+            "se": 0.009497479811988943,
+            "n": 16123
+          },
+          "gap": 0.03684064015397648,
+          "noise": 0.013373926017305823
+        },
+        "odd": {
+          "push": {
+            "mean": 1.1923873455688068,
+            "se": 0.010068290278519403,
+            "n": 14003
+          },
+          "walk": {
+            "mean": 1.151380042462845,
+            "se": 0.010104868693520026,
+            "n": 14130
+          },
+          "gap": 0.04100730310596168,
+          "noise": 0.014264600956416882
+        }
+      }
+    }
+  },
+  "rest": {
+    "error": "LinAlgError('Singular matrix')"
+  },
+  "clutch_ft": {
+    "free_throws": 44566,
+    "clutch_fts": 1013,
+    "clutch_vs_own_rate": {
+      "all": {
+        "clutch": {
+          "mean": -0.05259482827013807,
+          "se": 0.013302977268691625,
+          "n": 1013
+        },
+        "other": {
+          "mean": 0.001223304044213943,
+          "se": 0.0019307736698066463,
+          "n": 43553
+        },
+        "gap": -0.05381813231435201,
+        "noise": 0.013442361815371014
+      },
+      "even": {
+        "clutch": {
+          "mean": -0.0567208266613734,
+          "se": 0.019204595543827425,
+          "n": 483
+        },
+        "other": {
+          "mean": 0.002557807147000733,
+          "se": 0.0026285981001047546,
+          "n": 23360
+        },
+        "gap": -0.059278633808374136,
+        "noise": 0.01938365337014337
+      },
+      "odd": {
+        "clutch": {
+          "mean": -0.048834720302276424,
+          "se": 0.01846004833849872,
+          "n": 530
+        },
+        "other": {
+          "mean": -0.00032049789116462527,
+          "se": 0.0028452205512060473,
+          "n": 20193
+        },
+        "gap": -0.0485142224111118,
+        "noise": 0.018678026251312384
+      }
+    },
+    "late_close5_vs_own_rate": {
+      "all": {
+        "late_close": {
+          "mean": -0.037048480993704884,
+          "se": 0.007972647822451401,
+          "n": 2716
+        },
+        "other": {
+          "mean": 0.0024043888740478488,
+          "se": 0.0019679419921477875,
+          "n": 41850
+        },
+        "gap": -0.03945286986775273,
+        "noise": 0.008211936981327711
+      },
+      "even": {
+        "late_close": {
+          "mean": -0.035806787556969984,
+          "se": 0.011096975460740451,
+          "n": 1377
+        },
+        "other": {
+          "mean": 0.003634833176464054,
+          "se": 0.002679086869851808,
+          "n": 22466
+        },
+        "gap": -0.03944162073343404,
+        "noise": 0.011415794796355098
+      },
+      "odd": {
+        "late_close": {
+          "mean": -0.03832541292976461,
+          "se": 0.011462185653160442,
+          "n": 1339
+        },
+        "other": {
+          "mean": 0.0009783074822771896,
+          "se": 0.0029001753255980998,
+          "n": 19384
+        },
+        "gap": -0.0393037204120418,
+        "noise": 0.011823397010450301
+      }
+    },
+    "clutch_by_state": {
+      "leading": {
+        "mean": -0.06498680840658115,
+        "se": 0.017903356127433708,
+        "n": 568
+      },
+      "tied": {
+        "mean": 0.007484489170906695,
+        "se": 0.04007639517766822,
+        "n": 96
+      },
+      "trailing": {
+        "mean": -0.04895290780263269,
+        "se": 0.02279469355315503,
+        "n": 349
+      }
+    },
+    "clutch_home_vs_away": {
+      "h": {
+        "mean": -0.057180506885144214,
+        "se": 0.019003250698184874,
+        "n": 514
+      },
+      "v": {
+        "mean": -0.04787130360458063,
+        "se": 0.018622224371573484,
+        "n": 499
+      }
+    },
+    "clutch_raw_pct": 0.7532082922013821,
+    "other_raw_pct": 0.7817831148256148,
+    "clutch_shooter_season_rate": 0.8058031204715201,
+    "other_shooter_season_rate": 0.7805598107814009
+  },
+  "home_whistle": {
+    "games": 1074,
+    "fouls_per_game": {
+      "on_home": 15.910614525139664,
+      "on_away": 16.05214152700186
+    },
+    "shooting_fouls_per_game": {
+      "on_home": 9.686219739292365,
+      "on_away": 9.927374301675977
+    },
+    "close_late_games": 443,
+    "close_late_fouls_per_game": {
+      "on_home": 1.9345372460496615,
+      "on_away": 2.1580135440180586
+    },
+    "ft_trip_share": {
+      "h": 0.11431892194164538,
+      "v": 0.110149099579181
+    },
+    "ppp": {
+      "h": {
+        "mean": 1.1586605410028399,
+        "se": 0.003966036926007252,
+        "n": 91201
+      },
+      "v": {
+        "mean": 1.1411666465230241,
+        "se": 0.003953978723068477,
+        "n": 91013
+      }
+    },
+    "late_close_ft_trip_share": {
+      "h": 0.21448162369720242,
+      "v": 0.18885191347753744
+    },
+    "late_close_ppp": {
+      "h": {
+        "mean": 1.20049369171695,
+        "se": 0.019108339497718996,
+        "n": 3646
+      },
+      "v": {
+        "mean": 1.13006100942873,
+        "se": 0.019291566685710197,
+        "n": 3606
+      }
+    },
+    "home_margin": {
+      "mean": 1.73463687150838,
+      "se": 0.4801120271015564,
+      "n": 1074
+    },
+    "home_margin_by_half": {
+      "even": {
+        "mean": 1.7487001733102252,
+        "se": 0.6581054163575325,
+        "n": 577
+      },
+      "odd": {
+        "mean": 1.7183098591549295,
+        "se": 0.7026136063848842,
+        "n": 497
+      }
+    },
+    "foul_diff_away_minus_home_by_period": {
+      "1": 0.049348230912476726,
+      "2": 0.09683426443202979,
+      "3": 0.049348230912476726,
+      "4": -0.0446927374301676
+    },
+    "team_fouls_committed_home_minus_away": {
+      "CHI": -2.23,
+      "GSW": -1.62,
+      "PHI": -1.12,
+      "MIN": -0.95,
+      "ATL": -0.94,
+      "MEM": -0.64,
+      "PHX": -0.61,
+      "TOR": -0.51,
+      "LAC": -0.4,
+      "UTA": -0.39,
+      "DEN": -0.34,
+      "OKC": -0.32,
+      "IND": -0.3,
+      "MIA": -0.25,
+      "SAS": -0.17,
+      "MIL": -0.13,
+      "BOS": -0.1,
+      "LAL": -0.09,
+      "DAL": 0.03,
+      "DET": 0.27,
+      "POR": 0.33,
+      "ORL": 0.37,
+      "SAC": 0.53,
+      "HOU": 0.59,
+      "BKN": 0.63,
+      "NYK": 0.64,
+      "WAS": 0.78,
+      "CLE": 0.83,
+      "NOP": 0.91,
+      "CHA": 1.04
+    }
+  },
+  "referees": {
+    "games": 1074,
+    "refs": 77,
+    "games_with_3_refs": 0.9990689013035382,
+    "refs_with_10_games": 69,
+    "calls_per_game_spread": {
+      "min": 8.853658536585366,
+      "median": 10.6,
+      "max": 13.857142857142858,
+      "sd": 1.077533199310278
+    },
+    "ref_rate_split_half_corr": 0.5211347418506895,
+    "ref_home_share_split_half_corr": 0.10660048589398718,
+    "actual_calls_per_expected_call_from_crew": {
+      "coef": 0.3753628532784613,
+      "se": 0.10191067464597428,
+      "n": 1074
+    },
+    "crew_expected_calls_sd": 1.7795078425071653,
+    "game_fta_per_expected_call": {
+      "coef": 0.534663274921019,
+      "se": 0.18500899483552122
+    },
+    "game_points_per_expected_call": {
+      "coef": 0.548351590235113,
+      "se": 0.3358432714830504
+    },
+    "game_pace_per_expected_call": {
+      "coef": 0.024780175529572648,
+      "se": 0.08103464029329384
+    },
+    "tightest": {
+      "S.Jelks": {
+        "games": 41,
+        "calls_per_game": 8.85,
+        "shooting_per_game": 5.83,
+        "offensive_per_game": 0.51,
+        "techs_per_game": 0.05,
+        "home_share": 0.47
+      },
+      "I.Hwang": {
+        "games": 37,
+        "calls_per_game": 8.95,
+        "shooting_per_game": 5.46,
+        "offensive_per_game": 0.84,
+        "techs_per_game": 0.14,
+        "home_share": 0.5
+      },
+      "J.Butler": {
+        "games": 54,
+        "calls_per_game": 9.11,
+        "shooting_per_game": 5.67,
+        "offensive_per_game": 0.7,
+        "techs_per_game": 0.19,
+        "home_share": 0.5
+      },
+      "B.Adair": {
+        "games": 31,
+        "calls_per_game": 9.13,
+        "shooting_per_game": 5.58,
+        "offensive_per_game": 0.58,
+        "techs_per_game": 0.06,
+        "home_share": 0.49
+      },
+      "B.Nansel": {
+        "games": 46,
+        "calls_per_game": 9.17,
+        "shooting_per_game": 6.09,
+        "offensive_per_game": 0.8,
+        "techs_per_game": 0.17,
+        "home_share": 0.54
+      }
+    },
+    "loosest": {
+      "S.Foster": {
+        "games": 44,
+        "calls_per_game": 12.23,
+        "shooting_per_game": 7.64,
+        "offensive_per_game": 1.34,
+        "techs_per_game": 0.23,
+        "home_share": 0.48
+      },
+      "A.Nagy": {
+        "games": 60,
+        "calls_per_game": 12.25,
+        "shooting_per_game": 8.28,
+        "offensive_per_game": 0.75,
+        "techs_per_game": 0.15,
+        "home_share": 0.52
+      },
+      "J.DeRosa": {
+        "games": 33,
+        "calls_per_game": 12.88,
+        "shooting_per_game": 8.48,
+        "offensive_per_game": 1.27,
+        "techs_per_game": 0.33,
+        "home_share": 0.51
+      },
+      "T.Brothers": {
+        "games": 43,
+        "calls_per_game": 13.14,
+        "shooting_per_game": 7.86,
+        "offensive_per_game": 1.56,
+        "techs_per_game": 0.21,
+        "home_share": 0.51
+      },
+      "M.Lindsay": {
+        "games": 56,
+        "calls_per_game": 13.86,
+        "shooting_per_game": 8.57,
+        "offensive_per_game": 0.84,
+        "techs_per_game": 0.14,
+        "home_share": 0.51
+      }
+    },
+    "most_home_friendly": {
+      "P.Fraher": {
+        "games": 58,
+        "home_share": 0.524
+      },
+      "M.Boland": {
+        "games": 29,
+        "home_share": 0.526
+      },
+      "N.Buchert": {
+        "games": 56,
+        "home_share": 0.531
+      },
+      "B.Nansel": {
+        "games": 46,
+        "home_share": 0.536
+      },
+      "M.Davis": {
+        "games": 54,
+        "home_share": 0.549
+      }
+    },
+    "least_home_friendly": {
+      "M.Kallio": {
+        "games": 39,
+        "home_share": 0.441
+      },
+      "K.Scott": {
+        "games": 49,
+        "home_share": 0.462
+      },
+      "S.Corbin": {
+        "games": 54,
+        "home_share": 0.464
+      },
+      "J.Sterling": {
+        "games": 42,
+        "home_share": 0.464
+      },
+      "S.Twardoski": {
+        "games": 47,
+        "home_share": 0.464
+      }
+    },
+    "all_refs": {
+      "S.Jelks": {
+        "games": 41,
+        "calls_per_game": 8.854,
+        "shooting_per_game": 5.829,
+        "offensive_per_game": 0.512,
+        "techs_per_game": 0.049,
+        "home_share": 0.471
+      },
+      "I.Hwang": {
+        "games": 37,
+        "calls_per_game": 8.946,
+        "shooting_per_game": 5.459,
+        "offensive_per_game": 0.838,
+        "techs_per_game": 0.135,
+        "home_share": 0.495
+      },
+      "J.Butler": {
+        "games": 54,
+        "calls_per_game": 9.111,
+        "shooting_per_game": 5.667,
+        "offensive_per_game": 0.704,
+        "techs_per_game": 0.185,
+        "home_share": 0.504
+      },
+      "B.Adair": {
+        "games": 31,
+        "calls_per_game": 9.129,
+        "shooting_per_game": 5.581,
+        "offensive_per_game": 0.581,
+        "techs_per_game": 0.065,
+        "home_share": 0.495
+      },
+      "B.Nansel": {
+        "games": 46,
+        "calls_per_game": 9.174,
+        "shooting_per_game": 6.087,
+        "offensive_per_game": 0.804,
+        "techs_per_game": 0.174,
+        "home_share": 0.536
+      },
+      "B.Forte": {
+        "games": 57,
+        "calls_per_game": 9.281,
+        "shooting_per_game": 5.456,
+        "offensive_per_game": 0.825,
+        "techs_per_game": 0.211,
+        "home_share": 0.524
+      },
+      "T.Ricks": {
+        "games": 21,
+        "calls_per_game": 9.333,
+        "shooting_per_game": 5.19,
+        "offensive_per_game": 1.0,
+        "techs_per_game": 0.238,
+        "home_share": 0.505
+      },
+      "M.Kallio": {
+        "games": 39,
+        "calls_per_game": 9.359,
+        "shooting_per_game": 5.949,
+        "offensive_per_game": 0.462,
+        "techs_per_game": 0.308,
+        "home_share": 0.441
+      },
+      "M.Boland": {
+        "games": 29,
+        "calls_per_game": 9.379,
+        "shooting_per_game": 5.483,
+        "offensive_per_game": 0.621,
+        "techs_per_game": 0.034,
+        "home_share": 0.526
+      },
+      "J.Schroeder": {
+        "games": 47,
+        "calls_per_game": 9.426,
+        "shooting_per_game": 6.17,
+        "offensive_per_game": 0.936,
+        "techs_per_game": 0.191,
+        "home_share": 0.474
+      },
+      "D.Scott": {
+        "games": 44,
+        "calls_per_game": 9.477,
+        "shooting_per_game": 5.568,
+        "offensive_per_game": 0.636,
+        "techs_per_game": 0.159,
+        "home_share": 0.511
+      },
+      "T.Washington": {
+        "games": 34,
+        "calls_per_game": 9.5,
+        "shooting_per_game": 6.029,
+        "offensive_per_game": 0.618,
+        "techs_per_game": 0.0,
+        "home_share": 0.474
+      },
+      "B.Schwab": {
+        "games": 42,
+        "calls_per_game": 9.548,
+        "shooting_per_game": 6.595,
+        "offensive_per_game": 0.643,
+        "techs_per_game": 0.119,
+        "home_share": 0.471
+      },
+      "N.Sago": {
+        "games": 61,
+        "calls_per_game": 9.59,
+        "shooting_per_game": 6.377,
+        "offensive_per_game": 0.77,
+        "techs_per_game": 0.279,
+        "home_share": 0.515
+      },
+      "E.Scott": {
+        "games": 50,
+        "calls_per_game": 9.6,
+        "shooting_per_game": 5.86,
+        "offensive_per_game": 0.84,
+        "techs_per_game": 0.38,
+        "home_share": 0.496
+      },
+      "S.Twardoski": {
+        "games": 47,
+        "calls_per_game": 9.723,
+        "shooting_per_game": 5.936,
+        "offensive_per_game": 0.766,
+        "techs_per_game": 0.085,
+        "home_share": 0.464
+      },
+      "C.Flores": {
+        "games": 27,
+        "calls_per_game": 9.741,
+        "shooting_per_game": 6.37,
+        "offensive_per_game": 0.556,
+        "techs_per_game": 0.111,
+        "home_share": 0.475
+      },
+      "D.Guthrie": {
+        "games": 32,
+        "calls_per_game": 9.875,
+        "shooting_per_game": 5.156,
+        "offensive_per_game": 0.781,
+        "techs_per_game": 0.312,
+        "home_share": 0.503
+      },
+      "D.Richardson": {
+        "games": 34,
+        "calls_per_game": 9.912,
+        "shooting_per_game": 6.176,
+        "offensive_per_game": 1.118,
+        "techs_per_game": 0.088,
+        "home_share": 0.493
+      },
+      "J.Orr": {
+        "games": 47,
+        "calls_per_game": 9.915,
+        "shooting_per_game": 6.043,
+        "offensive_per_game": 1.191,
+        "techs_per_game": 0.298,
+        "home_share": 0.509
+      },
+      "J.Goldenberg": {
+        "games": 47,
+        "calls_per_game": 9.936,
+        "shooting_per_game": 6.787,
+        "offensive_per_game": 0.915,
+        "techs_per_game": 0.234,
+        "home_share": 0.467
+      },
+      "R.Acosta": {
+        "games": 54,
+        "calls_per_game": 9.944,
+        "shooting_per_game": 6.481,
+        "offensive_per_game": 0.981,
+        "techs_per_game": 0.333,
+        "home_share": 0.507
+      },
+      "B.Kennedy": {
+        "games": 34,
+        "calls_per_game": 9.971,
+        "shooting_per_game": 6.0,
+        "offensive_per_game": 0.676,
+        "techs_per_game": 0.059,
+        "home_share": 0.49
+      },
+      "M.Davis": {
+        "games": 54,
+        "calls_per_game": 10.019,
+        "shooting_per_game": 5.796,
+        "offensive_per_game": 0.722,
+        "techs_per_game": 0.407,
+        "home_share": 0.549
+      },
+      "J.Conley": {
+        "games": 38,
+        "calls_per_game": 10.079,
+        "shooting_per_game": 6.316,
+        "offensive_per_game": 0.789,
+        "techs_per_game": 0.263,
+        "home_share": 0.509
+      },
+      "M.Ervin": {
+        "games": 54,
+        "calls_per_game": 10.148,
+        "shooting_per_game": 6.037,
+        "offensive_per_game": 0.944,
+        "techs_per_game": 0.167,
+        "home_share": 0.465
+      },
+      "J.Sterling": {
+        "games": 42,
+        "calls_per_game": 10.167,
+        "shooting_per_game": 6.119,
+        "offensive_per_game": 1.19,
+        "techs_per_game": 0.31,
+        "home_share": 0.464
+      },
+      "E.Dalen": {
+        "games": 37,
+        "calls_per_game": 10.189,
+        "shooting_per_game": 6.27,
+        "offensive_per_game": 0.919,
+        "techs_per_game": 0.081,
+        "home_share": 0.483
+      },
+      "J.Williams": {
+        "games": 54,
+        "calls_per_game": 10.259,
+        "shooting_per_game": 5.648,
+        "offensive_per_game": 1.074,
+        "techs_per_game": 0.519,
+        "home_share": 0.498
+      },
+      "K.Lane": {
+        "games": 52,
+        "calls_per_game": 10.288,
+        "shooting_per_game": 6.096,
+        "offensive_per_game": 1.058,
+        "techs_per_game": 0.231,
+        "home_share": 0.505
+      },
+      "M.Dagher": {
+        "games": 51,
+        "calls_per_game": 10.314,
+        "shooting_per_game": 6.863,
+        "offensive_per_game": 1.059,
+        "techs_per_game": 0.059,
+        "home_share": 0.51
+      },
+      "Z.Zarba": {
+        "games": 53,
+        "calls_per_game": 10.321,
+        "shooting_per_game": 5.604,
+        "offensive_per_game": 0.774,
+        "techs_per_game": 0.094,
+        "home_share": 0.503
+      },
+      "M.Kogut": {
+        "games": 53,
+        "calls_per_game": 10.377,
+        "shooting_per_game": 6.151,
+        "offensive_per_game": 1.208,
+        "techs_per_game": 0.151,
+        "home_share": 0.5
+      },
+      "J.Goble": {
+        "games": 112,
+        "calls_per_game": 10.545,
+        "shooting_per_game": 6.268,
+        "offensive_per_game": 0.893,
+        "techs_per_game": 0.286,
+        "home_share": 0.517
+      },
+      "D.Collins": {
+        "games": 35,
+        "calls_per_game": 10.6,
+        "shooting_per_game": 7.057,
+        "offensive_per_game": 0.829,
+        "techs_per_game": 0.057,
+        "home_share": 0.488
+      },
+      "B.Barnaky": {
+        "games": 50,
+        "calls_per_game": 10.6,
+        "shooting_per_game": 6.7,
+        "offensive_per_game": 0.76,
+        "techs_per_game": 0.3,
+        "home_share": 0.5
+      },
+      "R.Mott": {
+        "games": 41,
+        "calls_per_game": 10.634,
+        "shooting_per_game": 6.366,
+        "offensive_per_game": 0.829,
+        "techs_per_game": 0.22,
+        "home_share": 0.479
+      },
+      "N.Green": {
+        "games": 51,
+        "calls_per_game": 10.647,
+        "shooting_per_game": 6.647,
+        "offensive_per_game": 0.686,
+        "techs_per_game": 0.294,
+        "home_share": 0.501
+      },
+      "A.Smith": {
+        "games": 20,
+        "calls_per_game": 10.65,
+        "shooting_per_game": 5.85,
+        "offensive_per_game": 0.95,
+        "techs_per_game": 0.1,
+        "home_share": 0.521
+      },
+      "K.Cutler": {
+        "games": 56,
+        "calls_per_game": 10.768,
+        "shooting_per_game": 6.607,
+        "offensive_per_game": 0.857,
+        "techs_per_game": 0.036,
+        "home_share": 0.474
+      },
+      "K.Scott": {
+        "games": 49,
+        "calls_per_game": 10.776,
+        "shooting_per_game": 6.02,
+        "offensive_per_game": 0.49,
+        "techs_per_game": 0.388,
+        "home_share": 0.462
+      },
+      "T.Maddox": {
+        "games": 52,
+        "calls_per_game": 10.788,
+        "shooting_per_game": 6.962,
+        "offensive_per_game": 1.327,
+        "techs_per_game": 0.288,
+        "home_share": 0.504
+      },
+      "J.Tiven": {
+        "games": 60,
+        "calls_per_game": 10.85,
+        "shooting_per_game": 6.4,
+        "offensive_per_game": 1.0,
+        "techs_per_game": 0.133,
+        "home_share": 0.51
+      },
+      "J.Van Duyne": {
+        "games": 57,
+        "calls_per_game": 10.982,
+        "shooting_per_game": 7.088,
+        "offensive_per_game": 1.439,
+        "techs_per_game": 0.228,
+        "home_share": 0.479
+      },
+      "G.Petraitis": {
+        "games": 54,
+        "calls_per_game": 11.056,
+        "shooting_per_game": 6.778,
+        "offensive_per_game": 1.13,
+        "techs_per_game": 0.407,
+        "home_share": 0.504
+      },
+      "C.Blair": {
+        "games": 49,
+        "calls_per_game": 11.122,
+        "shooting_per_game": 6.061,
+        "offensive_per_game": 0.755,
+        "techs_per_game": 0.224,
+        "home_share": 0.506
+      },
+      "S.Mehta": {
+        "games": 38,
+        "calls_per_game": 11.132,
+        "shooting_per_game": 7.658,
+        "offensive_per_game": 0.763,
+        "techs_per_game": 0.263,
+        "home_share": 0.494
+      },
+      "T.Ford": {
+        "games": 58,
+        "calls_per_game": 11.172,
+        "shooting_per_game": 7.052,
+        "offensive_per_game": 1.034,
+        "techs_per_game": 0.397,
+        "home_share": 0.522
+      },
+      "S.Mitchell": {
+        "games": 40,
+        "calls_per_game": 11.2,
+        "shooting_per_game": 7.075,
+        "offensive_per_game": 0.725,
+        "techs_per_game": 0.0,
+        "home_share": 0.471
+      },
+      "B.Taylor": {
+        "games": 57,
+        "calls_per_game": 11.211,
+        "shooting_per_game": 6.035,
+        "offensive_per_game": 1.439,
+        "techs_per_game": 0.386,
+        "home_share": 0.504
+      },
+      "J.Capers": {
+        "games": 25,
+        "calls_per_game": 11.24,
+        "shooting_per_game": 6.28,
+        "offensive_per_game": 0.96,
+        "techs_per_game": 0.32,
+        "home_share": 0.512
+      },
+      "E.Malloy": {
+        "games": 56,
+        "calls_per_game": 11.268,
+        "shooting_per_game": 6.964,
+        "offensive_per_game": 1.304,
+        "techs_per_game": 0.286,
+        "home_share": 0.485
+      },
+      "C.Washington": {
+        "games": 57,
+        "calls_per_game": 11.404,
+        "shooting_per_game": 7.035,
+        "offensive_per_game": 0.877,
+        "techs_per_game": 0.228,
+        "home_share": 0.498
+      },
+      "P.Fraher": {
+        "games": 58,
+        "calls_per_game": 11.414,
+        "shooting_per_game": 7.431,
+        "offensive_per_game": 1.224,
+        "techs_per_game": 0.293,
+        "home_share": 0.524
+      },
+      "M.Myers": {
+        "games": 47,
+        "calls_per_game": 11.489,
+        "shooting_per_game": 7.213,
+        "offensive_per_game": 0.596,
+        "techs_per_game": 0.128,
+        "home_share": 0.491
+      },
+      "R.Hussey": {
+        "games": 41,
+        "calls_per_game": 11.561,
+        "shooting_per_game": 7.805,
+        "offensive_per_game": 0.927,
+        "techs_per_game": 0.171,
+        "home_share": 0.483
+      },
+      "P.Ransom": {
+        "games": 58,
+        "calls_per_game": 11.638,
+        "shooting_per_game": 7.017,
+        "offensive_per_game": 0.776,
+        "techs_per_game": 0.31,
+        "home_share": 0.496
+      },
+      "M.Smith": {
+        "games": 33,
+        "calls_per_game": 11.667,
+        "shooting_per_game": 6.424,
+        "offensive_per_game": 1.485,
+        "techs_per_game": 0.152,
+        "home_share": 0.475
+      },
+      "S.Wright": {
+        "games": 42,
+        "calls_per_game": 11.857,
+        "shooting_per_game": 6.929,
+        "offensive_per_game": 0.786,
+        "techs_per_game": 0.31,
+        "home_share": 0.52
+      },
+      "S.Corbin": {
+        "games": 54,
+        "calls_per_game": 11.981,
+        "shooting_per_game": 7.222,
+        "offensive_per_game": 1.241,
+        "techs_per_game": 0.259,
+        "home_share": 0.464
+      },
+      "N.Buchert": {
+        "games": 56,
+        "calls_per_game": 11.982,
+        "shooting_per_game": 6.75,
+        "offensive_per_game": 1.214,
+        "techs_per_game": 0.357,
+        "home_share": 0.531
+      },
+      "C.Kirkland": {
+        "games": 52,
+        "calls_per_game": 12.0,
+        "shooting_per_game": 7.558,
+        "offensive_per_game": 1.058,
+        "techs_per_game": 0.269,
+        "home_share": 0.482
+      },
+      "D.Taylor": {
+        "games": 18,
+        "calls_per_game": 12.0,
+        "shooting_per_game": 8.611,
+        "offensive_per_game": 1.056,
+        "techs_per_game": 0.111,
+        "home_share": 0.509
+      },
+      "J.Ralls": {
+        "games": 35,
+        "calls_per_game": 12.171,
+        "shooting_per_game": 6.829,
+        "offensive_per_game": 0.914,
+        "techs_per_game": 0.286,
+        "home_share": 0.507
+      },
+      "S.Foster": {
+        "games": 44,
+        "calls_per_game": 12.227,
+        "shooting_per_game": 7.636,
+        "offensive_per_game": 1.341,
+        "techs_per_game": 0.227,
+        "home_share": 0.476
+      },
+      "A.Nagy": {
+        "games": 60,
+        "calls_per_game": 12.25,
+        "shooting_per_game": 8.283,
+        "offensive_per_game": 0.75,
+        "techs_per_game": 0.15,
+        "home_share": 0.52
+      },
+      "J.DeRosa": {
+        "games": 33,
+        "calls_per_game": 12.879,
+        "shooting_per_game": 8.485,
+        "offensive_per_game": 1.273,
+        "techs_per_game": 0.333,
+        "home_share": 0.508
+      },
+      "T.Brothers": {
+        "games": 43,
+        "calls_per_game": 13.14,
+        "shooting_per_game": 7.86,
+        "offensive_per_game": 1.558,
+        "techs_per_game": 0.209,
+        "home_share": 0.508
+      },
+      "M.Lindsay": {
+        "games": 56,
+        "calls_per_game": 13.857,
+        "shooting_per_game": 8.571,
+        "offensive_per_game": 0.839,
+        "techs_per_game": 0.143,
+        "home_share": 0.506
+      }
+    }
+  }
+}

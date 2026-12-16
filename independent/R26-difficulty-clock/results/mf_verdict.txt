@@ -1,0 +1,33 @@
+KILL TEST: SUPPORTED. K15 per-prompt timing: fraction of (config, normaliser, bin) cells with median T/T_pred in [0.8,1.25] = 0.933 (>= 0.8) -> True K16 fate: configs with |solved - predicted solved| <= 0.05: 1.00 (>= 0.8; max gap 0.021); per-prompt solved/unsolved agreement 0.936 (>= 0.8) -> True
+K15 per-prompt timing: fraction of (config, normaliser, bin) cells with median T/T_pred in [0.8,1.25] = 0.933 (>= 0.8) -> True
+K16 fate: configs with |solved - predicted solved| <= 0.05: 1.00 (>= 0.8; max gap 0.021); per-prompt solved/unsolved agreement 0.936 (>= 0.8) -> True
+  adam G=4 lam=0.1: hardest-bin speed-up 1.02 (pred 1.00)
+    grpo: T/T_pred 1.09, 1.05, 1.03, 1.01, 1.00, 1.00 | solved 0.85/0.92, 0.93/0.97, 0.99/1.00, 1.00/1.00, 1.00/1.00, 1.00/1.00
+    drgrpo: T/T_pred 1.10, 1.06, 1.03, 1.02, 1.00, 1.00 | solved 0.86/0.92, 0.93/0.97, 0.99/1.00, 1.00/1.00, 1.00/1.00, 1.00/1.00
+  adam G=4 lam=1.0: hardest-bin speed-up 1.08 (pred 0.95)
+    grpo: T/T_pred nan, 0.96, 0.97, 0.97, 0.95, 1.00 | solved 0.55/0.55, 0.58/0.60, 0.68/0.65, 0.69/0.69, 0.73/0.72, 0.84/0.85
+    drgrpo: T/T_pred nan, nan, 0.98, 1.00, 1.00, 1.00 | solved 0.57/0.53, 0.60/0.55, 0.71/0.66, 0.67/0.67, 0.73/0.72, 0.84/0.85
+  adam G=16 lam=0.3: hardest-bin speed-up 0.99 (pred 0.99)
+    grpo: T/T_pred 0.97, 0.99, 0.99, 0.97, 1.00, 1.00 | solved 0.72/0.74, 0.81/0.83, 0.86/0.86, 0.86/0.88, 0.93/0.94, 0.95/0.95
+    drgrpo: T/T_pred 0.96, 0.97, 0.98, 0.98, 1.00, 1.00 | solved 0.73/0.78, 0.82/0.86, 0.86/0.89, 0.89/0.90, 0.93/0.94, 0.95/0.96
+  adam G=64 lam=0.1: hardest-bin speed-up 0.98 (pred 0.97)
+    grpo: T/T_pred 1.02, 1.01, 1.00, 1.00, 1.00, 1.00 | solved 0.99/1.00, 1.00/1.00, 1.00/1.00, 1.00/1.00, 1.00/1.00, 1.00/1.00
+    drgrpo: T/T_pred 1.03, 1.01, 1.00, 1.00, 1.00, 1.00 | solved 0.99/1.00, 1.00/1.00, 1.00/1.00, 1.00/1.00, 1.00/1.00, 1.00/1.00
+  adam G=64 lam=1.0: hardest-bin speed-up 1.33 (pred 1.04)
+    grpo: T/T_pred 0.95, 0.93, 1.00, 0.93, 1.00, 1.00 | solved 0.59/0.59, 0.63/0.62, 0.73/0.72, 0.71/0.69, 0.72/0.73, 0.84/0.84
+    drgrpo: T/T_pred 1.00, nan, 0.96, 0.94, 1.00, 1.00 | solved 0.60/0.58, 0.59/0.61, 0.70/0.66, 0.69/0.70, 0.72/0.71, 0.84/0.87
+  sgd G=4 lam=0.1: hardest-bin speed-up 1.80 (pred 1.98)
+    grpo: T/T_pred 1.03, 1.04, 1.02, 1.03, 1.00, 1.00 | solved 0.72/0.72, 0.82/0.83, 0.94/0.94, 0.98/0.97, 1.00/1.00, 1.00/1.00
+    drgrpo: T/T_pred 0.98, 1.02, 1.00, 1.04, 1.00, 1.00 | solved 0.64/0.65, 0.79/0.80, 0.92/0.92, 0.97/0.96, 1.00/1.00, 1.00/1.00
+  sgd G=4 lam=1.0: hardest-bin speed-up 2.00 (pred 2.20)
+    grpo: T/T_pred nan, 1.00, 1.00, 1.00, 1.00, 1.00 | solved 0.55/0.52, 0.57/0.60, 0.67/0.69, 0.69/0.69, 0.73/0.74, 0.82/0.83
+    drgrpo: T/T_pred nan, 1.00, 1.00, 1.00, 1.00, 1.00 | solved 0.52/0.52, 0.60/0.60, 0.67/0.70, 0.68/0.68, 0.76/0.75, 0.82/0.83
+  sgd G=16 lam=0.3: hardest-bin speed-up 2.78 (pred 1.97)
+    grpo: T/T_pred 1.00, 1.00, 1.00, 1.00, 1.00, 1.00 | solved 0.64/0.66, 0.72/0.71, 0.80/0.82, 0.82/0.84, 0.91/0.91, 0.96/0.97
+    drgrpo: T/T_pred 1.00, 1.00, 1.00, 1.00, 1.00, 1.00 | solved 0.58/0.58, 0.66/0.69, 0.78/0.77, 0.79/0.80, 0.87/0.86, 0.97/0.97
+  sgd G=64 lam=0.1: hardest-bin speed-up 3.94 (pred 3.74)
+    grpo: T/T_pred 1.00, 1.00, 1.00, 1.00, 1.00, 1.00 | solved 0.86/0.87, 0.94/0.93, 0.99/0.99, 1.00/0.99, 1.00/1.00, 1.00/1.00
+    drgrpo: T/T_pred 1.00, 1.00, 1.00, 1.00, 1.00, 1.00 | solved 0.66/0.66, 0.81/0.81, 0.93/0.93, 0.97/0.97, 1.00/1.00, 1.00/1.00
+  sgd G=64 lam=1.0: hardest-bin speed-up 2.00 (pred 2.12)
+    grpo: T/T_pred nan, 1.00, 1.00, 1.00, 1.00, 1.00 | solved 0.58/0.58, 0.64/0.61, 0.68/0.69, 0.72/0.69, 0.74/0.74, 0.81/0.83
+    drgrpo: T/T_pred nan, 1.00, 1.00, 1.00, 1.00, 1.00 | solved 0.52/0.53, 0.58/0.61, 0.66/0.70, 0.71/0.69, 0.71/0.75, 0.81/0.83

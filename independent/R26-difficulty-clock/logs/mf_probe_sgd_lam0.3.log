@@ -1,0 +1,5 @@
+probe sgd G=16 lam=0.3 grpo seed 999: solved 0.82 (pred 0.81)
+probe sgd G=16 lam=0.3 drgrpo seed 999: solved 0.77 (pred 0.78)
+  sgd G=16 lam=0.3: hardest-bin speed-up 2.02 (pred 3.44)
+    grpo: T/T_pred 1.00, 1.00, 1.00, 1.00, 1.00, 1.00 | solved 0.68/0.66, 0.69/0.69, 0.88/0.86, 0.83/0.82, 0.90/0.90, 0.97/0.97
+    drgrpo: T/T_pred 0.93, 0.92, 0.96, 1.00, 1.00, 1.00 | solved 0.62/0.65, 0.66/0.64, 0.77/0.80, 0.79/0.79, 0.85/0.85, 0.96/0.99

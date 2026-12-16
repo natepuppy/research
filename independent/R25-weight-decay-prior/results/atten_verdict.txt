@@ -1,0 +1,35 @@
+KILL TEST: INCONCLUSIVE. K13 L1-law predicts the noise-induced bias: Pearson 0.864 (>=0.9) and through-origin ratio measured/predicted 0.927 ([0.6, 1.5]) over 16 (config, wd) cells -> False. K14 predicted attenuation orders the 8 configs: Spearman 0.738 (>=0.7) -> True
+  H16                wd=0.1: NIB meas +0.0141 (se 0.0016; sigma=0 bias +0.0001) law +0.0166  tab +0.1107  alpha 0.138 (sigma=1 same-net 0.165, wd=0 net 0.188)
+  H16                wd=0.3: NIB meas +0.0448 (se 0.0021; sigma=0 bias +0.0003) law +0.0482  tab +0.2891  alpha 0.138 (sigma=1 same-net 0.155, wd=0 net 0.188)
+  H256               wd=0.1: NIB meas -0.0012 (se 0.0067; sigma=0 bias -0.0009) law +0.0059  tab +0.1107  alpha 0.049 (sigma=1 same-net 0.073, wd=0 net 0.095)
+  H256               wd=0.3: NIB meas +0.0042 (se 0.0116; sigma=0 bias +0.0007) law +0.0154  tab +0.2891  alpha 0.043 (sigma=1 same-net 0.052, wd=0 net 0.095)
+  H32_L2             wd=0.1: NIB meas +0.0034 (se 0.0048; sigma=0 bias +0.0011) law +0.0097  tab +0.1107  alpha 0.081 (sigma=1 same-net 0.102, wd=0 net 0.160)
+  H32_L2             wd=0.3: NIB meas +0.0177 (se 0.0085; sigma=0 bias +0.0002) law +0.0282  tab +0.2891  alpha 0.080 (sigma=1 same-net 0.085, wd=0 net 0.160)
+  H128_lr5e-4        wd=0.1: NIB meas +0.0057 (se 0.0011; sigma=0 bias +0.0005) law +0.0072  tab +0.1107  alpha 0.059 (sigma=1 same-net 0.072, wd=0 net 0.065)
+  H128_lr5e-4        wd=0.3: NIB meas +0.0162 (se 0.0012; sigma=0 bias +0.0005) law +0.0185  tab +0.2891  alpha 0.051 (sigma=1 same-net 0.061, wd=0 net 0.065)
+  H64_lr2e-3_rho0.3  wd=0.1: NIB meas +0.0145 (se 0.0030; sigma=0 bias +0.0022) law +0.0057  tab +0.0632  alpha 0.086 (sigma=1 same-net 0.117, wd=0 net 0.232)
+  H64_lr2e-3_rho0.3  wd=0.3: NIB meas +0.0272 (se 0.0045; sigma=0 bias +0.0007) law +0.0157  tab +0.1761  alpha 0.080 (sigma=1 same-net 0.088, wd=0 net 0.232)
+  H64_D1             wd=0.1: NIB meas +0.0083 (se 0.0017; sigma=0 bias +0.0001) law +0.0068  tab +0.0831  alpha 0.077 (sigma=1 same-net 0.100, wd=0 net 0.115)
+  H64_D1             wd=0.3: NIB meas +0.0234 (se 0.0021; sigma=0 bias -0.0001) law +0.0199  tab +0.2252  alpha 0.076 (sigma=1 same-net 0.088, wd=0 net 0.115)
+  H32_D5_rho0.2      wd=0.1: NIB meas +0.0114 (se 0.0006; sigma=0 bias -0.0000) law +0.0105  tab +0.0940  alpha 0.104 (sigma=1 same-net 0.126, wd=0 net 0.155)
+  H32_D5_rho0.2      wd=0.3: NIB meas +0.0318 (se 0.0029; sigma=0 bias -0.0001) law +0.0297  tab +0.2482  alpha 0.100 (sigma=1 same-net 0.110, wd=0 net 0.155)
+  H128_L2_rho0.5     wd=0.1: NIB meas +0.0059 (se 0.0035; sigma=0 bias -0.0001) law +0.0023  tab +0.0501  alpha 0.044 (sigma=1 same-net 0.081, wd=0 net 0.144)
+  H128_L2_rho0.5     wd=0.3: NIB meas +0.0077 (se 0.0071; sigma=0 bias +0.0025) law +0.0058  tab +0.1421  alpha 0.038 (sigma=1 same-net 0.052, wd=0 net 0.144)
+  attenuation H16               : measured 0.151  predicted alpha 0.138
+  attenuation H256              : measured 0.011  predicted alpha 0.046
+  attenuation H32_L2            : measured 0.057  predicted alpha 0.080
+  attenuation H128_lr5e-4       : measured 0.056  predicted alpha 0.055
+  attenuation H64_lr2e-3_rho0.3 : measured 0.163  predicted alpha 0.083
+  attenuation H64_D1            : measured 0.103  predicted alpha 0.077
+  attenuation H32_D5_rho0.2     : measured 0.127  predicted alpha 0.102
+  attenuation H128_L2_rho0.5    : measured 0.061  predicted alpha 0.041
+  baseline constant 0.102 x tabular: Pearson 0.557, RMSE 0.0103; law RMSE 0.0061; same-net alpha variant: Pearson 0.858, ratio 0.844, RMSE 0.0069
+  OLS slope of measured on law (with intercept): 0.877; Pearson(alpha_pred, measured attenuation) 0.774
+  flips (Q_R < Q_S) H16: wd=0.0 sigma=1 1/6, wd=0.1 sigma=1 1/6, wd=0.3 sigma=1 2/6; sigma=0 total 0
+  flips (Q_R < Q_S) H256: wd=0.0 sigma=1 1/6, wd=0.1 sigma=1 1/6, wd=0.3 sigma=1 1/6; sigma=0 total 0
+  flips (Q_R < Q_S) H32_L2: wd=0.0 sigma=1 1/6, wd=0.1 sigma=1 1/6, wd=0.3 sigma=1 1/6; sigma=0 total 0
+  flips (Q_R < Q_S) H128_lr5e-4: wd=0.0 sigma=1 1/6, wd=0.1 sigma=1 1/6, wd=0.3 sigma=1 1/6; sigma=0 total 0
+  flips (Q_R < Q_S) H64_lr2e-3_rho0.3: wd=0.0 sigma=1 1/6, wd=0.1 sigma=1 1/6, wd=0.3 sigma=1 1/6; sigma=0 total 0
+  flips (Q_R < Q_S) H64_D1: wd=0.0 sigma=1 0/6, wd=0.1 sigma=1 0/6, wd=0.3 sigma=1 1/6; sigma=0 total 0
+  flips (Q_R < Q_S) H32_D5_rho0.2: wd=0.0 sigma=1 0/6, wd=0.1 sigma=1 0/6, wd=0.3 sigma=1 0/6; sigma=0 total 0
+  flips (Q_R < Q_S) H128_L2_rho0.5: wd=0.0 sigma=1 1/6, wd=0.1 sigma=1 1/6, wd=0.3 sigma=1 1/6; sigma=0 total 0

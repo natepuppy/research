@@ -8,7 +8,7 @@ Simplicial embeddings (SEM) and SimNorm map critic features onto products of sim
 
 Changing the loss, not the features, restores the classical guarantee. The averager loss Σᵢφᵢ(s)(y − vᵢ)² is stable in all 220,000 instances. With a step size of at most 1 it keeps |Q| ≤ R_max/(1−γ) for any learned torso, any data distribution, and no target network. Its price is soft-aggregation bias.
 
-If geometry does not explain SEM's stability, what does? In offline Q-learning without a target network at γ = 0.99, plain and top-k-sparse critics diverge in 50% and 65% of runs. LayerNorm and SEM critics never diverge and reach the same accuracy. Stability follows bounded feature norm, as PQN proves for LayerNorm, and not sparsity: the sparse, unnormalised critic is the least stable of all. A causal follow-up confirms this in two environment families. L2-normalising sparse or dense features eliminates divergence (50–65% → 0%). Giving SEM a learned unbounded scale makes it diverge in 95–100% of runs. Both pre-registered verdicts are **supported**. A third pre-registered test was killed. Any fixed norm from 0.5 to 16 is stable, so what matters is that the norm is fixed, not its size. A target network removes most of the instability.
+If geometry does not explain SEM's stability, what does? In offline Q-learning without a target network at γ = 0.99, plain and top-k-sparse critics diverge in 50% and 65% of runs. LayerNorm and SEM critics never diverge and reach the same accuracy. Stability follows bounded feature norm, as PQN proves for LayerNorm, and not sparsity: the sparse, unnormalised critic is the least stable of all. A causal follow-up confirms this in two environment families. L2-normalising sparse or dense features eliminates divergence (50–65% → 0%). Giving SEM a learned unbounded scale makes it diverge in 95–100% of runs. Both pre-registered verdicts are **supported**. A third pre-registered test was killed: any fixed norm from 0.5 to 16 is stable, and a target network removes most of the instability. A fourth was inconclusive. A fixed or capped norm of 32 does diverge (5–30%), and a slowly growing cap diverges in proportion to how far it grows. Unconstrained features grow 3–4× within 500 updates, and in every diverging run the norm doubled before |Q| exceeded R_max/(1−γ). Stability therefore follows a feature norm held at a moderate level; unnormalised critics fail because their features grow past it.
 
 ## 1 Introduction
 
@@ -80,7 +80,25 @@ We fixed ‖φ‖ = c for c ∈ {0.5, 1, 2, 4, 8, 16} (top-k and SEM torsos; lr 
 
 Adding a hard-copied target network (every 500 updates) cut divergence in the unbounded arms from 57.5% to 6.2% on the same seeds. Only SEM with a learned scale still diverged (25%), and no bounded arm diverged. The pre-registered gap of ≥ 0.20 between unbounded and bounded arms with a target network was not met (0.06). Both tests failed.
 
-What prevents divergence is that the feature norm is *fixed*, not that it is small. With free features, the torso can inflate ‖φ‖ along the off-policy unstable direction. Target networks largely remove the problem, so the result concerns target-free critics.
+What prevents divergence in this range is that the feature norm is *fixed*, not that it is small. §3.6 qualifies this: at c = 32 a fixed norm does diverge. With free features, the torso can inflate ‖φ‖ along the off-policy unstable direction. Target networks largely remove the problem, so the result concerns target-free critics.
+
+### 3.6 Fixed, bounded or growing norm (pre-registered follow-up; inconclusive)
+
+At lr = 3·10⁻³ (20 runs per cell) we compared four arms on top-k and dense torsos: a fixed norm ‖φ‖ = c; a ball projection ‖φ‖ ≤ c; a cap that grows as c(1 + t/2000); and no constraint. The initial feature norm is about 7.
+
+| c | fixed | ball | growing cap |
+|---|---|---|---|
+| 1 | 0% / 0% | 0% / 0% | 15% / 0% |
+| 8 | 0% / 0% | 0% / 0% | 45% / 50% |
+| 32 | 15% / 5% | 30% / 10% | 65% / 70% |
+
+(top-k / dense; unconstrained 65% / 75%.)
+
+We predicted that the ball would be stable at every c. It was not: at c = 32 the features climb to the cap and the critic diverges. At c ≤ 8 the ball arms sit on their cap and behave like fixed-norm arms. The growing cap diverged more than the ball, as predicted (mean 41% vs 7%). Its rate rises with how large the cap becomes, and the runs diverged once the cap had passed about 30–250.
+
+The second test was whether early growth predicts divergence. In the unconstrained arms (dense, top-k, SEM × learned scale; 60 runs), the ratio G = ‖φ‖(500)/‖φ‖(0) predicted eventual divergence with AUC 0.86. The norm doubled before |Q| passed R_max/(1−γ) in all 48 diverging runs. Two caveats apply. First, the pooled AUC is helped by SEM × scale, which always diverges with very large G; within-arm AUC is 0.91 for dense and 0.69 for top-k. Second, the stable runs grew too.
+
+The two results correct §3.5. The size of the norm does matter, but the threshold lies between 16 and 32 at these settings. The best-supported reading is that stability requires the feature norm to be held at a moderate level. Unnormalised critics leave that range within a few hundred updates, before their values blow up.
 
 ## 4 Discussion
 
@@ -88,7 +106,7 @@ What prevents divergence is that the feature norm is *fixed*, not that it is sma
 
 **When to use the averager loss.** It is the only option here with a guarantee that does not depend on the torso. It is the right choice when divergence is unacceptable, or as an anchor for theory. In this test it cost a factor of about 7 in Q error. Sharper features shrink the gap, since the two losses coincide for hard aggregation.
 
-**Limits.** Two small deep environment families. The result is about target-free critics: with a target network the gap mostly closes (§3.5). The bound buys stability, not accuracy: Q-RMSE among stable arms is similar.
+**Limits.** Two small deep environment families. The result is about target-free critics: with a target network the gap mostly closes (§3.5). The stable norm range was measured at one learning rate (§3.6); its dependence on lr and on the environment is untested. The bound buys stability, not accuracy: Q-RMSE among stable arms is similar.
 
 ## References
 

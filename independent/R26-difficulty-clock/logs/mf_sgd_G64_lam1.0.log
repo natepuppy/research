@@ -1,0 +1,6 @@
+main sgd G=64 lam=1.0 grpo seed 300: solved 0.67 (pred 0.67)
+main sgd G=64 lam=1.0 grpo seed 301: solved 0.71 (pred 0.70)
+main sgd G=64 lam=1.0 grpo seed 302: solved 0.70 (pred 0.69)
+main sgd G=64 lam=1.0 drgrpo seed 300: solved 0.65 (pred 0.67)
+main sgd G=64 lam=1.0 drgrpo seed 301: solved 0.69 (pred 0.70)
+main sgd G=64 lam=1.0 drgrpo seed 302: solved 0.65 (pred 0.67)

@@ -1,0 +1,5 @@
+probe adam G=16 lam=0.3 grpo seed 999: solved 0.85 (pred 0.89)
+probe adam G=16 lam=0.3 drgrpo seed 999: solved 0.86 (pred 0.88)
+  adam G=16 lam=0.3: hardest-bin speed-up 1.11 (pred 0.92)
+    grpo: T/T_pred 0.96, 0.98, 0.97, 0.97, 0.96, 1.00 | solved 0.76/0.84, 0.79/0.84, 0.88/0.89, 0.88/0.91, 0.90/0.93, 0.94/0.96
+    drgrpo: T/T_pred 0.96, 0.97, 0.96, 0.94, 0.96, 0.98 | solved 0.77/0.82, 0.81/0.84, 0.88/0.89, 0.88/0.93, 0.91/0.88, 0.94/0.94

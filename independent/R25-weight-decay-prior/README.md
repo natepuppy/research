@@ -24,6 +24,14 @@ There is a double dissociation. Coupled-L2 bias is flat in noise (26 %) and grow
 
 K4's "absent" prior was therefore a precision null. The prior survives in learned networks with the right dependence on noise, rarity and wd, but about 10× smaller, and here it does not move the greedy policy. See `notes/pilot_notes.md`.
 
+**Follow-up 3 (predicting the attenuation): INCONCLUSIVE as recorded.** The "L1 law" contracts AdamW's per-parameter equilibrium with the Jacobian. It predicts that the network NIB is the tabular law with wd scaled by α = (Jθ)_n/(Q_n‖J_n‖₁) ≈ (L+1)/‖J_n‖₁, measured on the noise-free network.
+- K13 failed: over 16 cells in 8 new configs, Pearson is 0.864 (threshold 0.9), though the measured-to-predicted ratio, 0.93, is inside [0.6, 1.5].
+- K14 passed: across configs, α orders the measured attenuation with Spearman 0.74.
+- The law beats follow-up 2's constant factor (RMSE 0.0061 vs 0.0103). It explains why attenuation falls with width, from 0.15 at H = 16 to ≈ 0.01 at H = 256.
+- It misses a learning-rate effect: at lr 2e-3 the measured attenuation is 2× α. It also over-predicts at H = 256.
+
+See `notes/pilot_notes.md`.
+
 **Caveat (K4, reported):** in a dense one-hidden-layer MLP the AdamW noise prior is absent at wd ≤ 0.3, and coupled L2 instead erases the gap between arms. The claim is therefore scoped to parameters private to an (s, a); see `notes/pilot_notes.md`.
 
 Prior work: Amit et al. 2020 (2007.02040, L2 ≡ discount, orthonormal features); Loshchilov & Hutter 2019 (AdamW); Gallici et al. 2025 PQN (2407.04811); Schwarzer et al. 2023 BBF; Lee et al. 2025 SimBa/SimbaV2 (2502.15280, replaces decay by projection); Lyle et al. 2024 (2402.18762) and NaP (2407.01800) on decay and plasticity; Manek & Kolter 2022 (regularisation pitfalls in off-policy TD). Lab: R16 (Huber as risk preference: a different mechanism, the loss; here it is the optimiser), R23 (support as horizon).
@@ -112,3 +120,68 @@ All σ = 0 biases were ≤ 0.002. So at this precision K4's "absent" prior looks
 - **K12 (the tabular law's shape survives, attenuated).** In each of the three network arms, across the 4 (ρ, wd) cells, Pearson(network NIB, tabular NIB) ≥ 0.9, and the through-origin ratio Σ net·tab / Σ tab² lies in [0.03, 0.3].
 
 SUPPORTED if both pass. INCONCLUSIVE if one passes. KILLED if neither. The probe makes K11 unlikely to pass; it is kept because it is the stated hypothesis. Script: `code/followup_embed.py` (`--part 0/1/2`, then `--summarize`). Outputs: `results/embed.csv`, `results/embed_verdict.txt`, `logs/embed_part*.log`.
+
+## Follow-up 3: can the ≈ 0.1 attenuation in learned networks be predicted? (pre-registered 7 Dec 2026 16:05, before running)
+
+Follow-up 2 found the noise-induced bias (NIB) in learned networks has the tabular law's shape at 0.10–0.12× its size. That factor was measured, not derived. This follow-up proposes a law for it and tests the law on network configurations not used before.
+
+**The law ("L1 law").** At AdamW's mean-field equilibrium each parameter satisfies θ_j = −r_j / wd, with r_j = E[g_j]/√E[g_j²]. Contract this with the Jacobian J_ij = ∂Q_i/∂θ_j:
+
+  Σ_j J_ij r_j(b) = −wd·(Jθ)_i  for every data pair i,
+
+where b_i is pair i's mean TD error. For a ReLU network with biases, Jθ = (L+1)·Q − b_out (Euler's theorem, L hidden layers). In the fork only one pair n has target noise: the last Risky state. Suppose the other pairs fit their targets (b ≈ 0). Then every parameter that n touches gets its gradient noise from n alone, so r_j = sign(J_nj)·r_tab(b_n). Pair n's equation becomes the pilot's tabular law with an effective decay
+
+  wd_eff = α·wd,  α = (Jθ)_n / (Q_n·‖J_n‖₁) ≈ (L+1)/‖J_n‖₁.
+
+The bias reaches Q(s₀, Risky) discounted by γ^D. For one-hot features α = 1, which recovers the tabular law. Intuitively, Adam moves each parameter by about the same step, so a value that depends on many parameters (large ‖J_n‖₁) needs only a small error to balance the decay. α is a property of the trained network and has no fitted constant.
+
+**Pre-registered predictor.** α is measured on the *noise-free* network: σ = 0, with the same config, seed and wd, using its last-quarter mean parameters. The predicted bias of a σ = 1 run is γ^D·`adamw_bias`(Q_n, σ_n, f_n, α·wd). Here Q_n comes from the σ = 1, wd = 0 network, and σ_n and f_n are the noisy pair's empirical target std and frequency. The predicted NIB of a (config, wd) cell is the seed mean, since the prediction at σ = 0 is 0.
+
+**Design probe (disclosed, not counted; seed 999, σ ∈ {0, 1}, wd ∈ {0, 0.3}, ρ = 0.1, D = 3 unless stated; `logs/atten_probe.log`, `results/atten_probe.csv`).**
+- Measured attenuation (NIB / tabular NIB):
+
+  | config | measured | α, σ = 0 net | α, wd = 0 net |
+  |---|---|---|---|
+  | H = 32 | 0.107 | 0.102 | 0.133 |
+  | H = 64 (base) | 0.073 | 0.075 | 0.112 |
+  | H = 128 | 0.040 | 0.057 | 0.105 |
+  | 2 hidden layers, H = 64 | 0.040 | 0.055 | 0.129 |
+  | lr 3e-4 | 0.095 | 0.072 | 0.070 |
+  | lr 3e-3 | 0.127 | 0.094 | 0.379 |
+  | 20 k updates | 0.061 | 0.075 | 0.089 |
+  | ρ = 0.5 | 0.079 | 0.071 | 0.117 |
+
+- Across the 8 probe configs, α from the σ = 0, wd > 0 network predicts the NIB with Pearson 0.88 and through-origin ratio 1.06. Its Spearman with the measured attenuation is 0.77.
+- Width is the main lever: attenuation goes 0.107 → 0.073 → 0.040 as H goes 32 → 128. The learning rate shows a residual effect that the law does not capture: lr 3e-3 measured 0.127 against α = 0.094.
+- Alternatives that were tried and dropped:
+  - The full 8-equation version of (*), solved by least squares on the frozen wd = 0 Jacobian, had no consistent solution: residuals 0.5–15, and nonzero predictions at σ = 0.
+  - α taken from the wd = 0 network was too noisy. Noise-trained ReLU nets can nearly switch off the noisy state's units (lr 3e-3: α = 0.38).
+  - α from the σ = 1 wd network itself gave Pearson 0.83 and ratio 0.86. It was not chosen because it reads the network whose bias is being predicted.
+- So the probe informed both the choice of the noise-free wd network as the source of α and the thresholds below.
+
+**Design (main run).** K4's fork and training (μ_R = 1.1, batch 32, γ = 0.99, hard target every 1 000, AdamW, all parameters decayed, Q(s₀, ·) averaged over the last 25 %). There are 8 configs, and no (H, L, lr, D, ρ) combination among them was run in the probe or in follow-up 2:
+
+| config | H | L | lr | D | ρ |
+|---|---|---|---|---|---|
+| H16 | 16 | 1 | 1e-3 | 3 | 0.1 |
+| H256 | 256 | 1 | 1e-3 | 3 | 0.1 |
+| H32_L2 | 32 | 2 | 1e-3 | 3 | 0.1 |
+| H128_lr5e-4 | 128 | 1 | 5e-4 | 3 | 0.1 |
+| H64_lr2e-3_rho0.3 | 64 | 1 | 2e-3 | 3 | 0.3 |
+| H64_D1 | 64 | 1 | 1e-3 | 1 | 0.1 |
+| H32_D5_rho0.2 | 32 | 1 | 1e-3 | 5 | 0.2 |
+| H128_L2_rho0.5 | 128 | 2 | 1e-3 | 3 | 0.5 |
+
+All configs use 40 000 updates. The grid is σ ∈ {0, 1} × wd ∈ {0, 0.1, 0.3} × fresh seeds 100–105, giving 8 × 36 = 288 learners. The measurement is paired as in follow-up 2: dataset, initialisation and minibatches are shared across wd, bias = Q_R(wd = 0) − Q_R(wd), and NIB = mean bias at σ = 1 minus at σ = 0, per (config, wd).
+
+- **K13 (the law predicts the size).** Over the 16 (config, wd > 0) cells: Pearson(predicted NIB, measured NIB) ≥ 0.9, and the through-origin ratio Σ meas·pred / Σ pred² lies in [0.6, 1.5].
+- **K14 (the law orders the attenuation).** Over the 8 configs: Spearman(mean predicted α, measured attenuation) ≥ 0.7. Measured attenuation is the through-origin ratio of measured NIB to the tabular law's NIB over the config's two wd cells.
+
+SUPPORTED if both pass. INCONCLUSIVE if one passes. KILLED if neither. Also reported, not tested:
+- a constant-factor baseline (0.102 × tabular, follow-up 2's dense ratio), which K13 alone cannot distinguish from the law;
+- the same-network α variant;
+- greedy flips.
+
+K14 is the test that separates the law from a constant factor. Script: `code/followup_atten.py` (`--part 0/1/2`, then `--summarize`). Outputs: `results/atten.csv`, `results/atten_verdict.txt`, `logs/atten_part*.log`.
+
+**Execution note (added during the run, 7 Dec 2026 16:37; the design is unchanged).** The machine's load average rose to about 350 from other jobs. Part 1 (H128_L2_rho0.5, then H128_lr5e-4) had reached 10 000 of 40 000 updates of its first config after 742 s, so it was stopped and restarted as two processes, one config each (`--part 1 --only <config>`, outputs `results/atten_part1_<config>.csv`). The seeds and code paths are the same, so the results are identical to an unsplit run. Wall-clock time overran the planned ~45 min because of this load.

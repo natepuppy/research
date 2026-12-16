@@ -32,6 +32,11 @@ For a neural critic, the analogue predictor is how badly the same network fits Q
 - The predictor ranks potentials but underestimates the harm by a factor of about 2.5 (6× for checkerboard). For LLM-like iid noise it fails outright, because the supervised network nearly interpolates the noise while the FQI learner does not.
 - The per-state flip criterion is a linear result. The neural claim stays at ranking potentials.
 
+**Follow-up 3 (ensemble target, in-loop Π): KILLED on 6 fresh gridworlds (seeds 7000–7005).** The target is the greedy action of a 5-network shaped-FQI ensemble. The predictor is a 5-network fitted Q-evaluation of π* on the shaped reward, so Π is the network inside the bootstrapped loop.
+- K9 failed. The predictor agrees with the ensemble in 84.5 % of states, against 85.1 % for invariance (threshold +3 points). Two disjoint ensembles agree in only 83.1 %: shaping changes the ensemble's action in 14.9 % of states, less than the 16.9 % on which two ensembles disagree.
+- K10 failed on magnitude. The ranking clause passed (median within-seed Spearman 0.648, threshold 0.6), but mean predicted suboptimality is 0.19 of the actual (required 0.5–2). The missing harm comes from the max operator: the unshaped ensemble is already off π* in 11 % of states, and a linearisation around π* cannot reproduce that.
+- Taken together, follow-ups 2 and 3 settle it. The per-state flip criterion holds for linear FA only. For a neural critic, the in-loop predictor ranks potentials (0.65 within seed) and value error (0.82 pooled), and that is the neural claim.
+
 Reported: tabular invariance fails at the policy level. In linear control the greedy action differs from the unshaped run in a median 37 % of states, and the potential changes suboptimality by > 0.1 in 92 % of (MDP, potential) pairs. But the direction is not predicted by residual norms (Spearman 0.21), and V* lowers value error in 100 % of MDPs while leaving the policy as good or better in only 46 %. See `notes/pilot_notes.md`.
 
 Prior work:
@@ -81,9 +86,9 @@ SUPPORTED if K1, K2 and K3. INCONCLUSIVE if two. KILLED otherwise. Reported: gre
 
 | folder | contents |
 |---|---|
-| `code/` | `r28_shaping.py`, `followup_flip.py`, `followup_deepflip.py`; `code/lib/io_utils.py` |
-| `results/` | `linear.csv`, `control.csv`, `deep.csv`, `verdict.txt`, `details.txt`; follow-ups: `flip.csv`, `flip_verdict.txt`, `deepflip.csv`, `deepflip_verdict.txt`, `deepflip_parts/` |
-| `logs/` | `pilot.log`; `deepflip_probe.log`, `deepflip_seed_*.log`, `deepflip_summary.log` |
+| `code/` | `r28_shaping.py`, `followup_flip.py`, `followup_deepflip.py`, `followup_ensflip.py`; `code/lib/io_utils.py` |
+| `results/` | `linear.csv`, `control.csv`, `deep.csv`, `verdict.txt`, `details.txt`; follow-ups: `flip.csv`, `flip_verdict.txt`, `deepflip.csv`, `deepflip_verdict.txt`, `deepflip_parts/`, `ensflip.csv`, `ensflip_verdict.txt`, `ensflip_parts/` |
+| `logs/` | `pilot.log`; `deepflip_probe.log`, `deepflip_seed_*.log`, `deepflip_summary.log`, `ensflip_probe.log`, `ensflip_seed_*.log`, `ensflip_summary.log` |
 | `notes/` | `pilot_notes.md` |
 | `paper/` | `paper_rlc.md` draft |
 
@@ -154,3 +159,33 @@ SUPPORTED if both. INCONCLUSIVE if one. KILLED if neither.
 4. γ = 0.9, slip 0.1. This is the configuration above. Learner error is comparable to the supervised residual. Shaping changes 11–31 % of greedy actions relative to the unshaped run.
 
 The environment changes were chosen to make the learner converge, not to favour the predictor. On probe 4, predictor (b) tied the invariance baseline (0.788 vs 0.788; K7 would fail) and had a suboptimality Spearman of 0.59. **I expect K7 to fail.**
+
+## Follow-up 3: the neural flip criterion against an ensemble learner, with an in-loop Π (pre-registered 7 Dec 2026 16:08, before running)
+
+Follow-up 2 left two problems. A single network's greedy actions are about a quarter set by its initialisation (replicate agreement 0.752, the same as the invariance baseline). And supervised regression on Q* − Φ is a weaker Π than the network inside FQI, so the predictor underestimated harm about 2.5×. This test removes the first problem and replaces the stand-in for Π. Script: `code/followup_ensflip.py`. Environment, potentials, network and FQI schedule are those of follow-up 2 (imported unchanged).
+
+**Target.** For each (seed, potential), an ensemble A of K = 5 shaped-FQI learners. The shaped greedy action is argmax_a of the ensemble-mean Q. Ensemble members share their 5 initialisations across the 10 potentials of a seed, as in follow-up 2. This keeps the invariance baseline's shared-initialisation advantage, which makes the test harder for the predictor.
+
+**Ceiling.** A second, disjoint ensemble B (5 other initialisations). Agreement(A, B) is the ensemble replicate ceiling.
+
+**Predictor C (primary).** Fitted Q-*evaluation* of π* on the shaped reward: the same network, the same initialisation family (5 initialisations disjoint from A and B), the same 150 × 100 Adam steps and lr schedule as the learner, with target R_Φ + γ P Q̂(s′, π*(s′)) instead of the max. Its ensemble mean plus Φ, minus Q*, is the neural e = (I − γΠP_{π*})⁻¹(I − Π)(Φ − Q*), with Π the network as it is trained inside the bootstrapped loop. This is the linearisation of follow-up 1, without the supervised stand-in and without a separate Neumann series. Predicted greedy action = argmax_a(Q* + e). It uses Q*, π*, Φ and the architecture, never A's or B's output.
+
+**Baseline.** Invariance: ensemble A's greedy action under Φ equals ensemble A's greedy action under Φ = none.
+
+**Seeds.** 7000–7005 (6 fresh environments; fewer than follow-up 2 because each seed now trains 150 networks, and the run must fit in about 30 minutes with 3 processes).
+
+**Kill tests**, on predictor C. Thresholds written into the code before the probe ran; not changed.
+- **K9.** Over shaped runs (9 potentials × 6 seeds), mean agreement with ensemble A's greedy action beats the invariance baseline by ≥ 3 points. The ensemble replicate ceiling is reported alongside.
+- **K10.** The median within-seed Spearman(predicted, actual suboptimality of the greedy policy) over the 10 potentials is ≥ 0.6, **and** the pooled ratio mean(predicted suboptimality) / mean(actual suboptimality) over all 60 runs lies in [0.5, 2].
+
+SUPPORTED if both. INCONCLUSIVE if one. KILLED if neither.
+
+**Reported, not tested:** agreement on states whose action shaping changed; invariance against B's unshaped ensemble (no shared initialisation); single-network replicate agreement; value error.
+
+**Probe disclosed** (seed 999 only, not in the test; `logs/ensflip_probe.log`). The code, with K = 5 and both thresholds, was written before the probe. The probe also ran a secondary predictor S, follow-up 2's supervised residual plus neural Neumann series, ensembled over 5 initialisations.
+- Ensemble replicate ceiling 0.773, against 0.693 for single networks on the same seed. Ensembling removes some, not all, initialisation noise.
+- C agreed with ensemble A in 0.767 of states on shaped runs, against 0.696 for invariance (K9 margin +7.1 points, would pass). S agreed in 0.771. On the probe, the per-state gain comes from the ensemble target, not from the in-loop Π.
+- C ranked suboptimality at Spearman 0.37 and predicted only 0.10 of the actual mean suboptimality (S: 0.24 and 0.08). K10 would fail on both clauses. The unshaped ensemble itself was off π* in 27 % of states (suboptimality 0.048), which an evaluation of π* cannot reproduce: the linearisation around π* misses the error that the max operator generates.
+- Choices from the probe: C stays primary (it was primary in the code before the probe, and S was no better); S is dropped from the main run to save 40 % of the compute; 6 seeds instead of 9 for time.
+
+**I expect K9 to pass and K10 to fail (INCONCLUSIVE).**

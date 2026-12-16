@@ -1,0 +1,807 @@
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+== push_by_rebounder
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+{
+ "n": 60488,
+ "rebounder_mix": {
+  "guard": 0.36,
+  "forward": 0.295,
+  "big": 0.271,
+  "team": 0.074
+ },
+ "by_rebounder": {
+  "big": {
+   "push_rate": 0.4837608920845774,
+   "ppp": {
+    "mean": 1.1658034245323259,
+    "se": 0.009400020221145229,
+    "n": 16411
+   },
+   "push_vs_walk": {
+    "all": {
+     "push": {
+      "mean": 1.1769744300289708,
+      "se": 0.013527591383530454,
+      "n": 7939
+     },
+     "walk": {
+      "mean": 1.15533522190746,
+      "se": 0.013071122451433775,
+      "n": 8472
+     },
+     "gap": 0.021639208121510878,
+     "noise": 0.018810900318170405
+    },
+    "even": {
+     "push": {
+      "mean": 1.1821321667050426,
+      "se": 0.018354701622675374,
+      "n": 4343
+     },
+     "walk": {
+      "mean": 1.164065983058404,
+      "se": 0.018030984101955236,
+      "n": 4486
+     },
+     "gap": 0.0180661836466387,
+     "noise": 0.025729583349568732
+    },
+    "odd": {
+     "push": {
+      "mean": 1.1707452725250278,
+      "se": 0.020015685837545722,
+      "n": 3596
+     },
+     "walk": {
+      "mean": 1.1455092824887105,
+      "se": 0.018975804351539158,
+      "n": 3986
+     },
+     "gap": 0.02523599003631727,
+     "noise": 0.02758095049731283
+    }
+   },
+   "ppp_by_miss": {
+    "short": {
+     "mean": 1.1708116157855548,
+     "se": 0.014714152017587507,
+     "n": 6715
+    },
+    "long": {
+     "mean": 1.1623349834983498,
+     "se": 0.012218785085811385,
+     "n": 9696
+    }
+   },
+   "push_rate_by_miss": {
+    "short": 0.5618763961280715,
+    "long": 0.42966171617161714
+   }
+  },
+  "forward": {
+   "push_rate": 0.5174578265986661,
+   "ppp": {
+    "mean": 1.1707672476601467,
+    "se": 0.00897202348199267,
+    "n": 17843
+   },
+   "push_vs_walk": {
+    "all": {
+     "push": {
+      "mean": 1.18249756308892,
+      "se": 0.012393912375601638,
+      "n": 9233
+     },
+     "walk": {
+      "mean": 1.1581881533101046,
+      "se": 0.013001908278732866,
+      "n": 8610
+     },
+     "gap": 0.02430940977881546,
+     "noise": 0.017962702548967226
+    },
+    "even": {
+     "push": {
+      "mean": 1.1685347462808233,
+      "se": 0.017061355233474382,
+      "n": 4907
+     },
+     "walk": {
+      "mean": 1.1521077792264234,
+      "se": 0.017742619644755046,
+      "n": 4602
+     },
+     "gap": 0.016426967054399944,
+     "noise": 0.024614840935119838
+    },
+    "odd": {
+     "push": {
+      "mean": 1.1983356449375866,
+      "se": 0.018032342632274045,
+      "n": 4326
+     },
+     "walk": {
+      "mean": 1.1651696606786428,
+      "se": 0.019109433221584562,
+      "n": 4008
+     },
+     "gap": 0.03316598425894379,
+     "noise": 0.026274242498270577
+    }
+   },
+   "ppp_by_miss": {
+    "short": {
+     "mean": 1.1876436781609196,
+     "se": 0.0144626133894831,
+     "n": 6960
+    },
+    "long": {
+     "mean": 1.1599742718000552,
+     "se": 0.011437519931404919,
+     "n": 10883
+    }
+   },
+   "push_rate_by_miss": {
+    "short": 0.5890804597701149,
+    "long": 0.47165303684645776
+   }
+  },
+  "guard": {
+   "push_rate": 0.5652074050254949,
+   "ppp": {
+    "mean": 1.1909596214800864,
+    "se": 0.008142450029475536,
+    "n": 21769
+   },
+   "push_vs_walk": {
+    "all": {
+     "push": {
+      "mean": 1.2088751625487646,
+      "se": 0.010798984921239074,
+      "n": 12304
+     },
+     "walk": {
+      "mean": 1.1676703645007924,
+      "se": 0.012391707577991509,
+      "n": 9465
+     },
+     "gap": 0.04120479804797217,
+     "noise": 0.016436924652367336
+    },
+    "even": {
+     "push": {
+      "mean": 1.222507941309938,
+      "se": 0.014781376021851674,
+      "n": 6611
+     },
+     "walk": {
+      "mean": 1.1639085894405043,
+      "se": 0.01695745814775521,
+      "n": 5076
+     },
+     "gap": 0.05859935186943366,
+     "noise": 0.022495432068138657
+    },
+    "odd": {
+     "push": {
+      "mean": 1.1930440892323906,
+      "se": 0.015813052611861396,
+      "n": 5693
+     },
+     "walk": {
+      "mean": 1.1720209614946457,
+      "se": 0.018154002777580135,
+      "n": 4389
+     },
+     "gap": 0.02102312773774484,
+     "noise": 0.024075307884924
+    }
+   },
+   "ppp_by_miss": {
+    "short": {
+     "mean": 1.2208765139218378,
+     "se": 0.01346036758785014,
+     "n": 8009
+    },
+    "long": {
+     "mean": 1.173546511627907,
+     "se": 0.010222841823933921,
+     "n": 13760
+    }
+   },
+   "push_rate_by_miss": {
+    "short": 0.6349107254338868,
+    "long": 0.5246366279069767
+   }
+  }
+ },
+ "ppp_vs_forward_rebound": {
+  "guard": {
+   "coef": 0.030207801217144604,
+   "se": 0.011432539073246506
+  },
+  "big": {
+   "coef": 0.004118283304522636,
+   "se": 0.012341633061876068
+  }
+ },
+ "teams": {
+  "OKC": {
+   "guard_share": 0.593,
+   "push_rate": 0.506,
+   "n": 1925,
+   "push_after_guard": 0.541,
+   "push_after_big": 0.516
+  },
+  "LAC": {
+   "guard_share": 0.492,
+   "push_rate": 0.503,
+   "n": 1802,
+   "push_after_guard": 0.591,
+   "push_after_big": 0.448
+  },
+  "NYK": {
+   "guard_share": 0.438,
+   "push_rate": 0.471,
+   "n": 1899,
+   "push_after_guard": 0.552,
+   "push_after_big": 0.495
+  },
+  "CHI": {
+   "guard_share": 0.435,
+   "push_rate": 0.545,
+   "n": 2201,
+   "push_after_guard": 0.594,
+   "push_after_big": 0.536
+  },
+  "IND": {
+   "guard_share": 0.425,
+   "push_rate": 0.513,
+   "n": 2035,
+   "push_after_guard": 0.568,
+   "push_after_big": 0.525
+  },
+  "HOU": {
+   "guard_share": 0.418,
+   "push_rate": 0.477,
+   "n": 1943,
+   "push_after_guard": 0.534,
+   "push_after_big": 0.464
+  },
+  "WAS": {
+   "guard_share": 0.4,
+   "push_rate": 0.522,
+   "n": 2086,
+   "push_after_guard": 0.571,
+   "push_after_big": 0.531
+  },
+  "DET": {
+   "guard_share": 0.4,
+   "push_rate": 0.567,
+   "n": 2104,
+   "push_after_guard": 0.643,
+   "push_after_big": 0.538
+  },
+  "GSW": {
+   "guard_share": 0.39,
+   "push_rate": 0.455,
+   "n": 2051,
+   "push_after_guard": 0.503,
+   "push_after_big": 0.337
+  },
+  "MEM": {
+   "guard_share": 0.38,
+   "push_rate": 0.584,
+   "n": 2075,
+   "push_after_guard": 0.626,
+   "push_after_big": 0.569
+  },
+  "SAC": {
+   "guard_share": 0.38,
+   "push_rate": 0.484,
+   "n": 2084,
+   "push_after_guard": 0.568,
+   "push_after_big": 0.472
+  },
+  "DEN": {
+   "guard_share": 0.379,
+   "push_rate": 0.546,
+   "n": 2278,
+   "push_after_guard": 0.578,
+   "push_after_big": 0.582
+  },
+  "NOP": {
+   "guard_share": 0.371,
+   "push_rate": 0.516,
+   "n": 1985,
+   "push_after_guard": 0.579,
+   "push_after_big": 0.47
+  },
+  "MIN": {
+   "guard_share": 0.361,
+   "push_rate": 0.433,
+   "n": 2032,
+   "push_after_guard": 0.51,
+   "push_after_big": 0.413
+  },
+  "ATL": {
+   "guard_share": 0.358,
+   "push_rate": 0.582,
+   "n": 2114,
+   "push_after_guard": 0.645,
+   "push_after_big": 0.59
+  },
+  "DAL": {
+   "guard_share": 0.357,
+   "push_rate": 0.514,
+   "n": 2063,
+   "push_after_guard": 0.557,
+   "push_after_big": 0.472
+  },
+  "BOS": {
+   "guard_share": 0.348,
+   "push_rate": 0.419,
+   "n": 2030,
+   "push_after_guard": 0.504,
+   "push_after_big": 0.389
+  },
+  "CLE": {
+   "guard_share": 0.347,
+   "push_rate": 0.52,
+   "n": 1962,
+   "push_after_guard": 0.582,
+   "push_after_big": 0.518
+  },
+  "MIA": {
+   "guard_share": 0.347,
+   "push_rate": 0.452,
+   "n": 1942,
+   "push_after_guard": 0.548,
+   "push_after_big": 0.426
+  },
+  "MIL": {
+   "guard_share": 0.317,
+   "push_rate": 0.49,
+   "n": 2234,
+   "push_after_guard": 0.545,
+   "push_after_big": 0.419
+  },
+  "SAS": {
+   "guard_share": 0.312,
+   "push_rate": 0.516,
+   "n": 1948,
+   "push_after_guard": 0.6,
+   "push_after_big": 0.512
+  },
+  "BKN": {
+   "guard_share": 0.31,
+   "push_rate": 0.485,
+   "n": 1819,
+   "push_after_guard": 0.552,
+   "push_after_big": 0.47
+  },
+  "CHA": {
+   "guard_share": 0.305,
+   "push_rate": 0.417,
+   "n": 2036,
+   "push_after_guard": 0.498,
+   "push_after_big": 0.332
+  },
+  "UTA": {
+   "guard_share": 0.301,
+   "push_rate": 0.502,
+   "n": 1985,
+   "push_after_guard": 0.62,
+   "push_after_big": 0.469
+  },
+  "TOR": {
+   "guard_share": 0.298,
+   "push_rate": 0.567,
+   "n": 1973,
+   "push_after_guard": 0.612,
+   "push_after_big": 0.554
+  },
+  "ORL": {
+   "guard_share": 0.297,
+   "push_rate": 0.457,
+   "n": 1789,
+   "push_after_guard": 0.508,
+   "push_after_big": 0.47
+  },
+  "PHX": {
+   "guard_share": 0.295,
+   "push_rate": 0.417,
+   "n": 2132,
+   "push_after_guard": 0.493,
+   "push_after_big": 0.392
+  },
+  "PHI": {
+   "guard_share": 0.289,
+   "push_rate": 0.479,
+   "n": 1937,
+   "push_after_guard": 0.539,
+   "push_after_big": 0.446
+  },
+  "POR": {
+   "guard_share": 0.24,
+   "push_rate": 0.544,
+   "n": 1953,
+   "push_after_guard": 0.635,
+   "push_after_big": 0.502
+  },
+  "LAL": {
+   "guard_share": 0.225,
+   "push_rate": 0.495,
+   "n": 2071,
+   "push_after_guard": 0.536,
+   "push_after_big": 0.464
+  }
+ }
+}
+== after_block
+{
+ "def_reb_starts": 60488,
+ "share_after_block": 0.08001587091654543,
+ "blocked_shot_was_short": 0.8723140495867768,
+ "push_rate": {
+  "after_block": 0.6264462809917355,
+  "other_def_reb": 0.4888405692926969
+ },
+ "ppp": {
+  "all": {
+   "after_block": {
+    "mean": 1.237396694214876,
+    "se": 0.01717693993959698,
+    "n": 4840
+   },
+   "other_def_reb": {
+    "mean": 1.1676430419781483,
+    "se": 0.005087743715382622,
+    "n": 55648
+   },
+   "gap": 0.06975365223672769,
+   "noise": 0.01791458628609484
+  },
+  "even": {
+   "after_block": {
+    "mean": 1.250095895665516,
+    "se": 0.023465645400682005,
+    "n": 2607
+   },
+   "other_def_reb": {
+    "mean": 1.1678432163506791,
+    "se": 0.006975595502331076,
+    "n": 29748
+   },
+   "gap": 0.08225267931483682,
+   "noise": 0.02448051156905611
+  },
+  "odd": {
+   "after_block": {
+    "mean": 1.2225705329153604,
+    "se": 0.02521316363993241,
+    "n": 2233
+   },
+   "other_def_reb": {
+    "mean": 1.1674131274131274,
+    "se": 0.007436771445061125,
+    "n": 25900
+   },
+   "gap": 0.055157405502233026,
+   "noise": 0.026287053662593804
+  }
+ },
+ "after_block_push_vs_walk": {
+  "all": {
+   "push": {
+    "mean": 1.2806728232189974,
+    "se": 0.02158605309590454,
+    "n": 3032
+   },
+   "walk": {
+    "mean": 1.1648230088495575,
+    "se": 0.028280147544808495,
+    "n": 1808
+   },
+   "gap": 0.11584981436943997,
+   "noise": 0.03557702114308262
+  },
+  "even": {
+   "push": {
+    "mean": 1.2711246200607902,
+    "se": 0.029220354700793937,
+    "n": 1645
+   },
+   "walk": {
+    "mean": 1.2141372141372142,
+    "se": 0.03932798906607555,
+    "n": 962
+   },
+   "gap": 0.056987405923575984,
+   "noise": 0.04899510029402499
+  },
+  "odd": {
+   "push": {
+    "mean": 1.2919971160778658,
+    "se": 0.032034297770124204,
+    "n": 1387
+   },
+   "walk": {
+    "mean": 1.1087470449172576,
+    "se": 0.04059366259703907,
+    "n": 846
+   },
+   "gap": 0.1832500711606082,
+   "noise": 0.05171113687270115
+  }
+ },
+ "short_miss_only_block_vs_not": {
+  "all": {
+   "after_block": {
+    "mean": 1.2375651350071057,
+    "se": 0.018441464096192448,
+    "n": 4222
+   },
+   "other_short_miss": {
+    "mean": 1.1766396655343612,
+    "se": 0.008703867995483035,
+    "n": 19135
+   },
+   "gap": 0.060925469472744576,
+   "noise": 0.0203922758929441
+  },
+  "even": {
+   "after_block": {
+    "mean": 1.2550130775937227,
+    "se": 0.025008472098484558,
+    "n": 2294
+   },
+   "other_short_miss": {
+    "mean": 1.180631332813718,
+    "se": 0.011927089395940536,
+    "n": 10264
+   },
+   "gap": 0.07438174478000481,
+   "noise": 0.027707023264137157
+  },
+  "odd": {
+   "after_block": {
+    "mean": 1.216804979253112,
+    "se": 0.027302131383821236,
+    "n": 1928
+   },
+   "other_short_miss": {
+    "mean": 1.1720211926502087,
+    "se": 0.012730119022084773,
+    "n": 8871
+   },
+   "gap": 0.044783786602903275,
+   "noise": 0.030124115064444318
+  }
+ },
+ "short_miss_only_push_vs_walk": {
+  "after_block": {
+   "all": {
+    "push": {
+     "mean": 1.2764838467317807,
+     "se": 0.023114166885717467,
+     "n": 2662
+    },
+    "walk": {
+     "mean": 1.1711538461538462,
+     "se": 0.030519519378420797,
+     "n": 1560
+    },
+    "gap": 0.10533000057793451,
+    "noise": 0.038284537007917445
+   },
+   "even": {
+    "push": {
+     "mean": 1.2700276243093922,
+     "se": 0.03109130238990403,
+     "n": 1448
+    },
+    "walk": {
+     "mean": 1.2293144208037825,
+     "se": 0.042041317901293195,
+     "n": 846
+    },
+    "gap": 0.040713203505609696,
+    "noise": 0.05228901887756212
+   },
+   "odd": {
+    "push": {
+     "mean": 1.2841845140032948,
+     "se": 0.034561118285601024,
+     "n": 1214
+    },
+    "walk": {
+     "mean": 1.1022408963585435,
+     "se": 0.044221625697683384,
+     "n": 714
+    },
+    "gap": 0.1819436176447513,
+    "noise": 0.05612506638301033
+   }
+  },
+  "not_block": {
+   "all": {
+    "push": {
+     "mean": 1.1949655887621382,
+     "se": 0.011644780915540682,
+     "n": 10607
+    },
+    "walk": {
+     "mean": 1.1538461538461537,
+     "se": 0.013097361681777464,
+     "n": 8528
+    },
+    "gap": 0.041119434915984465,
+    "noise": 0.017525461637121948
+   },
+   "even": {
+    "push": {
+     "mean": 1.1975287156282632,
+     "se": 0.015849767535626096,
+     "n": 5746
+    },
+    "walk": {
+     "mean": 1.1591412129260734,
+     "se": 0.01810375744008583,
+     "n": 4518
+    },
+    "gap": 0.038387502702189824,
+    "noise": 0.024061611840914772
+   },
+   "odd": {
+    "push": {
+     "mean": 1.1919358156757869,
+     "se": 0.01716657638108556,
+     "n": 4861
+    },
+    "walk": {
+     "mean": 1.1478802992518704,
+     "se": 0.018970247186493323,
+     "n": 4010
+    },
+    "gap": 0.044055516423916474,
+    "noise": 0.025584401946582656
+   }
+  }
+ }
+}
+== after_ft_miss
+{
+ "def_reb_ft": {
+  "n": 3492,
+  "push_rate": 0.15778923253150057,
+  "ppp": {
+   "mean": 1.134020618556701,
+   "se": 0.02017366268451236,
+   "n": 3492
+  },
+  "push_vs_walk": {
+   "all": {
+    "push": {
+     "mean": 1.1215970961887478,
+     "se": 0.05082565268621304,
+     "n": 551
+    },
+    "walk": {
+     "mean": 1.1363481808908535,
+     "se": 0.021982642595760517,
+     "n": 2941
+    },
+    "gap": -0.014751084702105732,
+    "noise": 0.05537583901371156
+   },
+   "even": {
+    "push": {
+     "mean": 1.0472972972972974,
+     "se": 0.06762594820964285,
+     "n": 296
+    },
+    "walk": {
+     "mean": 1.1342239185750635,
+     "se": 0.030148293497376546,
+     "n": 1572
+    },
+    "gap": -0.08692662127776618,
+    "noise": 0.07404180219347213
+   },
+   "odd": {
+    "push": {
+     "mean": 1.2078431372549019,
+     "se": 0.07659420023965172,
+     "n": 255
+    },
+    "walk": {
+     "mean": 1.1387874360847334,
+     "se": 0.03213231075741012,
+     "n": 1369
+    },
+    "gap": 0.06905570117016846,
+    "noise": 0.0830611636383854
+   }
+  }
+ },
+ "def_reb": {
+  "n": 60488,
+  "push_rate": 0.4998512101573866,
+  "ppp": {
+   "mean": 1.17322444121148,
+   "se": 0.0048788324402454075,
+   "n": 60488
+  },
+  "push_vs_walk": {
+   "all": {
+    "push": {
+     "mean": 1.1926244418720027,
+     "se": 0.006877184853908627,
+     "n": 30235
+    },
+    "walk": {
+     "mean": 1.153835983208277,
+     "se": 0.006920454357033634,
+     "n": 30253
+    },
+    "gap": 0.03878845866372571,
+    "noise": 0.009756452225200307
+   },
+   "even": {
+    "push": {
+     "mean": 1.1928289797930014,
+     "se": 0.009415931942045465,
+     "n": 16232
+    },
+    "walk": {
+     "mean": 1.155988339639025,
+     "se": 0.009497479811988943,
+     "n": 16123
+    },
+    "gap": 0.03684064015397648,
+    "noise": 0.013373926017305823
+   },
+   "odd": {
+    "push": {
+     "mean": 1.1923873455688068,
+     "se": 0.010068290278519403,
+     "n": 14003
+    },
+    "walk": {
+     "mean": 1.151380042462845,
+     "se": 0.010104868693520026,
+     "n": 14130
+    },
+    "gap": 0.04100730310596168,
+    "noise": 0.014264600956416882
+   }
+  }
+ }
+}
+== rest
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+Traceback (most recent call last):
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/more2.py", line 326, in <module>
+    main()
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/more2.py", line 302, in main
+    res[name] = fn()
+                ^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/more2.py", line 296, in <lambda>
+    ("rest", lambda: rest(season_games=tg)),
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/more2.py", line 127, in rest
+    b, se = L.ols(X, dm[y].to_numpy())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py", line 52, in ols
+    se = np.sqrt(np.diag(s2 * np.linalg.inv(X.T @ X)))
+                              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 659, in inv
+    ainv = _umath_linalg.inv(a, signature=signature)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 144, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix

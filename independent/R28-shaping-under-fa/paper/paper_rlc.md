@@ -15,7 +15,7 @@ In a pre-registered study:
 - in 50 control problems the residual ‖(I−Π)(Q*−Φ)‖ ranks the value error perfectly;
 - for a neural critic, the error of the same network regressed onto Q* − Φ ranks the potentials (Spearman 0.80); V* + checkerboard was worse than no shaping in 10 of 10 seeds, and V* better in 10 of 10.
 
-At the policy level invariance fails often: shaping changed the greedy action in a median 37% of states. The residual norm does not predict the direction, but the identity's action differences do. Linearised around π*, they predict the shaped learner's greedy action in 87.6% of states, against 63.8% for the invariance assumption, on 50 fresh MDPs. They also rank policy suboptimality with Spearman 0.71. Both pre-registered verdicts are **supported**. For an MLP critic in a harder gridworld, a neural version of the criterion ranks potentials by the suboptimality they cause (Spearman 0.53). It does not beat the invariance assumption state by state (76.1% against 75.6%), because a quarter of the network's greedy actions depend on its initialisation (pre-registered verdict: inconclusive).
+At the policy level invariance fails often: shaping changed the greedy action in a median 37% of states. The residual norm does not predict the direction, but the identity's action differences do. Linearised around π*, they predict the shaped learner's greedy action in 87.6% of states, against 63.8% for the invariance assumption, on 50 fresh MDPs. They also rank policy suboptimality with Spearman 0.71. Both pre-registered verdicts are **supported**. For an MLP critic in a harder gridworld, a neural version of the criterion ranks potentials by the suboptimality they cause (Spearman 0.53). It does not beat the invariance assumption state by state (76.1% against 75.6%), because a quarter of the network's greedy actions depend on its initialisation (pre-registered verdict: inconclusive). A second test removed both stated causes: the target was a 5-network ensemble, and the predictor estimated Π inside the bootstrapped loop. The predictor ranked potentials at 0.65 but still matched invariance state by state (84.5% against 85.1%) and predicted only a fifth of the harm (verdict: killed). The per-state criterion is therefore a linear result. For neural critics the claim is a ranking of potentials.
 
 ## 1 Introduction
 
@@ -109,6 +109,28 @@ Means over 12 seeds; the unshaped suboptimality is 0.021. Shaping changes the ne
 - **The noise ceiling.** A second learner with the same potential and another initialisation agrees with the first in only 75.2% of states. Per-state greedy actions of a single network are as much a property of its initialisation as of Φ, and the invariance baseline, which shares the initialisation, inherits that for free.
 - **Magnitude.** The criterion ranks potentials but underestimates the harm, by a median factor of 2.5. The gap is largest for iid noise. The supervised network nearly interpolates V* + noise on 130 states, so e₀ is small, while the bootstrapped learner leaves the noise unfit. Regression on a fixed target is a weaker Π than the network inside fitted Q-iteration.
 
+### 3.6 Neural criterion against an ensemble, with an in-loop Π (pre-registered follow-up)
+
+Section 3.5 left two explanations for its failure. A single network's greedy actions are noisy across initialisations. And regression on a fixed target is a weaker Π than the network inside FQI. This test removes both. It uses 6 fresh gridworlds from the same generator, the same ten potentials and the same learner.
+- **Target.** The greedy action of the mean Q of a 5-network shaped-FQI ensemble.
+- **Predictor.** A 5-network fitted Q-evaluation of π* on the shaped reward, with the same network, schedule and budget as the learner. Its error relative to Q* is the neural (I − γΠP_{π*})⁻¹(I − Π)(Φ − Q*), with Π the network as trained inside the bootstrapped loop. It never sees the learner's output.
+
+| Φ | actions changed vs. unshaped | agreement: criterion | agreement: invariance | agreement: replicate ensemble | suboptimality | predicted |
+|---|---|---|---|---|---|---|
+| V* | 0.08 | 0.90 | 0.92 | 0.92 | 0.007 | 0.001 |
+| distance | 0.08 | 0.90 | 0.92 | 0.90 | 0.005 | 0.003 |
+| smooth | 0.10 | 0.91 | 0.90 | 0.91 | 0.004 | 0.002 |
+| V* + 0.5 iid | 0.15 | 0.84 | 0.85 | 0.85 | 0.021 | 0.004 |
+| V* + 1 iid | 0.22 | 0.77 | 0.78 | 0.74 | 0.048 | 0.013 |
+| V* + 0.5 checkerboard | 0.14 | 0.85 | 0.86 | 0.80 | 0.024 | 0.007 |
+| checkerboard | 0.36 | 0.64 | 0.64 | 0.63 | 0.167 | 0.024 |
+
+Means over 6 seeds; the unshaped suboptimality is 0.026.
+- **K9 failed.** On shaped runs, the criterion agrees with the ensemble's greedy action in 84.5% of states, against 85.1% for invariance (threshold: +3 points).
+- **The ceiling is still binding.** Two disjoint ensembles agree in 83.1% of states, against 76.6% for single networks. But shaping changes the ensemble's action in only 14.9% of states, fewer than the 16.9% on which two ensembles disagree. Invariance scores the same against the other ensemble's unshaped run (85.2%), so its score does not come from a shared initialisation.
+- **K10 failed on magnitude; ranking passed.** The median within-seed Spearman between predicted and actual suboptimality is 0.65 (threshold 0.6). But the predicted mean suboptimality is 0.19 of the actual (required: 0.5–2), no better than the supervised predictor of §3.5 recomputed the same way (0.18).
+- **Why the magnitude fails.** The missing harm comes from the max operator. The unshaped ensemble is already off π* in 11% of states. An evaluation of π*, which is the identity linearised around π*, cannot reproduce that.
+- **Ranking.** Pooled, the criterion ranks suboptimality at 0.68 and the fraction of states off π* at 0.70. Its error norm ranks the learner's value error at 0.82 (exploratory).
 
 ## 4 Discussion
 
@@ -116,7 +138,7 @@ Means over 12 seeds; the unshaped suboptimality is 0.021. Shaping changes the ne
 
 **What the law does not give.** The greedy policy depends on the action differences of the error. Norms of the residual do not predict whether shaping improves the policy, and the "ideal" potential V* worsened the greedy policy in about half of the control problems while improving the value in all of them. A flip criterion compares the error's action differences with the true action gaps. §3.4 computes it from the identity, and it predicts the shaped policy well above the invariance baseline.
 
-**Limits.** Linear and small-MLP settings. The pilot's deep environment was easy (unshaped error 0.006). In the harder one (§3.5), the neural criterion ranks potentials but does not predict individual actions better than invariance, and it underestimates the harm of noisy potentials. The per-state criterion is established only for linear function approximation.
+**Limits.** Linear and small-MLP settings. The pilot's deep environment was easy (unshaped error 0.006). In the harder one (§3.5–3.6), the neural criterion ranks potentials but does not predict individual actions better than invariance. This holds even against an ensemble target with Π measured inside the bootstrapped loop. It also underestimates harm about fivefold, because linearising around π* misses the error that the max operator adds. The per-state criterion is established only for linear function approximation.
 
 ## References
 

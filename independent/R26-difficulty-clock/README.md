@@ -28,6 +28,12 @@ The clock is a private-parameter, SGD law. See the notes for the revised odds (1
 - Iterating Adam's recursion on the expected binomial moments predicts solve times with no fitted constant: 96.7 % of cells within [0.8, 1.25].
 - Under Adam the GRPO/Dr. GRPO speed-up is 0.97–1.00 at every G, and both methods follow T ∝ 1/√(G·p₀).
 - The optimiser decides what the std division does.
+**Follow-up 3 (a mean-field clock for shared parameters): SUPPORTED on fresh seeds, for SGD and Adam.**
+- Integrating the expected dynamics of all prompts jointly, with no fitted constant, predicts:
+  - median solve times (93.3 % of cells within [0.8, 1.25]);
+  - each configuration's solved fraction (to within 0.021);
+  - which individual prompts starve (93.6 % agreement).
+- Under full sharing, the √G ratio collapses to about 2 because the shared vector is driven by mid-difficulty prompts.
 
 Prior work: Shao et al. 2024 (GRPO); Liu et al. 2025 (Dr. GRPO, 2503.20783); Yu et al. 2025 (DAPO dynamic sampling); Ge et al. 2026 (2601.23135); Bay & Yearick 2026 (2607.00152, finite-G gradient); 2609.40115 (difficulty labels and starvation); Mei et al. 2020 (softmax PG rates). Lab: T2 (fixation of rare modes vs G, a different question: fate, not time); R13 (mismatch coefficient and PG speed).
 
@@ -111,5 +117,35 @@ Script: `code/followup_adam.py`.
 **Kill tests.**
 - **K13.** At least 80 % of (configuration, normaliser, bin) cells have median T/T_pred in [0.8, 1.25].
 - **K14.** (a) The hardest-bin Dr. GRPO/GRPO speed-up is in [0.8, 1.25] in every configuration. (b) At lr = 10⁻², β₂ = 0.999, the hardest-bin log-log slope of median T in G is within 0.1 of the predicted slope, for both normalisers.
+
+SUPPORTED if both pass, INCONCLUSIVE if one, KILLED if neither.
+
+## Follow-up 3: a mean-field clock for shared parameters (pre-registered 7 Dec 2026, before running)
+
+Follow-ups 1 and 2 leave shared parameters without a law. The single-prompt clocks fail there because hard prompts are carried along by the shared vector, and about a third are never solved.
+
+**Law (no fitted constant).** Replace every stochastic quantity in the follow-up-1 model by its expectation over prompt and answer sampling, and integrate the deterministic dynamics of all M prompts jointly.
+- **SGD:** θ_x += η_p E[Δ_x]/M and θ_s += η_s (1/M) Σ_y E[Δ_y] f(y).
+- **Adam:**
+  - private parameters follow follow-up 2's expected-moment recursion, with sampled steps = t·B/M;
+  - the shared parameters follow Adam's recursion on E[g], with E[g²] = E[g]² + Var[g] from batch sampling.
+- **Prediction:** T_x is the first check (every 50 updates) at which c_x + θ_x + θ_s·f(x) ≥ 0. A prompt is predicted unsolved if this never happens by T_MAX.
+
+**Disclosed probe.** Seed 999, G = 16, λ ∈ {0.3, 1}, SGD and Adam (`logs/mf_probe_*.log`).
+- Per-bin median T/T_pred was 0.86–1.04.
+- Solved fractions matched to within 0.01–0.04 per configuration.
+- The hardest-bin GRPO/Dr. GRPO speed-up was poorly predicted under SGD (2.0 measured against 2.8–3.4 predicted). It is therefore reported, not tested.
+
+The probe informed the choice of tests. I set the per-prompt agreement threshold below without having computed that statistic on the probe.
+
+**Design.** Fresh seeds 300–302, M = 512, both normalisers.
+- Optimisers: SGD and Adam (lr = 10⁻²).
+- (G, λ) ∈ {(4, 0.1), (4, 1), (64, 0.1), (64, 1), (16, 0.3)}.
+
+Script: `code/followup_meanfield.py`.
+
+**Kill tests.**
+- **K15.** At least 80 % of (configuration, normaliser, bin) cells have median T/T_pred in [0.8, 1.25], counting prompts solved in both the simulation and the prediction; a cell where fewer than half are solved counts as a miss.
+- **K16.** At least 80 % of configurations have |solved fraction − predicted| ≤ 0.05, and the per-prompt solved/unsolved status agrees in at least 80 % of prompts.
 
 SUPPORTED if both pass, INCONCLUSIVE if one, KILLED if neither.

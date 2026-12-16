@@ -1,0 +1,1232 @@
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+== set_plays
+{
+ "all": {
+  "none": {
+   "mean": 1.1239812461659802,
+   "se": 0.003978737544024016,
+   "n": 91288
+  },
+  "opp": {
+   "mean": 0.8758099352051836,
+   "se": 0.03485701578298059,
+   "n": 926
+  },
+  "own": {
+   "mean": 1.0664152181042965,
+   "se": 0.015020349553571545,
+   "n": 6098
+  },
+  "tov_rate": {
+   "none": 0.14340329506616423,
+   "opp": 0.2505399568034557,
+   "own": 0.16661200393571662
+  },
+  "ft_trip_rate": {
+   "none": 0.10511786872316187,
+   "opp": 0.2732181425485961,
+   "own": 0.11265988848802887
+  },
+  "early_share": {
+   "none": 0.07559591622119008,
+   "opp": 0.2580993520518359,
+   "own": 0.05608396195473926
+  }
+ },
+ "even": {
+  "none": {
+   "mean": 1.1239026581193092,
+   "se": 0.005429893912847912,
+   "n": 48982
+  },
+  "opp": {
+   "mean": 0.8264642082429501,
+   "se": 0.048949982684057966,
+   "n": 461
+  },
+  "own": {
+   "mean": 1.0643096616885097,
+   "se": 0.020429244806489156,
+   "n": 3281
+  },
+  "tov_rate": {
+   "none": 0.14293005593891633,
+   "opp": 0.25379609544468545,
+   "own": 0.16976531545260592
+  },
+  "ft_trip_rate": {
+   "none": 0.10563063982687518,
+   "opp": 0.25813449023861174,
+   "own": 0.1164279183175861
+  },
+  "early_share": {
+   "none": 0.07602792862684252,
+   "opp": 0.27331887201735355,
+   "own": 0.057299603779335566
+  }
+ },
+ "odd": {
+  "none": {
+   "mean": 1.1240722356166974,
+   "se": 0.005846839809669345,
+   "n": 42306
+  },
+  "opp": {
+   "mean": 0.9247311827956989,
+   "se": 0.04957950694853259,
+   "n": 465
+  },
+  "own": {
+   "mean": 1.068867589634363,
+   "se": 0.022163348531481688,
+   "n": 2817
+  },
+  "tov_rate": {
+   "none": 0.1439512125939583,
+   "opp": 0.24731182795698925,
+   "own": 0.16293929712460065
+  },
+  "ft_trip_rate": {
+   "none": 0.10452418096723869,
+   "opp": 0.28817204301075267,
+   "own": 0.10827121050763223
+  },
+  "early_share": {
+   "none": 0.07509573110197135,
+   "opp": 0.24301075268817204,
+   "own": 0.054668086616968405
+  }
+ },
+ "quarter_start": {
+  "Q1": {
+   "mean": 0.9583687340696686,
+   "se": 0.034263320937488635,
+   "n": 1177
+  },
+  "Q2": {
+   "mean": 1.0721903199343725,
+   "se": 0.03327199269549063,
+   "n": 1219
+  },
+  "Q3": {
+   "mean": 1.008849557522124,
+   "se": 0.03507933834912656,
+   "n": 1130
+  },
+  "Q4": {
+   "mean": 1.04,
+   "se": 0.03601426715934104,
+   "n": 1025
+  }
+ },
+ "quarter_start_tov_rate": 0.171614301191766,
+ "quarter_start_first_shot_zone": {
+  "other": 0.498,
+  "three": 0.306,
+  "rim": 0.197
+ },
+ "dead_ball_baseline": {
+  "mean": 1.1239812461659802,
+  "se": 0.003978737544024016,
+  "n": 91288
+ },
+ "quarter_start_by_half": {
+  "even": {
+   "mean": 1.0200081665986116,
+   "se": 0.023610457200578194,
+   "n": 2449
+  },
+  "odd": {
+   "mean": 1.0195052331113226,
+   "se": 0.025475568566029724,
+   "n": 2102
+  }
+ },
+ "team_after_own_timeout": {
+  "OKC": {
+   "mean": 0.962,
+   "count": 186,
+   "vs_own_flow": -0.235
+  },
+  "MEM": {
+   "mean": 0.937,
+   "count": 191,
+   "vs_own_flow": -0.23
+  },
+  "MIN": {
+   "mean": 1.04,
+   "count": 198,
+   "vs_own_flow": -0.127
+  },
+  "DEN": {
+   "mean": 1.065,
+   "count": 248,
+   "vs_own_flow": -0.117
+  },
+  "IND": {
+   "mean": 1.038,
+   "count": 286,
+   "vs_own_flow": -0.111
+  },
+  "ATL": {
+   "mean": 1.039,
+   "count": 205,
+   "vs_own_flow": -0.11
+  },
+  "CLE": {
+   "mean": 1.12,
+   "count": 183,
+   "vs_own_flow": -0.103
+  },
+  "MIL": {
+   "mean": 1.052,
+   "count": 194,
+   "vs_own_flow": -0.095
+  },
+  "CHA": {
+   "mean": 0.919,
+   "count": 209,
+   "vs_own_flow": -0.095
+  },
+  "UTA": {
+   "mean": 0.951,
+   "count": 162,
+   "vs_own_flow": -0.091
+  },
+  "BOS": {
+   "mean": 1.131,
+   "count": 160,
+   "vs_own_flow": -0.086
+  },
+  "DAL": {
+   "mean": 1.047,
+   "count": 170,
+   "vs_own_flow": -0.083
+  },
+  "WAS": {
+   "mean": 0.944,
+   "count": 234,
+   "vs_own_flow": -0.074
+  },
+  "DET": {
+   "mean": 1.057,
+   "count": 194,
+   "vs_own_flow": -0.071
+  },
+  "CHI": {
+   "mean": 1.039,
+   "count": 204,
+   "vs_own_flow": -0.061
+  },
+  "POR": {
+   "mean": 1.06,
+   "count": 201,
+   "vs_own_flow": -0.042
+  },
+  "SAC": {
+   "mean": 1.097,
+   "count": 207,
+   "vs_own_flow": -0.034
+  },
+  "BKN": {
+   "mean": 1.06,
+   "count": 216,
+   "vs_own_flow": -0.03
+  },
+  "SAS": {
+   "mean": 1.059,
+   "count": 236,
+   "vs_own_flow": -0.028
+  },
+  "TOR": {
+   "mean": 1.044,
+   "count": 229,
+   "vs_own_flow": -0.022
+  },
+  "NOP": {
+   "mean": 1.047,
+   "count": 213,
+   "vs_own_flow": -0.018
+  },
+  "ORL": {
+   "mean": 1.061,
+   "count": 164,
+   "vs_own_flow": -0.015
+  },
+  "NYK": {
+   "mean": 1.153,
+   "count": 190,
+   "vs_own_flow": -0.014
+  },
+  "HOU": {
+   "mean": 1.133,
+   "count": 165,
+   "vs_own_flow": 0.008
+  },
+  "LAC": {
+   "mean": 1.126,
+   "count": 190,
+   "vs_own_flow": 0.011
+  },
+  "MIA": {
+   "mean": 1.144,
+   "count": 243,
+   "vs_own_flow": 0.016
+  },
+  "PHX": {
+   "mean": 1.163,
+   "count": 203,
+   "vs_own_flow": 0.018
+  },
+  "LAL": {
+   "mean": 1.197,
+   "count": 188,
+   "vs_own_flow": 0.033
+  },
+  "GSW": {
+   "mean": 1.171,
+   "count": 217,
+   "vs_own_flow": 0.047
+  },
+  "PHI": {
+   "mean": 1.156,
+   "count": 212,
+   "vs_own_flow": 0.057
+  }
+ }
+}
+== discipline
+{
+ "per_team_game": {
+  "technical_fts_conceded": 0.4445996275605214,
+  "technical_ft_pct": 0.8230366492146597,
+  "fouls_on_three_point_shooters": 0.3249534450651769,
+  "shot_clock_violations": 0.7378957169459963,
+  "backcourt_8s_5s_inbound": 0.15921787709497207,
+  "defensive_three_seconds": 0.1233705772811918,
+  "flagrants": 0.06284916201117319
+ },
+ "three_shot_foul_points_per_trip": 2.552581261950287,
+ "three_shot_foul_cost_vs_a_three": 1.4525812619502867,
+ "average_possession": 1.1499226184596134,
+ "points_given_away_per_team_game": {
+  "mean": 1.9466492581997092,
+  "se": 0.03404101741513105,
+  "n": 2148
+ },
+ "team_points_given_away_per_game": {
+  "OKC": {
+   "cost": 1.46,
+   "technical_fts": 0.26,
+   "three_shot_fouls": 0.24,
+   "shot_clock": 0.6,
+   "backcourt": 0.11,
+   "def3": 0.12
+  },
+  "BOS": {
+   "cost": 1.52,
+   "technical_fts": 0.45,
+   "three_shot_fouls": 0.29,
+   "shot_clock": 0.43,
+   "backcourt": 0.16,
+   "def3": 0.09
+  },
+  "SAS": {
+   "cost": 1.58,
+   "technical_fts": 0.34,
+   "three_shot_fouls": 0.22,
+   "shot_clock": 0.63,
+   "backcourt": 0.15,
+   "def3": 0.12
+  },
+  "NOP": {
+   "cost": 1.69,
+   "technical_fts": 0.39,
+   "three_shot_fouls": 0.26,
+   "shot_clock": 0.68,
+   "backcourt": 0.15,
+   "def3": 0.08
+  },
+  "SAC": {
+   "cost": 1.71,
+   "technical_fts": 0.41,
+   "three_shot_fouls": 0.35,
+   "shot_clock": 0.62,
+   "backcourt": 0.06,
+   "def3": 0.13
+  },
+  "TOR": {
+   "cost": 1.73,
+   "technical_fts": 0.36,
+   "three_shot_fouls": 0.34,
+   "shot_clock": 0.59,
+   "backcourt": 0.18,
+   "def3": 0.1
+  },
+  "DEN": {
+   "cost": 1.76,
+   "technical_fts": 0.29,
+   "three_shot_fouls": 0.39,
+   "shot_clock": 0.72,
+   "backcourt": 0.09,
+   "def3": 0.04
+  },
+  "CHI": {
+   "cost": 1.81,
+   "technical_fts": 0.27,
+   "three_shot_fouls": 0.33,
+   "shot_clock": 0.66,
+   "backcourt": 0.29,
+   "def3": 0.04
+  },
+  "CHA": {
+   "cost": 1.83,
+   "technical_fts": 0.44,
+   "three_shot_fouls": 0.34,
+   "shot_clock": 0.6,
+   "backcourt": 0.13,
+   "def3": 0.19
+  },
+  "DAL": {
+   "cost": 1.84,
+   "technical_fts": 0.45,
+   "three_shot_fouls": 0.28,
+   "shot_clock": 0.75,
+   "backcourt": 0.09,
+   "def3": 0.15
+  },
+  "MIN": {
+   "cost": 1.84,
+   "technical_fts": 0.49,
+   "three_shot_fouls": 0.28,
+   "shot_clock": 0.65,
+   "backcourt": 0.19,
+   "def3": 0.11
+  },
+  "PHX": {
+   "cost": 1.88,
+   "technical_fts": 0.43,
+   "three_shot_fouls": 0.24,
+   "shot_clock": 0.78,
+   "backcourt": 0.15,
+   "def3": 0.15
+  },
+  "MIA": {
+   "cost": 1.9,
+   "technical_fts": 0.24,
+   "three_shot_fouls": 0.24,
+   "shot_clock": 0.89,
+   "backcourt": 0.24,
+   "def3": 0.06
+  },
+  "UTA": {
+   "cost": 1.9,
+   "technical_fts": 0.38,
+   "three_shot_fouls": 0.36,
+   "shot_clock": 0.64,
+   "backcourt": 0.25,
+   "def3": 0.09
+  },
+  "MIL": {
+   "cost": 1.92,
+   "technical_fts": 0.45,
+   "three_shot_fouls": 0.43,
+   "shot_clock": 0.59,
+   "backcourt": 0.07,
+   "def3": 0.23
+  },
+  "NYK": {
+   "cost": 1.94,
+   "technical_fts": 0.37,
+   "three_shot_fouls": 0.24,
+   "shot_clock": 0.94,
+   "backcourt": 0.11,
+   "def3": 0.11
+  },
+  "MEM": {
+   "cost": 1.94,
+   "technical_fts": 0.5,
+   "three_shot_fouls": 0.38,
+   "shot_clock": 0.6,
+   "backcourt": 0.18,
+   "def3": 0.14
+  },
+  "WAS": {
+   "cost": 1.95,
+   "technical_fts": 0.44,
+   "three_shot_fouls": 0.37,
+   "shot_clock": 0.61,
+   "backcourt": 0.2,
+   "def3": 0.16
+  },
+  "GSW": {
+   "cost": 1.97,
+   "technical_fts": 0.49,
+   "three_shot_fouls": 0.31,
+   "shot_clock": 0.78,
+   "backcourt": 0.11,
+   "def3": 0.15
+  },
+  "CLE": {
+   "cost": 1.97,
+   "technical_fts": 0.55,
+   "three_shot_fouls": 0.3,
+   "shot_clock": 0.67,
+   "backcourt": 0.17,
+   "def3": 0.17
+  },
+  "POR": {
+   "cost": 2.02,
+   "technical_fts": 0.28,
+   "three_shot_fouls": 0.39,
+   "shot_clock": 0.82,
+   "backcourt": 0.14,
+   "def3": 0.16
+  },
+  "ATL": {
+   "cost": 2.03,
+   "technical_fts": 0.59,
+   "three_shot_fouls": 0.29,
+   "shot_clock": 0.73,
+   "backcourt": 0.16,
+   "def3": 0.15
+  },
+  "HOU": {
+   "cost": 2.06,
+   "technical_fts": 0.66,
+   "three_shot_fouls": 0.32,
+   "shot_clock": 0.75,
+   "backcourt": 0.15,
+   "def3": 0.06
+  },
+  "IND": {
+   "cost": 2.09,
+   "technical_fts": 0.4,
+   "three_shot_fouls": 0.3,
+   "shot_clock": 0.93,
+   "backcourt": 0.19,
+   "def3": 0.07
+  },
+  "LAL": {
+   "cost": 2.09,
+   "technical_fts": 0.48,
+   "three_shot_fouls": 0.37,
+   "shot_clock": 0.79,
+   "backcourt": 0.16,
+   "def3": 0.1
+  },
+  "PHI": {
+   "cost": 2.13,
+   "technical_fts": 0.44,
+   "three_shot_fouls": 0.35,
+   "shot_clock": 0.73,
+   "backcourt": 0.31,
+   "def3": 0.11
+  },
+  "LAC": {
+   "cost": 2.16,
+   "technical_fts": 0.24,
+   "three_shot_fouls": 0.38,
+   "shot_clock": 0.98,
+   "backcourt": 0.17,
+   "def3": 0.12
+  },
+  "DET": {
+   "cost": 2.22,
+   "technical_fts": 0.88,
+   "three_shot_fouls": 0.29,
+   "shot_clock": 0.73,
+   "backcourt": 0.12,
+   "def3": 0.18
+  },
+  "ORL": {
+   "cost": 2.6,
+   "technical_fts": 0.64,
+   "three_shot_fouls": 0.43,
+   "shot_clock": 1.06,
+   "backcourt": 0.17,
+   "def3": 0.09
+  },
+  "BKN": {
+   "cost": 2.91,
+   "technical_fts": 0.71,
+   "three_shot_fouls": 0.42,
+   "shot_clock": 1.2,
+   "backcourt": 0.14,
+   "def3": 0.25
+  }
+ },
+ "within_team": {
+  "all": {
+   "net_rating_per_point_given_away": 0.396,
+   "se": 0.205
+  },
+  "even": {
+   "net_rating_per_point_given_away": 0.522,
+   "se": 0.277
+  },
+  "odd": {
+   "net_rating_per_point_given_away": 0.316,
+   "se": 0.303
+  }
+ }
+}
+== foul_trouble
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+{
+ "starters_with_2_fouls_in_q1": 810,
+ "per_game": 0.7541899441340782,
+ "share_sat_within_90s": 0.6975308641975309,
+ "fouled_out": {
+  "all": {
+   "sat": {
+    "mean": 0.04247787610619469,
+    "se": 0.008492122564586133,
+    "n": 565
+   },
+   "stayed": {
+    "mean": 0.02040816326530612,
+    "se": 0.00905168903209681,
+    "n": 245
+   },
+   "gap": 0.02206971284088857,
+   "noise": 0.0124116566172987
+  },
+  "even": {
+   "sat": {
+    "mean": 0.05647840531561462,
+    "se": 0.013327739874489819,
+    "n": 301
+   },
+   "stayed": {
+    "mean": 0.008264462809917356,
+    "se": 0.008264462809917354,
+    "n": 121
+   },
+   "gap": 0.048213942505697265,
+   "noise": 0.015682155326949575
+  },
+  "odd": {
+   "sat": {
+    "mean": 0.026515151515151516,
+    "se": 0.009906808784176468,
+    "n": 264
+   },
+   "stayed": {
+    "mean": 0.03225806451612903,
+    "se": 0.01593112252660629,
+    "n": 124
+   },
+   "gap": -0.0057429130009775155,
+   "noise": 0.018760211225995787
+  }
+ },
+ "reached_5_fouls": {
+  "all": {
+   "sat": {
+    "mean": 0.20176991150442478,
+    "se": 0.01689867668220768,
+    "n": 565
+   },
+   "stayed": {
+    "mean": 0.17551020408163265,
+    "se": 0.024352800722970035,
+    "n": 245
+   },
+   "gap": 0.026259707422792128,
+   "noise": 0.029641595379845523
+  },
+  "even": {
+   "sat": {
+    "mean": 0.1893687707641196,
+    "se": 0.02262065718345409,
+    "n": 301
+   },
+   "stayed": {
+    "mean": 0.18181818181818182,
+    "se": 0.035208939510976506,
+    "n": 121
+   },
+   "gap": 0.0075505889459377695,
+   "noise": 0.041849295727633885
+  },
+  "odd": {
+   "sat": {
+    "mean": 0.2159090909090909,
+    "se": 0.025371187767119847,
+    "n": 264
+   },
+   "stayed": {
+    "mean": 0.1693548387096774,
+    "se": 0.03381847492814876,
+    "n": 124
+   },
+   "gap": 0.046554252199413504,
+   "noise": 0.042277493009641405
+  }
+ },
+ "minutes_played": {
+  "all": {
+   "sat": {
+    "mean": 27.78410029498525,
+    "se": 0.3129899087417006,
+    "n": 565
+   },
+   "stayed": {
+    "mean": 29.362789115646258,
+    "se": 0.4435506023113771,
+    "n": 245
+   },
+   "gap": -1.5786888206610072,
+   "noise": 0.542862615939727
+  },
+  "even": {
+   "sat": {
+    "mean": 27.846179401993357,
+    "se": 0.42260929871882363,
+    "n": 301
+   },
+   "stayed": {
+    "mean": 29.362396694214876,
+    "se": 0.5910303724580938,
+    "n": 121
+   },
+   "gap": -1.5162172922215191,
+   "noise": 0.726577952136981
+  },
+  "odd": {
+   "sat": {
+    "mean": 27.71332070707071,
+    "se": 0.4661433124410515,
+    "n": 264
+   },
+   "stayed": {
+    "mean": 29.363172043010753,
+    "se": 0.6622360276409595,
+    "n": 124
+   },
+   "gap": -1.649851335940042,
+   "noise": 0.8098432836291188
+  }
+ },
+ "final_fouls": {
+  "all": {
+   "sat": {
+    "mean": 3.534513274336283,
+    "se": 0.04648496169393733,
+    "n": 565
+   },
+   "stayed": {
+    "mean": 3.453061224489796,
+    "se": 0.06629190747758182,
+    "n": 245
+   },
+   "gap": 0.08145204984648702,
+   "noise": 0.08096584873082656
+  },
+  "even": {
+   "sat": {
+    "mean": 3.521594684385382,
+    "se": 0.06445182724252492,
+    "n": 301
+   },
+   "stayed": {
+    "mean": 3.4710743801652892,
+    "se": 0.09096542206656237,
+    "n": 121
+   },
+   "gap": 0.05052030422009279,
+   "noise": 0.11148428609740527
+  },
+  "odd": {
+   "sat": {
+    "mean": 3.5492424242424243,
+    "se": 0.06718028417574683,
+    "n": 264
+   },
+   "stayed": {
+    "mean": 3.435483870967742,
+    "se": 0.0966539159888839,
+    "n": 124
+   },
+   "gap": 0.11375855327468232,
+   "noise": 0.11770798638121513
+  }
+ },
+ "all_starters_foul_out_rate": 0.013209302325581396,
+ "all_starters_minutes": {
+  "mean": 30.543162790697675,
+  "se": 0.06594379502354451,
+  "n": 10750
+ }
+}
+== bench_windows
+{
+ "ppp_by_window": {
+  "Q1 first 6 min": {
+   "mean": 1.131239994178431,
+   "se": 0.007231067480315425,
+   "n": 27484
+  },
+  "Q2 first 3 min": {
+   "mean": 1.1017252968855031,
+   "se": 0.010346100901028582,
+   "n": 13389
+  },
+  "Q3 first 6 min": {
+   "mean": 1.1722244981564933,
+   "se": 0.007695593796123711,
+   "n": 24410
+  },
+  "Q4 first 3 min": {
+   "mean": 1.1422779211205307,
+   "se": 0.011480494684189105,
+   "n": 10852
+  },
+  "other": {
+   "mean": 1.157110443890955,
+   "se": 0.003471583721846166,
+   "n": 117236
+  }
+ },
+ "sd_of_team_net_by_window": {
+  "Q1 first 6 min": 6.25,
+  "Q2 first 3 min": 4.48,
+  "Q3 first 6 min": 6.58,
+  "Q4 first 3 min": 4.48,
+  "other": 13.92
+ },
+ "team_net_per_game": {
+  "Q2 first 3 min": {
+   "CHA": -1.04,
+   "DEN": -1.0,
+   "SAC": -0.77,
+   "CHI": -0.73,
+   "POR": -0.59,
+   "MIA": -0.41,
+   "ATL": -0.39,
+   "ORL": -0.37,
+   "LAC": -0.31,
+   "WAS": -0.24,
+   "MIN": -0.19,
+   "IND": -0.11,
+   "PHX": -0.11,
+   "PHI": -0.07,
+   "BOS": 0.14,
+   "UTA": 0.15,
+   "LAL": 0.16,
+   "BKN": 0.16,
+   "SAS": 0.19,
+   "MEM": 0.21,
+   "DAL": 0.25,
+   "NOP": 0.28,
+   "OKC": 0.31,
+   "HOU": 0.34,
+   "MIL": 0.36,
+   "DET": 0.36,
+   "TOR": 0.51,
+   "CLE": 0.64,
+   "GSW": 0.84,
+   "NYK": 1.71
+  },
+  "Q2 first 3 min spread": {
+   "best": 1.71,
+   "worst": -1.04,
+   "sd_across_teams": 0.5667081796829302
+  },
+  "Q4 first 3 min": {
+   "PHI": -1.97,
+   "CHI": -0.94,
+   "MIA": -0.83,
+   "DET": -0.83,
+   "BOS": -0.68,
+   "WAS": -0.61,
+   "UTA": -0.58,
+   "POR": -0.55,
+   "NYK": -0.5,
+   "SAS": -0.47,
+   "CHA": -0.42,
+   "SAC": -0.36,
+   "DEN": -0.33,
+   "NOP": -0.24,
+   "GSW": -0.2,
+   "MIL": -0.13,
+   "TOR": 0.07,
+   "OKC": 0.16,
+   "LAL": 0.18,
+   "IND": 0.28,
+   "ATL": 0.32,
+   "PHX": 0.5,
+   "LAC": 0.52,
+   "BKN": 0.58,
+   "MEM": 0.64,
+   "HOU": 0.9,
+   "MIN": 1.68,
+   "CLE": 1.69,
+   "DAL": 1.73,
+   "ORL": 1.74
+  },
+  "Q4 first 3 min spread": {
+   "best": 1.74,
+   "worst": -1.97,
+   "sd_across_teams": 0.8822844564362253
+  },
+  "Q1 first 6 min": {
+   "NOP": -2.04,
+   "WAS": -1.36,
+   "POR": -1.35,
+   "CHI": -1.24,
+   "BKN": -1.16,
+   "PHI": -1.16,
+   "PHX": -0.99,
+   "UTA": -0.97,
+   "GSW": -0.82,
+   "CHA": -0.69,
+   "MIA": -0.29,
+   "SAC": -0.28,
+   "SAS": 0.0,
+   "ATL": 0.03,
+   "DET": 0.03,
+   "MIL": 0.07,
+   "TOR": 0.16,
+   "HOU": 0.19,
+   "MIN": 0.21,
+   "NYK": 0.35,
+   "MEM": 0.38,
+   "ORL": 0.56,
+   "IND": 0.59,
+   "DEN": 0.95,
+   "BOS": 0.96,
+   "DAL": 1.05,
+   "LAC": 1.62,
+   "CLE": 1.67,
+   "LAL": 1.74,
+   "OKC": 2.04
+  },
+  "Q1 first 6 min spread": {
+   "best": 2.04,
+   "worst": -2.04,
+   "sd_across_teams": 1.0481941230231306
+  }
+ },
+ "share_of_season_margin_from_bench_windows": {
+  "ATL": 0.11,
+  "BKN": -0.1,
+  "BOS": -0.06,
+  "CHA": 0.14,
+  "CHI": 2.06,
+  "CLE": 0.2,
+  "DAL": -2.22,
+  "DEN": -0.3,
+  "DET": -1.03,
+  "GSW": 0.27,
+  "HOU": 0.37,
+  "IND": 0.09,
+  "LAC": 0.03,
+  "LAL": 0.16,
+  "MEM": 0.17,
+  "MIA": -5.92,
+  "MIL": 0.11,
+  "MIN": 0.28,
+  "NOP": -0.01,
+  "NYK": 0.31,
+  "OKC": 0.03,
+  "ORL": 5.33,
+  "PHI": 0.32,
+  "PHX": -0.11,
+  "POR": 0.4,
+  "SAC": -0.71,
+  "SAS": 0.11,
+  "TOR": -0.14,
+  "UTA": 0.03,
+  "WAS": 0.06
+ }
+}
+== hot_hand
+{
+ "threes_with_two_prior": 47154,
+ "all": {
+  "mixed": {
+   "fg_pct": 0.3659818651714924,
+   "vs_own_rate": 0.0011304440164762572,
+   "se": 0.003165506008660647,
+   "n": 22829
+  },
+  "two_makes": {
+   "fg_pct": 0.34993503681247295,
+   "vs_own_rate": -0.022694269761542436,
+   "se": 0.005692097034457892,
+   "n": 6927
+  },
+  "two_misses": {
+   "fg_pct": 0.3659616047821589,
+   "vs_own_rate": 0.0075523795945550065,
+   "se": 0.003626315635149027,
+   "n": 17398
+  }
+ },
+ "even": {
+  "mixed": {
+   "fg_pct": 0.36574793489817614,
+   "vs_own_rate": 0.0010785309101136319,
+   "se": 0.004330954322243758,
+   "n": 12227
+  },
+  "two_makes": {
+   "fg_pct": 0.34375835338144883,
+   "vs_own_rate": -0.02793487463190497,
+   "se": 0.007713351639737595,
+   "n": 3741
+  },
+  "two_misses": {
+   "fg_pct": 0.3706467661691542,
+   "vs_own_rate": 0.011547437709362847,
+   "se": 0.004990542893950535,
+   "n": 9246
+  }
+ },
+ "odd": {
+  "mixed": {
+   "fg_pct": 0.36625165063195625,
+   "vs_own_rate": 0.0011903139986961981,
+   "se": 0.004638409574116224,
+   "n": 10602
+  },
+  "two_makes": {
+   "fg_pct": 0.357187696170747,
+   "vs_own_rate": -0.016540753496625215,
+   "se": 0.008433856755382916,
+   "n": 3186
+  },
+  "two_misses": {
+   "fg_pct": 0.3606476938174681,
+   "vs_own_rate": 0.003021183896626486,
+   "se": 0.005277925732254382,
+   "n": 8152
+  }
+ },
+ "distance_by_state": {
+  "mixed": 22.58,
+  "two_makes": 22.96,
+  "two_misses": 22.19
+ }
+}
+== ft_icing
+{
+ "first_free_throws": 24926,
+ "iced_share": 0.0334189200032095,
+ "made_vs_own_rate": {
+  "all": {
+   "after_timeout": {
+    "mean": -0.0016389838259092797,
+    "se": 0.014275615654478511,
+    "n": 833
+   },
+   "normal": {
+    "mean": 5.666681305700865e-05,
+    "se": 0.0026826597436300412,
+    "n": 24093
+   },
+   "gap": -0.0016956506389662882,
+   "noise": 0.014525490202209532
+  },
+  "even": {
+   "after_timeout": {
+    "mean": -0.01601682733731786,
+    "se": 0.019756287935649066,
+    "n": 451
+   },
+   "normal": {
+    "mean": 0.0007885606739331007,
+    "se": 0.0036563515869096823,
+    "n": 12894
+   },
+   "gap": -0.01680538801125096,
+   "noise": 0.020091784886449728
+  },
+  "odd": {
+   "after_timeout": {
+    "mean": 0.015335904717664708,
+    "se": 0.020610169514726585,
+    "n": 382
+   },
+   "normal": {
+    "mean": -0.000786001232494946,
+    "se": 0.003948128350757574,
+    "n": 11199
+   },
+   "gap": 0.016121905950159655,
+   "noise": 0.020984918510678588
+  }
+ },
+ "raw_pct": {
+  "after_timeout": {
+   "mean": 0.758703481392557,
+   "se": 0.01483371406543909,
+   "n": 833
+  },
+  "normal": {
+   "mean": 0.75640227451957,
+   "se": 0.002765518705113806,
+   "n": 24093
+  },
+  "gap": 0.0023012068729870716,
+  "noise": 0.015089306368535957
+ },
+ "late_game_only": {
+  "after_timeout": {
+   "mean": -0.04752254792645818,
+   "se": 0.043677693473151466,
+   "n": 96
+  },
+  "normal": {
+   "mean": 0.001123276169448538,
+   "se": 0.0089859388996882,
+   "n": 2036
+  },
+  "gap": -0.04864582409590672,
+  "noise": 0.04459246578788291
+ }
+}
+== timeouts_left
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/more.py:260: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  to = pbp[(pbp["action_type"] == "Timeout") & pbp["description"].str.contains(r"\((Full|Reg\.)\s*\d", na=False)].copy()
+{
+ "team_games_close": 552,
+ "timeouts_left_after_last_call_close_games": {
+  "mean": 0.7626811594202898,
+  "se": 0.04762678538785381,
+  "n": 552
+ },
+ "share_close_games_ending_with_2_plus_unused": 0.23731884057971014,
+ "close_losses_with_2_plus_unused": 0.11231884057971014,
+ "by_team_close_games": {
+  "OKC": 0.2,
+  "LAC": 0.21,
+  "NYK": 0.31,
+  "IND": 0.42,
+  "NOP": 0.5,
+  "MIN": 0.54,
+  "TOR": 0.55,
+  "DAL": 0.55,
+  "GSW": 0.55,
+  "MIA": 0.58,
+  "CHA": 0.62,
+  "POR": 0.64,
+  "PHI": 0.71,
+  "LAL": 0.74,
+  "BKN": 0.74,
+  "ATL": 0.77,
+  "CHI": 0.81,
+  "DET": 0.81,
+  "PHX": 0.83,
+  "MIL": 0.83,
+  "SAC": 0.83,
+  "DEN": 0.84,
+  "MEM": 0.95,
+  "HOU": 1.06,
+  "WAS": 1.07,
+  "UTA": 1.12,
+  "SAS": 1.19,
+  "CLE": 1.23,
+  "BOS": 1.41,
+  "ORL": 1.41
+ },
+ "note": "left = 7 minus the used-count on the team's last timeout row (the count includes challenges); a team that never called one is missing."
+}
+== clutch_clock
+{
+ "clutch_possessions": 3700,
+ "clutch_ppp": {
+  "mean": 1.135945945945946,
+  "se": 0.01901895858584298,
+  "n": 3700
+ },
+ "normal_ppp": {
+  "mean": 1.1499226184596134,
+  "se": 0.0028002292103224326,
+  "n": 182214
+ },
+ "clutch_by_seconds_to_shot": [
+  {
+   "sec_bin": "0-6",
+   "mean": 1.408,
+   "count": 346
+  },
+  {
+   "sec_bin": "6-10",
+   "mean": 1.249,
+   "count": 370
+  },
+  {
+   "sec_bin": "10-14",
+   "mean": 1.258,
+   "count": 530
+  },
+  {
+   "sec_bin": "14-18",
+   "mean": 1.2,
+   "count": 589
+  },
+  {
+   "sec_bin": "18-24",
+   "mean": 1.146,
+   "count": 766
+  }
+ ],
+ "normal_by_seconds_to_shot": [
+  {
+   "sec_bin": "0-6",
+   "mean": 1.455,
+   "count": 23248
+  },
+  {
+   "sec_bin": "6-10",
+   "mean": 1.32,
+   "count": 25429
+  },
+  {
+   "sec_bin": "10-14",
+   "mean": 1.282,
+   "count": 32283
+  },
+  {
+   "sec_bin": "14-18",
+   "mean": 1.266,
+   "count": 29857
+  },
+  {
+   "sec_bin": "18-24",
+   "mean": 1.212,
+   "count": 25554
+  }
+ ],
+ "clutch_median_seconds_to_shot": 15.0,
+ "normal_median_seconds_to_shot": 13.0,
+ "clutch_three_share": 0.3108108108108108,
+ "normal_three_share": 0.3393921433040271,
+ "clutch_tov_rate": 0.13702702702702702,
+ "normal_tov_rate": 0.14293632761478262,
+ "by_state": {
+  "leading": {
+   "ppp": 1.116152450090744,
+   "median_sec": 17.799999999999955,
+   "three_share": 0.2964307320024198,
+   "n": 1653
+  },
+  "tied": {
+   "ppp": 1.1127167630057804,
+   "median_sec": 16.30000000000001,
+   "three_share": 0.31213872832369943,
+   "n": 346
+  },
+  "trailing": {
+   "ppp": 1.1599059376837155,
+   "median_sec": 12.0,
+   "three_share": 0.32451499118165783,
+   "n": 1701
+  }
+ }
+}

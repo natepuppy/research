@@ -1,0 +1,164 @@
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/scoreboard.py:28: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/scoreboard.py:28: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/scoreboard.py:28: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/scoreboard.py:28: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/scoreboard.py:28: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/scoreboard.py:28: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn, params=params)
+loading pbp
+possessions 214128 in 1074 games
+team games 2148; poss ratio median 0.989
+
+== within-team correlations with net_rating
+                  feature     target         r  r_half_a  r_half_b    n
+                    d_ppp net_rating -0.664469 -0.665672 -0.663214 2148
+                    o_ppp net_rating  0.646445  0.658185  0.632955 2148
+                   points net_rating  0.610749  0.618732  0.601700 2148
+       o_after_make_share net_rating -0.592210 -0.597025 -0.586841 2148
+       d_after_make_share net_rating  0.578100  0.591124  0.562939 2148
+                       ts net_rating  0.566087  0.571759  0.560314 2148
+                      efg net_rating  0.554849  0.559633  0.549729 2148
+         d_ppp_after_make net_rating -0.449398 -0.422034 -0.479970 2148
+                  assists net_rating  0.430810  0.439012  0.421369 2148
+              trk_assists net_rating  0.430810  0.439012  0.421369 2148
+       uncontested_fg_pct net_rating  0.420501  0.447907  0.388844 2148
+         o_ppp_after_make net_rating  0.415900  0.411754  0.420640 2148
+         d_ppp_after_dreb net_rating -0.359121 -0.366242 -0.350946 2148
+         o_ppp_after_dreb net_rating  0.357241  0.368180  0.344643 2148
+               d_ppp_late net_rating -0.326804 -0.294774 -0.363416 2148
+               o_ppp_late net_rating  0.301513  0.278615  0.328564 2148
+         contested_fg_pct net_rating  0.299099  0.264483  0.338299 2148
+rebound_chances_defensive net_rating  0.295043  0.298330  0.291235 2148
+        o_timeouts_called net_rating -0.291819 -0.272890 -0.312505 2148
+       assist_to_turnover net_rating  0.283471  0.316360  0.244772 2148
+        d_timeouts_called net_rating  0.271762  0.252390  0.292910 2148
+              d_ppp_early net_rating -0.249864 -0.269867 -0.227582 2148
+              o_ppp_early net_rating  0.240040  0.243396  0.236561 2148
+         o_sec_after_make net_rating  0.217099  0.243347  0.186313 2148
+         rim_defended_pct net_rating -0.199203 -0.213094 -0.183208 2148
+        secondary_assists net_rating  0.196503  0.224841  0.164091 2148
+                 oreb_pct net_rating  0.195311  0.205771  0.183755 2148
+           d_tov_per_poss net_rating  0.192672  0.215924  0.164861 2148
+                   steals net_rating  0.187503  0.190217  0.184394 2148
+      o_steal_start_share net_rating  0.174720  0.176852  0.172342 2148
+
+== within-team correlations with offensive_rating
+                feature           target         r  r_half_a  r_half_b    n
+                  o_ppp offensive_rating  0.989799  0.989745  0.989867 2148
+     d_after_make_share offensive_rating  0.880343  0.881422  0.879189 2148
+                 points offensive_rating  0.877925  0.874838  0.881617 2148
+                     ts offensive_rating  0.823644  0.813336  0.835613 2148
+                    efg offensive_rating  0.806222  0.799174  0.814395 2148
+       o_ppp_after_make offensive_rating  0.658983  0.649199  0.670174 2148
+     uncontested_fg_pct offensive_rating  0.616112  0.619725  0.612015 2148
+            trk_assists offensive_rating  0.567857  0.569855  0.565648 2148
+                assists offensive_rating  0.567857  0.569855  0.565648 2148
+       o_ppp_after_dreb offensive_rating  0.559195  0.558404  0.560084 2148
+     assist_to_turnover offensive_rating  0.483397  0.517447  0.443194 2148
+             o_ppp_late offensive_rating  0.467067  0.452498  0.485828 2148
+       contested_fg_pct offensive_rating  0.393785  0.349534  0.443970 2148
+            o_ppp_early offensive_rating  0.349401  0.363577  0.333463 2148
+              turnovers offensive_rating -0.335510 -0.366297 -0.298939 2148
+         o_tov_per_poss offensive_rating -0.312506 -0.348091 -0.270110 2148
+         turnover_ratio offensive_rating -0.310821 -0.347209 -0.267446 2148
+      secondary_assists offensive_rating  0.274454  0.296116  0.249531 2148
+               oreb_pct offensive_rating  0.273292  0.299522  0.244166 2148
+    d_steal_start_share offensive_rating -0.268076 -0.268712 -0.267317 2148
+      o_ppp_after_steal offensive_rating  0.211589  0.220164  0.201346 2148
+          d_early_share offensive_rating -0.193925 -0.166417 -0.223921 2148
+o_ppp_after_own_timeout offensive_rating  0.184543  0.180348  0.189263 2137
+      o_timeouts_called offensive_rating -0.181423 -0.163892 -0.200591 2148
+      d_timeouts_called offensive_rating  0.178706  0.178675  0.178899 2148
+           o_late_share offensive_rating  0.159125  0.171378  0.145453 2148
+       d_sec_after_make offensive_rating -0.137613 -0.123933 -0.154257 2148
+       o_sec_after_make offensive_rating  0.135850  0.195758  0.065159 2148
+ o_median_sec_to_action offensive_rating  0.130236  0.102582  0.164994 2148
+       d_sec_after_dreb offensive_rating -0.122579 -0.116380 -0.129949 2148
+
+== within-team correlations with defensive_rating
+                  feature           target         r  r_half_a  r_half_b    n
+                    d_ppp defensive_rating  0.990306  0.990210  0.990416 2148
+       o_after_make_share defensive_rating  0.879237  0.877359  0.881337 2148
+         d_ppp_after_make defensive_rating  0.674427  0.656568  0.693868 2148
+         d_ppp_after_dreb defensive_rating  0.561002  0.558052  0.564454 2148
+               d_ppp_late defensive_rating  0.481238  0.465252  0.500586 2148
+rebound_chances_defensive defensive_rating -0.433293 -0.424305 -0.443906 2148
+              d_ppp_early defensive_rating  0.356849  0.384562  0.326279 2148
+           d_tov_per_poss defensive_rating -0.329385 -0.346805 -0.309377 2148
+                   steals defensive_rating -0.288182 -0.275298 -0.302806 2148
+         rim_defended_pct defensive_rating  0.277187  0.266457  0.290155 2148
+      o_steal_start_share defensive_rating -0.270141 -0.255410 -0.286642 2148
+            o_early_share defensive_rating -0.265611 -0.246654 -0.286228 2148
+                 dreb_pct defensive_rating -0.224296 -0.233692 -0.214081 2148
+                   blocks defensive_rating -0.214750 -0.225661 -0.202189 2148
+        d_ppp_after_steal defensive_rating  0.210155  0.216528  0.202959 2148
+        o_timeouts_called defensive_rating  0.208953  0.202872  0.215450 2148
+        d_timeouts_called defensive_rating -0.185067 -0.160851 -0.210730 2148
+  d_ppp_after_own_timeout defensive_rating  0.179716  0.173915  0.186127 2137
+         o_sec_after_make defensive_rating -0.154509 -0.131734 -0.180896 2148
+             opp_distance defensive_rating -0.143013 -0.129276 -0.158750 2148
+          d_ft_trip_share defensive_rating  0.129052  0.099453  0.163121 2148
+                    o_ppp defensive_rating  0.112795  0.099718  0.127509 2148
+                   o_poss defensive_rating -0.111461 -0.106771 -0.116965 2148
+  d_ppp_after_opp_timeout defensive_rating  0.111397  0.124242  0.096554 1284
+           turnover_ratio defensive_rating -0.109166 -0.098883 -0.121189 2148
+           o_tov_per_poss defensive_rating -0.107048 -0.098353 -0.117216 2148
+                     pace defensive_rating -0.106176 -0.114940 -0.096005 2148
+            d_early_share defensive_rating -0.104022 -0.090803 -0.118029 2148
+                  opp_fta defensive_rating  0.101872  0.078650  0.129087 2148
+         o_sec_after_dreb defensive_rating -0.100804 -0.107352 -0.093427 2148
+
+== across-team season means vs net rating
+                feature     r_net     r_off     r_def
+                  o_ppp  0.887781  0.998994 -0.466533
+       o_ppp_after_make  0.858604  0.935414 -0.489737
+                  d_ppp -0.822395 -0.476267  0.997365
+     d_after_make_share  0.804643  0.913938 -0.412171
+     o_after_make_share -0.787101 -0.455826  0.954556
+             o_ppp_late  0.774353  0.874191 -0.403416
+      d_timeouts_called  0.753703  0.760331 -0.506458
+            o_ppp_early  0.731909  0.775967 -0.444714
+                 points  0.724020  0.886664 -0.289927
+                    efg  0.707143  0.886301 -0.257732
+                     ts  0.699116  0.878454 -0.251999
+          d_early_share -0.694957 -0.596316  0.598471
+         o_tov_per_poss -0.689281 -0.691561  0.467590
+         turnover_ratio -0.688968 -0.691511  0.467054
+       o_ppp_after_dreb  0.686189  0.856759 -0.254348
+       d_ppp_after_make -0.685231 -0.359685  0.877840
+       d_ppp_after_dreb -0.672640 -0.394203  0.809866
+              turnovers -0.649587 -0.591500  0.516412
+     assist_to_turnover  0.647836  0.759083 -0.302294
+       contested_fg_pct  0.647170  0.739093 -0.326403
+    d_steal_start_share -0.595513 -0.533479  0.484436
+      d_ppp_after_steal -0.566109 -0.333374  0.679225
+     uncontested_fg_pct  0.557330  0.719107 -0.177213
+       rim_defended_pct -0.551013 -0.436905  0.520089
+             d_ppp_late -0.534478 -0.235092  0.742350
+      o_ppp_after_steal  0.508082  0.553955 -0.289386
+            d_ppp_early -0.486784 -0.331964  0.526825
+         opp_take_fouls  0.485212  0.499584 -0.312793
+o_ppp_after_own_timeout  0.427636  0.405606 -0.319945
+               dreb_pct  0.423038  0.280781 -0.468423
+
+== ppp by start type
+  start_type     mean  count
+    dead_tov 1.141488  12524
+     def_reb 1.172441  69792
+  def_reb_ft 1.136852   4282
+     made_fg 1.117159  83203
+     made_ft 1.122757  19453
+period_start 1.017973   4952
+       steal 1.325769  16966
+     unknown 0.959052    928
+
+== timeout vs matched dead ball
+timeout_before_by      mean  count      sem
+                   0.005618 106490 0.003678
+              opp -0.243368   1114 0.031686
+              own -0.043183   7576 0.013460

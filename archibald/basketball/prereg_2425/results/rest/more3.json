@@ -1,0 +1,374 @@
+{
+  "hustle": {
+    "error": "LinAlgError('SVD did not converge in Linear Least Squares')"
+  },
+  "ft_miss_rebounds": {
+    "missed_last_free_throws": 4522,
+    "per_game": 4.28219696969697,
+    "oreb_rate": {
+      "mean": 0.1318000884564352,
+      "se": 0.005030955384981001,
+      "n": 4522
+    },
+    "oreb_rate_by_half": {
+      "even": 0.12996688741721854,
+      "odd": 0.1339031339031339
+    },
+    "team_rebound_share": 0.0,
+    "team_oreb_rate_on_missed_ft": {
+      "HOU": {
+        "mean": 0.234,
+        "size": 167,
+        "even": 0.204,
+        "odd": 0.275
+      },
+      "PHI": {
+        "mean": 0.234,
+        "size": 145,
+        "even": 0.221,
+        "odd": 0.25
+      },
+      "POR": {
+        "mean": 0.222,
+        "size": 176,
+        "even": 0.168,
+        "odd": 0.284
+      },
+      "DET": {
+        "mean": 0.213,
+        "size": 150,
+        "even": 0.241,
+        "odd": 0.175
+      },
+      "CHA": {
+        "mean": 0.195,
+        "size": 128,
+        "even": 0.203,
+        "odd": 0.184
+      },
+      "MIN": {
+        "mean": 0.19,
+        "size": 142,
+        "even": 0.188,
+        "odd": 0.192
+      },
+      "GSW": {
+        "mean": 0.17,
+        "size": 182,
+        "even": 0.163,
+        "odd": 0.178
+      },
+      "MEM": {
+        "mean": 0.168,
+        "size": 167,
+        "even": 0.172,
+        "odd": 0.162
+      },
+      "NOP": {
+        "mean": 0.162,
+        "size": 173,
+        "even": 0.133,
+        "odd": 0.189
+      },
+      "DAL": {
+        "mean": 0.154,
+        "size": 182,
+        "even": 0.144,
+        "odd": 0.169
+      },
+      "UTA": {
+        "mean": 0.147,
+        "size": 156,
+        "even": 0.159,
+        "odd": 0.132
+      },
+      "MIL": {
+        "mean": 0.146,
+        "size": 198,
+        "even": 0.119,
+        "odd": 0.18
+      },
+      "TOR": {
+        "mean": 0.128,
+        "size": 180,
+        "even": 0.098,
+        "odd": 0.159
+      },
+      "ORL": {
+        "mean": 0.123,
+        "size": 171,
+        "even": 0.151,
+        "odd": 0.077
+      },
+      "OKC": {
+        "mean": 0.119,
+        "size": 126,
+        "even": 0.099,
+        "odd": 0.145
+      },
+      "LAL": {
+        "mean": 0.119,
+        "size": 151,
+        "even": 0.096,
+        "odd": 0.141
+      },
+      "BOS": {
+        "mean": 0.111,
+        "size": 117,
+        "even": 0.05,
+        "odd": 0.175
+      },
+      "BKN": {
+        "mean": 0.109,
+        "size": 138,
+        "even": 0.106,
+        "odd": 0.113
+      },
+      "CLE": {
+        "mean": 0.108,
+        "size": 157,
+        "even": 0.159,
+        "odd": 0.043
+      },
+      "SAC": {
+        "mean": 0.102,
+        "size": 127,
+        "even": 0.062,
+        "odd": 0.145
+      },
+      "WAS": {
+        "mean": 0.093,
+        "size": 150,
+        "even": 0.09,
+        "odd": 0.096
+      },
+      "ATL": {
+        "mean": 0.088,
+        "size": 170,
+        "even": 0.123,
+        "odd": 0.056
+      },
+      "PHX": {
+        "mean": 0.071,
+        "size": 127,
+        "even": 0.059,
+        "odd": 0.079
+      },
+      "DEN": {
+        "mean": 0.07,
+        "size": 186,
+        "even": 0.076,
+        "odd": 0.062
+      },
+      "IND": {
+        "mean": 0.069,
+        "size": 160,
+        "even": 0.103,
+        "odd": 0.027
+      },
+      "SAS": {
+        "mean": 0.068,
+        "size": 132,
+        "even": 0.088,
+        "odd": 0.047
+      },
+      "NYK": {
+        "mean": 0.065,
+        "size": 124,
+        "even": 0.089,
+        "odd": 0.044
+      },
+      "LAC": {
+        "mean": 0.064,
+        "size": 109,
+        "even": 0.053,
+        "odd": 0.077
+      },
+      "CHI": {
+        "mean": 0.052,
+        "size": 116,
+        "even": 0.047,
+        "odd": 0.058
+      },
+      "MIA": {
+        "mean": 0.052,
+        "size": 115,
+        "even": 0.057,
+        "odd": 0.048
+      }
+    },
+    "team_split_half_corr": 0.6093227126754072,
+    "team_allowed_oreb_rate_on_missed_ft": {
+      "NYK": {
+        "mean": 0.058,
+        "size": 121
+      },
+      "ATL": {
+        "mean": 0.085,
+        "size": 142
+      },
+      "IND": {
+        "mean": 0.092,
+        "size": 153
+      },
+      "LAC": {
+        "mean": 0.095,
+        "size": 147
+      },
+      "MIA": {
+        "mean": 0.106,
+        "size": 113
+      },
+      "DET": {
+        "mean": 0.106,
+        "size": 170
+      },
+      "MIN": {
+        "mean": 0.115,
+        "size": 157
+      },
+      "MEM": {
+        "mean": 0.116,
+        "size": 155
+      },
+      "MIL": {
+        "mean": 0.119,
+        "size": 134
+      },
+      "BOS": {
+        "mean": 0.119,
+        "size": 118
+      },
+      "LAL": {
+        "mean": 0.12,
+        "size": 142
+      },
+      "SAC": {
+        "mean": 0.122,
+        "size": 148
+      },
+      "HOU": {
+        "mean": 0.124,
+        "size": 153
+      },
+      "SAS": {
+        "mean": 0.127,
+        "size": 118
+      },
+      "OKC": {
+        "mean": 0.129,
+        "size": 186
+      },
+      "CHI": {
+        "mean": 0.132,
+        "size": 151
+      },
+      "CHA": {
+        "mean": 0.133,
+        "size": 143
+      },
+      "NOP": {
+        "mean": 0.139,
+        "size": 158
+      },
+      "GSW": {
+        "mean": 0.14,
+        "size": 186
+      },
+      "DAL": {
+        "mean": 0.146,
+        "size": 151
+      },
+      "UTA": {
+        "mean": 0.147,
+        "size": 184
+      },
+      "PHI": {
+        "mean": 0.151,
+        "size": 146
+      },
+      "POR": {
+        "mean": 0.151,
+        "size": 152
+      },
+      "DEN": {
+        "mean": 0.152,
+        "size": 165
+      },
+      "ORL": {
+        "mean": 0.152,
+        "size": 151
+      },
+      "CLE": {
+        "mean": 0.153,
+        "size": 131
+      },
+      "TOR": {
+        "mean": 0.158,
+        "size": 183
+      },
+      "BKN": {
+        "mean": 0.159,
+        "size": 145
+      },
+      "PHX": {
+        "mean": 0.168,
+        "size": 155
+      },
+      "WAS": {
+        "mean": 0.201,
+        "size": 164
+      }
+    }
+  },
+  "momentum": {
+    "windows": 146489,
+    "share_with_run": 0.00989835414263187,
+    "after_run_next6_net_for_running_team": {
+      "mean": -0.0034482758620689655,
+      "se": 0.08066435656849356,
+      "n": 1450
+    },
+    "after_run_by_half": {
+      "even": {
+        "mean": -0.06658130601792574,
+        "se": 0.10969708816039801,
+        "n": 781
+      },
+      "odd": {
+        "mean": 0.07025411061285501,
+        "se": 0.11904944845286486,
+        "n": 669
+      }
+    },
+    "after_run_next6_controlling_for_margin": {
+      "intercept": 0.00490458985391612,
+      "se": 0.07992014376135355,
+      "per_point_of_margin": 0.05937085925577641
+    },
+    "no_run_next6_for_leader": {
+      "mean": 0.5852655557774376,
+      "se": 0.008164640613862606,
+      "n": 135207
+    }
+  },
+  "letdown": {
+    "error": "LinAlgError('Singular matrix')"
+  },
+  "foul_up_three": {
+    "situations": 109,
+    "fouled_first_share": 0.3119266055045872,
+    "defended": {
+      "n": 75,
+      "leader_won": 0.96,
+      "went_to_ot": 0.05333333333333334,
+      "trailer_took_three": 0.6266666666666667
+    },
+    "fouled": {
+      "n": 34,
+      "leader_won": 0.9705882352941176,
+      "went_to_ot": 0.11764705882352941,
+      "trailer_took_three": 0.0
+    }
+  }
+}

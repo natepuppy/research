@@ -1,0 +1,150 @@
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/act.py:27: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/act.py:27: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/act.py:27: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/act.py:27: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+PUSH VERSUS WALK
+  after_steal: gap +0.228 same_sign True clears_noise True {'even': {'pushed': 1.3817925194071983, 'walked': 1.1504761904761904, 'gap': 0.23131632893100784, 'noise': 0.029971968012290635, 'n_pushed': 5668, 'n_walked': 2100}, 'odd': {'pushed': 1.3886968896117098, 'walked': 1.1631205673758864, 'gap': 0.22557632223582336, 'noise': 0.03235778918592178, 'n_pushed': 4919, 'n_walked': 1833}}
+  after_short_miss: gap +0.056 same_sign True clears_noise True {'even': {'pushed': 1.2121212121212122, 'walked': 1.1702087994034303, 'gap': 0.0419124127177819, 'noise': 0.02181900230213807, 'n_pushed': 7194, 'n_walked': 5364}, 'odd': {'pushed': 1.2103703703703703, 'walked': 1.140982218458933, 'gap': 0.06938815191143721, 'noise': 0.023249501679941165, 'n_pushed': 6075, 'n_walked': 4724}}
+  after_long_miss: gap +0.025 same_sign True clears_noise True {'even': {'pushed': 1.1774728922327948, 'walked': 1.1488985965238405, 'gap': 0.02857429570895431, 'noise': 0.01712739064793649, 'n_pushed': 9038, 'n_walked': 10759}, 'odd': {'pushed': 1.1786074672048437, 'walked': 1.1566021688284074, 'gap': 0.022005298376436278, 'noise': 0.018195387247176724, 'n_pushed': 7928, 'n_walked': 9406}}
+  after_opponent_score: gap -0.146 same_sign True clears_noise True {'even': {'pushed': 0.9393575502851996, 'walked': 1.1280062419680559, 'gap': -0.18864869168285625, 'noise': 0.020769969532783275, 'n_pushed': 3331, 'n_walked': 43576}, 'odd': {'pushed': 1.0196078431372548, 'walked': 1.1238032266596139, 'gap': -0.10419538352235902, 'noise': 0.02267739558315546, 'n_pushed': 2856, 'n_walked': 37810}}
+
+WORSE THAN WALKING
+[{'situation': 'after_long_miss', 'choice': 'early_other', 'worse_than_walking_by': 0.04808233296987152}]
+
+BEST EARLY SHOT
+           situation best_early_shot_even best_early_shot_odd  halves_agree
+         after_steal            early_rim           early_rim          True
+    after_short_miss            early_rim           early_rim          True
+     after_long_miss            early_rim           early_rim          True
+after_opponent_score            early_rim           early_rim          True
+
+CELLS
+           situation              choice  ppp_even  n_even  ppp_odd   n_odd
+     after_long_miss         early_other     1.091  1364.0    1.118  1259.0
+     after_long_miss           early_rim     1.556  2329.0    1.548  2042.0
+     after_long_miss         early_three     1.330  3024.0    1.282  2592.0
+     after_long_miss      early_turnover     0.000  1371.0    0.000  1141.0
+     after_long_miss pushed_then_settled     1.588   951.0    1.625   894.0
+     after_long_miss              walked     1.149 10758.0    1.157  9406.0
+after_opponent_score         early_other     1.005   422.0    1.241   378.0
+after_opponent_score           early_rim     1.303   703.0    1.392   590.0
+after_opponent_score         early_three     1.180   859.0    1.225   779.0
+after_opponent_score      early_turnover     0.000   872.0    0.000   696.0
+after_opponent_score pushed_then_settled     1.622   481.0    1.621   417.0
+after_opponent_score              walked     1.128 43570.0    1.124 37806.0
+    after_short_miss         early_other     1.146   883.0    1.166   800.0
+    after_short_miss           early_rim     1.554  1955.0    1.560  1638.0
+    after_short_miss         early_three     1.353  2592.0    1.327  2183.0
+    after_short_miss      early_turnover     0.000  1017.0    0.000   853.0
+    after_short_miss pushed_then_settled     1.559   748.0    1.608   602.0
+    after_short_miss              walked     1.170  5363.0    1.141  4723.0
+         after_steal         early_other     1.340   509.0    1.329   477.0
+         after_steal           early_rim     1.720  2503.0    1.712  2183.0
+         after_steal         early_three     1.361  1412.0    1.410  1214.0
+         after_steal      early_turnover     0.000   656.0    0.000   572.0
+         after_steal pushed_then_settled     1.568   588.0    1.581   473.0
+         after_steal              walked     1.150  2100.0    1.163  1833.0
+
+MARGINAL BODY (second-closest is a guard, holding total crashers fixed)
+{
+  "oreb_pct": {
+    "second_closest_is_a_guard": {
+      "coef": -0.003871184038738703,
+      "se": 0.0029908232827430387
+    }
+  },
+  "opp_fb_per_100": {
+    "second_closest_is_a_guard": {
+      "coef": 0.519521577747481,
+      "se": 0.30817825815819294
+    }
+  },
+  "defensive_rating": {
+    "second_closest_is_a_guard": {
+      "coef": 0.4823899578065643,
+      "se": 0.5586224794728999
+    }
+  },
+  "net_rating": {
+    "second_closest_is_a_guard": {
+      "coef": 0.2832992173461423,
+      "se": 0.7332261881315345
+    }
+  }
+}
+closest {'big': 0.609, 'forward': 0.275, 'guard': 0.105, 'unknown': 0.011} second {'big': 0.368, 'forward': 0.336, 'guard': 0.281, 'unknown': 0.015} share second is guard 0.281
+
+WHO GETS THE REBOUND
+{
+  "rim": {
+    "misses": 19689,
+    "offensive_rebound_rate": 0.294428361013764,
+    "who_got_it": {
+      "big": 0.42,
+      "forward": 0.321,
+      "guard": 0.245,
+      "unknown": 0.013
+    }
+  },
+  "three": {
+    "misses": 50327,
+    "offensive_rebound_rate": 0.20493969439863294,
+    "who_got_it": {
+      "guard": 0.351,
+      "forward": 0.331,
+      "big": 0.309,
+      "unknown": 0.01
+    }
+  },
+  "two": {
+    "misses": 30295,
+    "offensive_rebound_rate": 0.2297408813335534,
+    "who_got_it": {
+      "big": 0.41,
+      "guard": 0.29,
+      "forward": 0.289,
+      "unknown": 0.012
+    }
+  }
+}
+
+MISS MIX defensive_rating guard coef
+  mostly_twos n=1075 three-miss share 0.44 guard def 16.2±5.5 big def -1.5±4.4 oreb guard 0.275 big 0.387
+  mostly_threes n=1073 three-miss share 0.58 guard def 11.1±5.6 big def -4.9±4.4 oreb guard 0.305 big 0.326
+
+TEAMS, points per game available
+team  games  push_rate_after_steal  push_rate_after_short_miss  push_rate_after_long_miss  push_rate_after_opponent_score  early_floater_share_of_early_shots  frontcourt_per_miss  guard_per_miss  frontcourt_gap_vs_top_quarter  points_per_game_lost_pushing_when_it_loses
+ OKC     72                  0.729                       0.586                      0.454                           0.074                               0.212                0.182           0.278                          0.161                                        0.40
+ LAC     66                  0.709                       0.547                      0.478                           0.038                               0.208                0.226           0.183                          0.117                                        0.22
+ IND     73                  0.771                       0.612                      0.445                           0.086                               0.194                0.233           0.166                          0.110                                        0.54
+ CHI     70                  0.758                       0.586                      0.520                           0.131                               0.161                0.257           0.125                          0.087                                        0.84
+ WAS     75                  0.757                       0.599                      0.476                           0.076                               0.185                0.258           0.162                          0.085                                        0.44
+ MIL     74                  0.680                       0.556                      0.454                           0.061                               0.173                0.273           0.123                          0.070                                        0.37
+ PHX     74                  0.718                       0.505                      0.370                           0.066                               0.232                0.283           0.131                          0.060                                        0.41
+ NYK     71                  0.735                       0.531                      0.434                           0.062                               0.157                0.283           0.187                          0.060                                        0.36
+ MIA     66                  0.678                       0.494                      0.426                           0.058                               0.180                0.285           0.128                          0.058                                        0.35
+ TOR     73                  0.798                       0.645                      0.517                           0.084                               0.169                0.292           0.137                          0.051                                        0.49
+ BOS     69                  0.633                       0.484                      0.379                           0.049                               0.115                0.296           0.184                          0.047                                        0.28
+ DEN     75                  0.756                       0.623                      0.498                           0.078                               0.175                0.297           0.193                          0.046                                        0.50
+ CLE     69                  0.736                       0.586                      0.478                           0.073                               0.154                0.309           0.169                          0.034                                        0.42
+ PHI     75                  0.737                       0.549                      0.435                           0.043                               0.145                0.314           0.097                          0.029                                        0.27
+ SAC     71                  0.695                       0.550                      0.445                           0.088                               0.237                0.318           0.145                          0.025                                        0.54
+ NOP     74                  0.789                       0.580                      0.477                           0.078                               0.166                0.319           0.117                          0.024                                        0.47
+ ATL     75                  0.770                       0.640                      0.544                           0.110                               0.201                0.323           0.150                          0.020                                        0.71
+ DET     73                  0.766                       0.631                      0.525                           0.063                               0.178                0.326           0.160                          0.017                                        0.38
+ MIN     72                  0.680                       0.518                      0.374                           0.046                               0.174                0.328           0.128                          0.015                                        0.27
+ ORL     70                  0.704                       0.539                      0.399                           0.060                               0.169                0.333           0.140                          0.010                                        0.33
+ SAS     67                  0.753                       0.590                      0.465                           0.084                               0.130                0.338           0.103                          0.005                                        0.52
+ GSW     74                  0.659                       0.517                      0.414                           0.083                               0.189                0.342           0.156                          0.001                                        0.46
+ CHA     70                  0.710                       0.490                      0.378                           0.054                               0.197                0.344           0.138                         -0.000                                        0.31
+ BKN     69                  0.720                       0.580                      0.416                           0.051                               0.129                0.344           0.097                         -0.001                                        0.30
+ LAL     73                  0.695                       0.522                      0.478                           0.051                               0.162                0.346           0.100                         -0.003                                        0.30
+ DAL     75                  0.723                       0.553                      0.486                           0.060                               0.195                0.349           0.104                         -0.006                                        0.36
+ UTA     69                  0.761                       0.570                      0.462                           0.068                               0.219                0.359           0.119                         -0.016                                        0.42
+ HOU     68                  0.752                       0.541                      0.436                           0.046                               0.199                0.364           0.175                         -0.020                                        0.27
+ MEM     72                  0.739                       0.652                      0.544                           0.120                               0.209                0.370           0.151                         -0.027                                        0.73
+ POR     74                  0.731                       0.636                      0.482                           0.059                               0.160                0.442           0.106                         -0.098                                        0.36

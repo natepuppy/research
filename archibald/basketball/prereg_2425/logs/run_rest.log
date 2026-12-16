@@ -1,0 +1,1274 @@
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+== push_by_rebounder
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+{
+ "n": 60488,
+ "rebounder_mix": {
+  "guard": 0.36,
+  "forward": 0.295,
+  "big": 0.271,
+  "team": 0.074
+ },
+ "by_rebounder": {
+  "big": {
+   "push_rate": 0.4837608920845774,
+   "ppp": {
+    "mean": 1.1658034245323259,
+    "se": 0.009400020221145229,
+    "n": 16411
+   },
+   "push_vs_walk": {
+    "all": {
+     "push": {
+      "mean": 1.1769744300289708,
+      "se": 0.013527591383530454,
+      "n": 7939
+     },
+     "walk": {
+      "mean": 1.15533522190746,
+      "se": 0.013071122451433775,
+      "n": 8472
+     },
+     "gap": 0.021639208121510878,
+     "noise": 0.018810900318170405
+    },
+    "even": {
+     "push": {
+      "mean": 1.1821321667050426,
+      "se": 0.018354701622675374,
+      "n": 4343
+     },
+     "walk": {
+      "mean": 1.164065983058404,
+      "se": 0.018030984101955236,
+      "n": 4486
+     },
+     "gap": 0.0180661836466387,
+     "noise": 0.025729583349568732
+    },
+    "odd": {
+     "push": {
+      "mean": 1.1707452725250278,
+      "se": 0.020015685837545722,
+      "n": 3596
+     },
+     "walk": {
+      "mean": 1.1455092824887105,
+      "se": 0.018975804351539158,
+      "n": 3986
+     },
+     "gap": 0.02523599003631727,
+     "noise": 0.02758095049731283
+    }
+   },
+   "ppp_by_miss": {
+    "short": {
+     "mean": 1.1708116157855548,
+     "se": 0.014714152017587507,
+     "n": 6715
+    },
+    "long": {
+     "mean": 1.1623349834983498,
+     "se": 0.012218785085811385,
+     "n": 9696
+    }
+   },
+   "push_rate_by_miss": {
+    "short": 0.5618763961280715,
+    "long": 0.42966171617161714
+   }
+  },
+  "forward": {
+   "push_rate": 0.5174578265986661,
+   "ppp": {
+    "mean": 1.1707672476601467,
+    "se": 0.00897202348199267,
+    "n": 17843
+   },
+   "push_vs_walk": {
+    "all": {
+     "push": {
+      "mean": 1.18249756308892,
+      "se": 0.012393912375601638,
+      "n": 9233
+     },
+     "walk": {
+      "mean": 1.1581881533101046,
+      "se": 0.013001908278732866,
+      "n": 8610
+     },
+     "gap": 0.02430940977881546,
+     "noise": 0.017962702548967226
+    },
+    "even": {
+     "push": {
+      "mean": 1.1685347462808233,
+      "se": 0.017061355233474382,
+      "n": 4907
+     },
+     "walk": {
+      "mean": 1.1521077792264234,
+      "se": 0.017742619644755046,
+      "n": 4602
+     },
+     "gap": 0.016426967054399944,
+     "noise": 0.024614840935119838
+    },
+    "odd": {
+     "push": {
+      "mean": 1.1983356449375866,
+      "se": 0.018032342632274045,
+      "n": 4326
+     },
+     "walk": {
+      "mean": 1.1651696606786428,
+      "se": 0.019109433221584562,
+      "n": 4008
+     },
+     "gap": 0.03316598425894379,
+     "noise": 0.026274242498270577
+    }
+   },
+   "ppp_by_miss": {
+    "short": {
+     "mean": 1.1876436781609196,
+     "se": 0.0144626133894831,
+     "n": 6960
+    },
+    "long": {
+     "mean": 1.1599742718000552,
+     "se": 0.011437519931404919,
+     "n": 10883
+    }
+   },
+   "push_rate_by_miss": {
+    "short": 0.5890804597701149,
+    "long": 0.47165303684645776
+   }
+  },
+  "guard": {
+   "push_rate": 0.5652074050254949,
+   "ppp": {
+== after_block
+{
+ "def_reb_starts": 60488,
+ "share_after_block": 0.08001587091654543,
+ "blocked_shot_was_short": 0.8723140495867768,
+ "push_rate": {
+  "after_block": 0.6264462809917355,
+  "other_def_reb": 0.4888405692926969
+ },
+ "ppp": {
+  "all": {
+   "after_block": {
+    "mean": 1.237396694214876,
+    "se": 0.01717693993959698,
+    "n": 4840
+   },
+   "other_def_reb": {
+    "mean": 1.1676430419781483,
+    "se": 0.005087743715382622,
+    "n": 55648
+   },
+   "gap": 0.06975365223672769,
+   "noise": 0.01791458628609484
+  },
+  "even": {
+   "after_block": {
+    "mean": 1.250095895665516,
+    "se": 0.023465645400682005,
+    "n": 2607
+   },
+   "other_def_reb": {
+    "mean": 1.1678432163506791,
+    "se": 0.006975595502331076,
+    "n": 29748
+   },
+   "gap": 0.08225267931483682,
+   "noise": 0.02448051156905611
+  },
+  "odd": {
+   "after_block": {
+    "mean": 1.2225705329153604,
+    "se": 0.02521316363993241,
+    "n": 2233
+   },
+   "other_def_reb": {
+    "mean": 1.1674131274131274,
+    "se": 0.007436771445061125,
+    "n": 25900
+   },
+   "gap": 0.055157405502233026,
+   "noise": 0.026287053662593804
+  }
+ },
+ "after_block_push_vs_walk": {
+  "all": {
+   "push": {
+    "mean": 1.2806728232189974,
+    "se": 0.02158605309590454,
+    "n": 3032
+   },
+   "walk": {
+    "mean": 1.1648230088495575,
+    "se": 0.028280147544808495,
+    "n": 1808
+   },
+   "gap": 0.11584981436943997,
+   "noise": 0.03557702114308262
+  },
+  "even": {
+   "push": {
+    "mean": 1.2711246200607902,
+    "se": 0.029220354700793937,
+    "n": 1645
+   },
+   "walk": {
+    "mean": 1.2141372141372142,
+    "se": 0.03932798906607555,
+    "n": 962
+   },
+   "gap": 0.056987405923575984,
+   "noise": 0.04899510029402499
+  },
+  "odd": {
+   "push": {
+    "mean": 1.2919971160778658,
+    "se": 0.032034297770124204,
+    "n": 1387
+   },
+   "walk": {
+    "mean": 1.1087470449172576,
+    "se": 0.04059366259703907,
+    "n": 846
+   },
+   "gap": 0.1832500711606082,
+   "noise": 0.05171113687270115
+  }
+ },
+ "short_miss_only_block_vs_not": {
+  "all": {
+   "after_block": {
+    "mean": 1.2375651350071057,
+    "se": 0.018441464096192448,
+    "n": 4222
+   },
+   "other_short_miss": {
+    "mean": 1.1766396655343612,
+    "se": 0.008703867995483035,
+    "n": 19135
+   },
+   "gap": 0.060925469472744576,
+   "noise": 0.0203922758929441
+  },
+  "even": {
+   "after_block": {
+    "mean": 1.2550130775937227,
+    "se": 0.025008472098484558,
+    "n": 2294
+   },
+   "other_short_miss": {
+    "mean": 1.180631332813718,
+    "se": 0.011927089395940536,
+    "n": 10264
+   },
+   "gap": 0.07438174478000481,
+   "noise": 0.027707023264137157
+  },
+  "odd": {
+   "after_block": {
+    "mean": 1.216804979253112,
+    "se": 0.027302131383821236,
+    "n": 1928
+   },
+   "other_short_miss": {
+    "mean": 1.1720211926502087,
+    "se": 0.012730119022084773,
+    "n": 8871
+   },
+   "gap": 0.044783786602903275,
+   "noise": 0.030124115064444318
+  }
+ },
+ "short_miss_only_push_vs_walk": {
+  "after_block": {
+   "all": {
+    "push": {
+     "mean": 1.2764838467317807,
+     "se": 0.023114166885
+== after_ft_miss
+{
+ "def_reb_ft": {
+  "n": 3492,
+  "push_rate": 0.15778923253150057,
+  "ppp": {
+   "mean": 1.134020618556701,
+   "se": 0.02017366268451236,
+   "n": 3492
+  },
+  "push_vs_walk": {
+   "all": {
+    "push": {
+     "mean": 1.1215970961887478,
+     "se": 0.05082565268621304,
+     "n": 551
+    },
+    "walk": {
+     "mean": 1.1363481808908535,
+     "se": 0.021982642595760517,
+     "n": 2941
+    },
+    "gap": -0.014751084702105732,
+    "noise": 0.05537583901371156
+   },
+   "even": {
+    "push": {
+     "mean": 1.0472972972972974,
+     "se": 0.06762594820964285,
+     "n": 296
+    },
+    "walk": {
+     "mean": 1.1342239185750635,
+     "se": 0.030148293497376546,
+     "n": 1572
+    },
+    "gap": -0.08692662127776618,
+    "noise": 0.07404180219347213
+   },
+   "odd": {
+    "push": {
+     "mean": 1.2078431372549019,
+     "se": 0.07659420023965172,
+     "n": 255
+    },
+    "walk": {
+     "mean": 1.1387874360847334,
+     "se": 0.03213231075741012,
+     "n": 1369
+    },
+    "gap": 0.06905570117016846,
+    "noise": 0.0830611636383854
+   }
+  }
+ },
+ "def_reb": {
+  "n": 60488,
+  "push_rate": 0.4998512101573866,
+  "ppp": {
+   "mean": 1.17322444121148,
+   "se": 0.0048788324402454075,
+   "n": 60488
+  },
+  "push_vs_walk": {
+   "all": {
+    "push": {
+     "mean": 1.1926244418720027,
+     "se": 0.006877184853908627,
+     "n": 30235
+    },
+    "walk": {
+     "mean": 1.153835983208277,
+     "se": 0.006920454357033634,
+     "n": 30253
+    },
+    "gap": 0.03878845866372571,
+    "noise": 0.009756452225200307
+   },
+   "even": {
+    "push": {
+     "mean": 1.1928289797930014,
+     "se": 0.009415931942045465,
+     "n": 16232
+    },
+    "walk": {
+     "mean": 1.155988339639025,
+     "se": 0.009497479811988943,
+     "n": 16123
+    },
+    "gap": 0.03684064015397648,
+    "noise": 0.013373926017305823
+   },
+   "odd": {
+    "push": {
+     "mean": 1.1923873455688068,
+     "se": 0.010068290278519403,
+     "n": 14003
+    },
+    "walk": {
+     "mean": 1.151380042462845,
+     "se": 0.010104868693520026,
+     "n": 14130
+    },
+    "gap": 0.04100730310596168,
+    "noise": 0.014264600956416882
+   }
+  }
+ }
+}
+== rest
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+Traceback (most recent call last):
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/run_rest.py", line 33, in attempt
+    res[name] = fn()
+                ^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/run_rest.py", line 51, in <lambda>
+    ("rest", lambda: more2.rest(season_games=tg)),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/more2.py", line 127, in rest
+    b, se = L.ols(X, dm[y].to_numpy())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py", line 52, in ols
+    se = np.sqrt(np.diag(s2 * np.linalg.inv(X.T @ X)))
+                              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 659, in inv
+    ainv = _umath_linalg.inv(a, signature=signature)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 144, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix
+== clutch_ft
+{
+ "free_throws": 44566,
+ "clutch_fts": 1013,
+ "clutch_vs_own_rate": {
+  "all": {
+   "clutch": {
+    "mean": -0.05259482827013807,
+    "se": 0.013302977268691625,
+    "n": 1013
+   },
+   "other": {
+    "mean": 0.001223304044213943,
+    "se": 0.0019307736698066463,
+    "n": 43553
+   },
+   "gap": -0.05381813231435201,
+   "noise": 0.013442361815371014
+  },
+  "even": {
+   "clutch": {
+    "mean": -0.0567208266613734,
+    "se": 0.019204595543827425,
+    "n": 483
+   },
+   "other": {
+    "mean": 0.002557807147000733,
+    "se": 0.0026285981001047546,
+    "n": 23360
+   },
+   "gap": -0.059278633808374136,
+   "noise": 0.01938365337014337
+  },
+  "odd": {
+   "clutch": {
+    "mean": -0.048834720302276424,
+    "se": 0.01846004833849872,
+    "n": 530
+   },
+   "other": {
+    "mean": -0.00032049789116462527,
+    "se": 0.0028452205512060473,
+    "n": 20193
+   },
+   "gap": -0.0485142224111118,
+   "noise": 0.018678026251312384
+  }
+ },
+ "late_close5_vs_own_rate": {
+  "all": {
+   "late_close": {
+    "mean": -0.037048480993704884,
+    "se": 0.007972647822451401,
+    "n": 2716
+   },
+   "other": {
+    "mean": 0.0024043888740478488,
+    "se": 0.0019679419921477875,
+    "n": 41850
+   },
+   "gap": -0.03945286986775273,
+   "noise": 0.008211936981327711
+  },
+  "even": {
+   "late_close": {
+    "mean": -0.035806787556969984,
+    "se": 0.011096975460740451,
+    "n": 1377
+   },
+   "other": {
+    "mean": 0.003634833176464054,
+    "se": 0.002679086869851808,
+    "n": 22466
+   },
+   "gap": -0.03944162073343404,
+   "noise": 0.011415794796355098
+  },
+  "odd": {
+   "late_close": {
+    "mean": -0.03832541292976461,
+    "se": 0.011462185653160442,
+    "n": 1339
+   },
+   "other": {
+    "mean": 0.0009783074822771896,
+    "se": 0.0029001753255980998,
+    "n": 19384
+   },
+   "gap": -0.0393037204120418,
+   "noise": 0.011823397010450301
+  }
+ },
+ "clutch_by_state": {
+  "leading": {
+   "mean": -0.06498680840658115,
+   "se": 0.017903356127433708,
+   "n": 568
+  },
+  "tied": {
+   "mean": 0.007484489170906695,
+   "se": 0.04007639517766822,
+   "n": 96
+  },
+  "trailing": {
+   "mean": -0.04895290780263269,
+   "se": 0.02279469355315503,
+   "n": 349
+  }
+ },
+ "clutch_home_vs_away": {
+  "h": {
+   "mean": -0.057180506885144214,
+   "se": 0.019003250698184874,
+   "n": 514
+  },
+  "v": {
+   "mean": -0.04787130360458063,
+   "se": 0.018622224371573484,
+   "n": 499
+  }
+ },
+ "clutch_raw_pct": 0.7532082922013821,
+ "other_raw_pct": 0.7817831148256148,
+ "clutch_shooter_season_rate": 0.8058031204715201,
+ "other_shooter_season_rate": 0.7805598107814009
+}
+== home_whistle
+{
+ "games": 1074,
+ "fouls_per_game": {
+  "on_home": 15.910614525139664,
+  "on_away": 16.05214152700186
+ },
+ "shooting_fouls_per_game": {
+  "on_home": 9.686219739292365,
+  "on_away": 9.927374301675977
+ },
+ "close_late_games": 443,
+ "close_late_fouls_per_game": {
+  "on_home": 1.9345372460496615,
+  "on_away": 2.1580135440180586
+ },
+ "ft_trip_share": {
+  "h": 0.11431892194164538,
+  "v": 0.110149099579181
+ },
+ "ppp": {
+  "h": {
+   "mean": 1.1586605410028399,
+   "se": 0.003966036926007252,
+   "n": 91201
+  },
+  "v": {
+   "mean": 1.1411666465230241,
+   "se": 0.003953978723068477,
+   "n": 91013
+  }
+ },
+ "late_close_ft_trip_share": {
+  "h": 0.21448162369720242,
+  "v": 0.18885191347753744
+ },
+ "late_close_ppp": {
+  "h": {
+   "mean": 1.20049369171695,
+   "se": 0.019108339497718996,
+   "n": 3646
+  },
+  "v": {
+   "mean": 1.13006100942873,
+   "se": 0.019291566685710197,
+   "n": 3606
+  }
+ },
+ "home_margin": {
+  "mean": 1.73463687150838,
+  "se": 0.4801120271015564,
+  "n": 1074
+ },
+ "home_margin_by_half": {
+  "even": {
+   "mean": 1.7487001733102252,
+   "se": 0.6581054163575325,
+   "n": 577
+  },
+  "odd": {
+   "mean": 1.7183098591549295,
+   "se": 0.7026136063848842,
+   "n": 497
+  }
+ },
+ "foul_diff_away_minus_home_by_period": {
+  "1": 0.049348230912476726,
+  "2": 0.09683426443202979,
+  "3": 0.049348230912476726,
+  "4": -0.0446927374301676
+ },
+ "team_fouls_committed_home_minus_away": {
+  "CHI": -2.23,
+  "GSW": -1.62,
+  "PHI": -1.12,
+  "MIN": -0.95,
+  "ATL": -0.94,
+  "MEM": -0.64,
+  "PHX": -0.61,
+  "TOR": -0.51,
+  "LAC": -0.4,
+  "UTA": -0.39,
+  "DEN": -0.34,
+  "OKC": -0.32,
+  "IND": -0.3,
+  "MIA": -0.25,
+  "SAS": -0.17,
+  "MIL": -0.13,
+  "BOS": -0.1,
+  "LAL": -0.09,
+  "DAL": 0.03,
+  "DET": 0.27,
+  "POR": 0.33,
+  "ORL": 0.37,
+  "SAC": 0.53,
+  "HOU": 0.59,
+  "BKN": 0.63,
+  "NYK": 0.64,
+  "WAS": 0.78,
+  "CLE": 0.83,
+  "NOP": 0.91,
+  "CHA": 1.04
+ }
+}
+== referees
+{
+ "games": 1074,
+ "refs": 77,
+ "games_with_3_refs": 0.9990689013035382,
+ "refs_with_10_games": 69,
+ "calls_per_game_spread": {
+  "min": 8.853658536585366,
+  "median": 10.6,
+  "max": 13.857142857142858,
+  "sd": 1.077533199310278
+ },
+ "ref_rate_split_half_corr": 0.5211347418506895,
+ "ref_home_share_split_half_corr": 0.10660048589398718,
+ "actual_calls_per_expected_call_from_crew": {
+  "coef": 0.3753628532784613,
+  "se": 0.10191067464597428,
+  "n": 1074
+ },
+ "crew_expected_calls_sd": 1.7795078425071653,
+ "game_fta_per_expected_call": {
+  "coef": 0.534663274921019,
+  "se": 0.18500899483552122
+ },
+ "game_points_per_expected_call": {
+  "coef": 0.548351590235113,
+  "se": 0.3358432714830504
+ },
+ "game_pace_per_expected_call": {
+  "coef": 0.024780175529572648,
+  "se": 0.08103464029329384
+ },
+ "tightest": {
+  "S.Jelks": {
+   "games": 41,
+   "calls_per_game": 8.85,
+   "shooting_per_game": 5.83,
+   "offensive_per_game": 0.51,
+   "techs_per_game": 0.05,
+   "home_share": 0.47
+  },
+  "I.Hwang": {
+   "games": 37,
+   "calls_per_game": 8.95,
+   "shooting_per_game": 5.46,
+   "offensive_per_game": 0.84,
+   "techs_per_game": 0.14,
+   "home_share": 0.5
+  },
+  "J.Butler": {
+   "games": 54,
+   "calls_per_game": 9.11,
+   "shooting_per_game": 5.67,
+   "offensive_per_game": 0.7,
+   "techs_per_game": 0.19,
+   "home_share": 0.5
+  },
+  "B.Adair": {
+   "games": 31,
+   "calls_per_game": 9.13,
+   "shooting_per_game": 5.58,
+   "offensive_per_game": 0.58,
+   "techs_per_game": 0.06,
+   "home_share": 0.49
+  },
+  "B.Nansel": {
+   "games": 46,
+   "calls_per_game": 9.17,
+   "shooting_per_game": 6.09,
+   "offensive_per_game": 0.8,
+   "techs_per_game": 0.17,
+   "home_share": 0.54
+  }
+ },
+ "loosest": {
+  "S.Foster": {
+   "games": 44,
+   "calls_per_game": 12.23,
+   "shooting_per_game": 7.64,
+   "offensive_per_game": 1.34,
+   "techs_per_game": 0.23,
+   "home_share": 0.48
+  },
+  "A.Nagy": {
+   "games": 60,
+   "calls_per_game": 12.25,
+   "shooting_per_game": 8.28,
+   "offensive_per_game": 0.75,
+   "techs_per_game": 0.15,
+   "home_share": 0.52
+  },
+  "J.DeRosa": {
+   "games": 33,
+   "calls_per_game": 12.88,
+   "shooting_per_game": 8.48,
+   "offensive_per_game": 1.27,
+   "techs_per_game": 0.33,
+   "home_share": 0.51
+  },
+  "T.Brothers": {
+   "games": 43,
+   "calls_per_game": 13.14,
+   "shooting_per_game": 7.86,
+   "offensive_per_game": 1.56,
+   "techs_per_game": 0.21,
+   "home_share": 0.51
+  },
+  "M.Lindsay": {
+   "games": 56,
+   "calls_per_game": 13.86,
+   "shooting_per_game": 8.57,
+   "offensive_per_game": 0.84,
+   "techs_per_game": 0.14,
+   "home_share": 0.51
+  }
+ },
+ "most_home_friendly": {
+  "P.Fraher": {
+   "games": 58,
+   "home_share": 0.524
+  },
+  "M.Boland": {
+   "games": 29,
+   "home_share": 0.526
+  },
+  "N.Buchert": {
+   "games": 56,
+   "home_share": 0.531
+  },
+  "B.Nansel": {
+   "games": 46,
+   "home_share": 0.536
+  },
+  "M.Davis": {
+   "games": 54,
+   "home_share": 0.549
+  }
+ },
+ "least_home_friendly": {
+  "M.Kallio": {
+   "games": 39,
+   "home_share": 0.441
+  },
+  "K.Scott": {
+  
+== hustle
+Traceback (most recent call last):
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/run_rest.py", line 33, in attempt
+    res[name] = fn()
+                ^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/run_rest.py", line 61, in <lambda>
+    ("hustle", lambda: more3.hustle(tg)),
+                       ^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/more3.py", line 59, in hustle
+    b, se = L.ols(dm[["defensive_box_outs"]].to_numpy(), dm["opp_oreb_pct"].to_numpy())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py", line 49, in ols
+    b, *_ = np.linalg.lstsq(X, y, rcond=None)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 2556, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 156, in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares
+== ft_miss_rebounds
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/more3.py:69: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  & pb["description"].str.contains(r"(\d) of \1", na=False) & ~pb["description"].str.contains("Technical", na=False)]
+{
+ "missed_last_free_throws": 4522,
+ "per_game": 4.28219696969697,
+ "oreb_rate": {
+  "mean": 0.1318000884564352,
+  "se": 0.005030955384981001,
+  "n": 4522
+ },
+ "oreb_rate_by_half": {
+  "even": 0.12996688741721854,
+  "odd": 0.1339031339031339
+ },
+ "team_rebound_share": 0.0,
+ "team_oreb_rate_on_missed_ft": {
+  "HOU": {
+   "mean": 0.234,
+   "size": 167,
+   "even": 0.204,
+   "odd": 0.275
+  },
+  "PHI": {
+   "mean": 0.234,
+   "size": 145,
+   "even": 0.221,
+   "odd": 0.25
+  },
+  "POR": {
+   "mean": 0.222,
+   "size": 176,
+   "even": 0.168,
+   "odd": 0.284
+  },
+  "DET": {
+   "mean": 0.213,
+   "size": 150,
+   "even": 0.241,
+   "odd": 0.175
+  },
+  "CHA": {
+   "mean": 0.195,
+   "size": 128,
+   "even": 0.203,
+   "odd": 0.184
+  },
+  "MIN": {
+   "mean": 0.19,
+   "size": 142,
+   "even": 0.188,
+   "odd": 0.192
+  },
+  "GSW": {
+   "mean": 0.17,
+   "size": 182,
+   "even": 0.163,
+   "odd": 0.178
+  },
+  "MEM": {
+   "mean": 0.168,
+   "size": 167,
+   "even": 0.172,
+   "odd": 0.162
+  },
+  "NOP": {
+   "mean": 0.162,
+   "size": 173,
+   "even": 0.133,
+   "odd": 0.189
+  },
+  "DAL": {
+   "mean": 0.154,
+   "size": 182,
+   "even": 0.144,
+   "odd": 0.169
+  },
+  "UTA": {
+   "mean": 0.147,
+   "size": 156,
+   "even": 0.159,
+   "odd": 0.132
+  },
+  "MIL": {
+   "mean": 0.146,
+   "size": 198,
+   "even": 0.119,
+   "odd": 0.18
+  },
+  "TOR": {
+   "mean": 0.128,
+   "size": 180,
+   "even": 0.098,
+   "odd": 0.159
+  },
+  "ORL": {
+   "mean": 0.123,
+   "size": 171,
+   "even": 0.151,
+   "odd": 0.077
+  },
+  "OKC": {
+   "mean": 0.119,
+   "size": 126,
+   "even": 0.099,
+   "odd": 0.145
+  },
+  "LAL": {
+   "mean": 0.119,
+   "size": 151,
+   "even": 0.096,
+   "odd": 0.141
+  },
+  "BOS": {
+   "mean": 0.111,
+   "size": 117,
+   "even": 0.05,
+   "odd": 0.175
+  },
+  "BKN": {
+   "mean": 0.109,
+   "size": 138,
+   "even": 0.106,
+   "odd": 0.113
+  },
+  "CLE": {
+   "mean": 0.108,
+   "size": 157,
+   "even": 0.159,
+   "odd": 0.043
+  },
+  "SAC": {
+   "mean": 0.102,
+   "size": 127,
+   "even": 0.062,
+   "odd": 0.145
+  },
+  "WAS": {
+   "mean": 0.093,
+   "size": 150,
+   "even": 0.09,
+   "odd": 0.096
+  },
+  "ATL": {
+   "mean": 0.088,
+   "size": 170,
+   "even": 0.123,
+   "odd": 0.056
+  },
+  "PHX": {
+   "mean": 0.071,
+   "size": 127,
+   "even": 0.059,
+   "odd": 0.079
+  },
+  "DEN": {
+   "mean": 0.07,
+   "size": 186,
+   "even": 0.076,
+   "odd": 0.062
+  },
+  "IND": {
+   "mean": 0.069,
+   "size": 160,
+   "even": 0.103,
+   "odd": 0.027
+  },
+  "SAS": {
+   "mean": 0.068,
+   "size": 132,
+   "even": 0.088,
+   "odd": 0.047
+  },
+  "NYK": {
+   "mean": 0.065,
+   "size": 124,
+   "even": 0.089,
+   "odd": 0.044
+  },
+  "LAC": {
+   "mean": 0.064,
+   "size": 109,
+   "even": 0.053,
+   "odd": 0.077
+  },
+  "CHI": {
+   "mean": 0.052,
+   "size": 116,
+   "even": 0.047,
+   "odd": 0.058
+  },
+  "MIA": {
+   "mean": 0.052,
+   "size": 115,
+   "even": 0.057,
+   "odd": 0.048
+  }
+ },
+ "team_split_half_corr": 0.6093227126754072,
+ "team_allowed_oreb_rate_on_missed_ft": {
+  "NYK": {
+   "mean": 0.058,
+   "size": 121
+  },
+  "ATL": {
+   "mean": 0.085,
+   "size": 
+== momentum
+{
+ "windows": 146489,
+ "share_with_run": 0.00989835414263187,
+ "after_run_next6_net_for_running_team": {
+  "mean": -0.0034482758620689655,
+  "se": 0.08066435656849356,
+  "n": 1450
+ },
+ "after_run_by_half": {
+  "even": {
+   "mean": -0.06658130601792574,
+   "se": 0.10969708816039801,
+   "n": 781
+  },
+  "odd": {
+   "mean": 0.07025411061285501,
+   "se": 0.11904944845286486,
+   "n": 669
+  }
+ },
+ "after_run_next6_controlling_for_margin": {
+  "intercept": 0.00490458985391612,
+  "se": 0.07992014376135355,
+  "per_point_of_margin": 0.05937085925577641
+ },
+ "no_run_next6_for_leader": {
+  "mean": 0.5852655557774376,
+  "se": 0.008164640613862606,
+  "n": 135207
+ }
+}
+== letdown
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+Traceback (most recent call last):
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/run_rest.py", line 33, in attempt
+    res[name] = fn()
+                ^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/run_rest.py", line 64, in <lambda>
+    ("letdown", lambda: more3.letdown()),
+                        ^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/more3.py", line 170, in letdown
+    b, se = L.ols(dm[["big_win", "big_loss", "home", "b2b"]].to_numpy(), dm["plus_minus"].to_numpy())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py", line 52, in ols
+    se = np.sqrt(np.diag(s2 * np.linalg.inv(X.T @ X)))
+                              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 659, in inv
+    ainv = _umath_linalg.inv(a, signature=signature)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 144, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix
+== foul_up_three
+{
+ "situations": 109,
+ "fouled_first_share": 0.3119266055045872,
+ "defended": {
+  "n": 75,
+  "leader_won": 0.96,
+  "went_to_ot": 0.05333333333333334,
+  "trailer_took_three": 0.6266666666666667
+ },
+ "fouled": {
+  "n": 34,
+  "leader_won": 0.9705882352941176,
+  "went_to_ot": 0.11764705882352941,
+  "trailer_took_three": 0.0
+ }
+}
+== crash_structure
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:31: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:31: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:31: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:90: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  f["och_total"] = f[["och_big", "och_forward", "och_guard"]].sum(axis=1)
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:91: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  f["crash_per_miss"] = f["och_total"] / f["misses"]
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:93: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  f[f"{c}_per_miss"] = f[f"och_{c}"] / f["misses"]
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:94: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  f["opp_fb_per_100"] = 100 * f["opp_fb_pts"] / f["d_poss"]
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:95: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  f["second_chance_per_100"] = 100 * f["second_chance_pts"] / f["o_poss"]
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:31: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+{
+ "team_games": 2148,
+ "league_mean_crashers_per_miss": 0.45610884264923274,
+ "league_mean_by_position_per_miss": {
+  "big": 0.16670539515693694,
+  "forward": 0.14444015059028112,
+  "guard": 0.14496329690201468
+ },
+ "sd_within_team_crash_per_miss": 0.10809485639663652,
+ "team_spread": [
+  {
+   "team_tricode": "CHI",
+   "crash_per_miss": 0.382,
+   "big_per_miss": 0.14,
+   "forward_per_miss": 0.117,
+   "guard_per_miss": 0.125,
+   "oreb_pct": 0.258,
+   "opp_fb_per_100": 13.404,
+   "d_ppp_after_dreb": 1.131,
+   "net_rating": -0.843
+  },
+  {
+   "team_tricode": "MIL",
+   "crash_per_miss": 0.396,
+   "big_per_miss": 0.088,
+   "forward_per_miss": 0.185,
+   "guard_per_miss": 0.123,
+   "oreb_pct": 0.231,
+   "opp_fb_per_100": 15.292,
+   "d_ppp_after_dreb": 1.122,
+   "net_rating": 2.034
+  },
+  {
+   "team_tricode": "IND",
+   "crash_per_miss": 0.399,
+   "big_per_miss": 0.108,
+   "forward_per_miss": 0.125,
+   "guard_per_miss": 0.166,
+   "oreb_pct": 0.252,
+   "opp_fb_per_100": 13.246,
+   "d_ppp_after_dreb": 1.195,
+   "net_rating": 1.611
+  },
+  {
+   "team_tricode": "LAC",
+   "crash_per_miss": 0.409,
+   "big_per_miss": 0.16,
+   "forward_per_miss": 0.066,
+   "guard_per_miss": 0.183,
+   "oreb_pct": 0.277,
+   "opp_fb_per_100": 14.879,
+   "d_ppp_after_dreb": 1.137,
+   "net_rating": 5.198
+  },
+  {
+   "team_tricode": "PHI",
+   "crash_per_miss": 0.411,
+   "big_per_miss": 0.073,
+   "forward_per_miss": 0.24,
+   "guard_per_miss": 0.097,
+   "oreb_pct": 0.279,
+   "opp_fb_per_100": 16.785,
+   "d_ppp_after_dreb": 1.257,
+   "net_rating": -5.94
+  },
+  {
+   "team_tricode": "MIA",
+   "crash_per_miss": 0.413,
+   "big_per_miss": 0.156,
+   "forward_per_miss": 0.13,
+   "guard_per_miss": 0.128,
+   "oreb_pct": 0.267,
+   "opp_fb_per_100": 15.895,
+   "d_ppp_after_dreb": 1.199,
+   "net_rating": 0.065
+  },
+  {
+   "team_tricode": "PHX",
+   "crash_per_miss": 0.414,
+   "big_per_miss": 0.162,
+   "forward_per_miss": 0.121,
+   "guard_per_miss": 0.131,
+   "oreb_pct": 0.263,
+   "opp_fb_per_100": 17.403,
+   "d_ppp_after_dreb": 1.212,
+   "net_rating": -2.811
+  },
+  {
+   "team_tricode": "WAS",
+   "crash_per_miss": 0.42,
+   "big_per_miss": 0.118,
+   "forward_per_miss": 0.14,
+   "guard_per_miss": 0.162,
+   "oreb_pct": 0.271,
+   "opp_fb_per_100": 17.1,
+   "d_ppp_after_dreb": 1.197,
+   "net_rating": -11.697
+  },
+  {
+   "team_tricode": "TOR",
+   "crash_per_miss": 0.429,
+   "big_per_miss": 0.115,
+   "forward_per_miss": 0.177,
+   "guard_per_miss": 0.137,
+   "oreb_pct": 0.305,
+   "opp_fb_per_100": 15.733,
+   "d_ppp_after_dreb": 1.184,
+   "net_rating": -3.86
+  },
+  {
+   "team_tricode": "NOP",
+   "crash_per_miss": 0.436,
+   "big_per_miss": 0.182,
+   "forward_per_miss": 0.137,
+   "guard_per_miss": 0.117,
+   "oreb_pct": 0.3,
+   "opp_fb_per_100": 17.882,
+   "d_ppp_after_dreb": 1.235,
+   "net_rating": -9.014
+  },
+  {
+   "team_tricode": "SAS",
+   "crash_per_miss": 0.441,
+   "big_per_miss": 0.14,
+   "forward_per_miss": 0.198,
+   "guard_per_miss": 0.103,
+   "oreb_pct": 0.279,
+   "opp_fb_per_100": 15.725,
+   "d_ppp_afte
+== unset_defense
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py:31: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+Traceback (most recent call last):
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/run_rest.py", line 33, in attempt
+    res[name] = fn()
+                ^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/run_rest.py", line 75, in <lambda>
+    attempt("unset_defense", lambda: unset.unset_defense(poss, tgu), ru)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py", line 225, in unset_defense
+    b, se = ols(dm[[x]].to_numpy(), dm[y].to_numpy())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/unset.py", line 41, in ols
+    se = np.sqrt(np.diag(s2 * np.linalg.inv((X * sw[:, None]).T @ (X * sw[:, None]))))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 659, in inv
+    ainv = _umath_linalg.inv(a, signature=signature)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathanclark/dev/havn/research/archibald/basketball/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 144, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix

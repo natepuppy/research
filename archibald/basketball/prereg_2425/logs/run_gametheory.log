@@ -1,0 +1,11 @@
+== crash_game
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/code/levers.py:43: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  return pd.read_sql(sql, conn)
+== shot_timing
+== trailing_foul
+== up_three
+== hot_hand_response
+== foul_trouble_offense
+/Users/nathanclark/dev/havn/research/archibald/basketball/prereg_2425/run_gametheory.py:53: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  tg["mg"] = np.where(tg["side"] == "h", tg["home_score"] - tg["away_score"], tg["away_score"] - tg["home_score"])
+done

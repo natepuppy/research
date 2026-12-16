@@ -1,0 +1,12 @@
+levers exit=0 12s
+act exit=0 4s
+early_shots exit=1 2s
+unset exit=1 3s
+more exit=0 6s
+more2 exit=1 5s
+more3 exit=1 4s
+xbase exit=0 128s
+exploit1 exit=1 17s
+exploit2 exit=0 57s
+exploit3 exit=0 65s
+gametheory exit=1 11s

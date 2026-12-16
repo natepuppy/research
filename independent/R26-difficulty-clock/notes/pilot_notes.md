@@ -74,3 +74,33 @@ The contribution is a law, and a precise reading of a live dispute: is the std a
 So the GRPO vs Dr. GRPO dispute about the std term is, for hard prompts, a question about the optimiser. Under Adam the std term should matter only through parameter sharing, where one coordinate's v mixes prompts of different difficulty. That is the one part this model leaves open. The remaining misses (hardest bin, few informative events per v-window) are Jensen effects of a noisy v. Measured T always exceeds predicted there, so the direction is known.
 
 **Odds revision.** 25–30 % (from 15–20 %). The paper is now "the optimiser decides what the std division does", with two exact clocks, and that is more interesting than the SGD clock alone. The LLM check matters even more now. Its prediction is that under Adam the GRPO/Dr. GRPO solve-time ratio by difficulty bin is near 1, not √G, to the extent that per-prompt signal lives in parameters that are effectively private.
+
+## Follow-up 3 result (7 Dec 2026): a mean-field clock for shared parameters
+
+**SUPPORTED** (`results/mf_verdict.txt`). Fresh seeds 300–302; SGD and Adam; (G, λ) ∈ {(4, 0.1), (4, 1), (64, 0.1), (64, 1), (16, 0.3)}.
+- **K15:** 93.3 % of (configuration, normaliser, bin) cells have median T/T_pred in [0.8, 1.25].
+- **K16:** every configuration's solved fraction is predicted to within 0.021, and per-prompt solved/unsolved status agrees for 93.6 % of prompts.
+
+Medians land exactly on 1.00 in many SGD cells because T is recorded every 50 updates and many prompts solve within a few hundred. The per-prompt spread is real:
+- T/T_pred 10th–90th percentiles: 0.80–1.26 (SGD, G = 64, λ = 0.1), 0.50–2.13 (SGD, G = 4, λ = 1) and 0.84–1.24 (Adam, G = 16, λ = 0.3).
+- Exact matches at 50-update resolution: 11–33 % of prompts.
+
+**Reading.** Shared parameters do not make the dynamics unpredictable. Replacing every sampled quantity by its expectation and integrating all prompts jointly predicts:
+- which prompts are never solved (a third at λ = 1; the never-solved share is 0.15–0.48 per bin);
+- when the others are solved, including hard prompts carried by the shared vector at 2–50× their own clock's speed.
+
+Sampling noise, the very thing that defines GRPO's binomial clock, is second order once parameters are shared. The fate of a hard prompt is set by the alignment of its features with the population's expected gradient.
+
+**Reported, not tested: the hardest-bin speed-up.** Measured against predicted:
+- full sharing: 2.00 against 2.12–2.20 (SGD) and 1.08–1.33 against 0.95–1.04 (Adam);
+- SGD, λ = 0.1: 1.80 against 1.98 (G = 4) and 3.94 against 3.74 (G = 64);
+- SGD, G = 16, λ = 0.3: 2.78 against 1.97, a miss.
+
+With full sharing, the GRPO/Dr. GRPO ratio is set by the shared vector's growth rate, which mid-difficulty prompts dominate; there the std division is worth about 1/√(p(1−p)) ≈ 2, whatever G is. That accounts for follow-up 1's collapse of √G to about 2.
+
+**Odds revision.** 30–35 % (from 25–30 %). R26 now has three exact-in-their-regime results:
+1. the SGD clock for private parameters;
+2. the Adam clock, under which the std division does nothing;
+3. a mean-field law that handles sharing for both optimisers and predicts which prompts starve.
+
+The remaining gap is an LLM, where the features are learned rather than fixed and random.

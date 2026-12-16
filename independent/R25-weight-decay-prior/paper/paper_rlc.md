@@ -8,7 +8,7 @@ Weight decay is now standard in value-based deep RL. BBF, SimBa and BRO use Adam
 
 Coupled L2 (SGD, or Adam with the penalty in the loss) has equilibrium \(q = p\bar y/(p+\lambda)\). It shrinks values in proportion to how rarely they are sampled, which is a per-state discount \(\gamma p_s/(p_s+\lambda)\) that compounds along paths. Decoupled AdamW has equilibrium \(\mathbb{E}[g]/\sqrt{\mathbb{E}[g^2]} = \mathrm{wd}\cdot q\). That shrinks values in proportion to the noise of their targets, \(b \approx \mathrm{wd}\, q\, \sigma/\sqrt{Bp}\), with no bias at all when targets are deterministic and no dependence on the learning rate.
 
-In a pre-registered tabular study (1,728 learners), the closed forms predict the learned values with \(r = 1.0000\) (coupled L2, median error 0.03%) and \(r = 0.9997\) (AdamW bias). They predict the greedy choice in 205 of 205 cells. Weight decay makes the agent choose the worse arm in 41 of 216 cells: always the rare arm's cells under L2, always the noisy arm's cells under AdamW. Switching Adam to AdamW therefore exchanges a novelty-averse prior for a risk-averse one. On k-sparse features, the same equilibrium law solved in mean field predicts the AdamW bias as parameters become shared (r = 0.981, slope 1.02, 240 runs). The prior shrinks 2–3× from tabular to 16-of-32 shared features, and a dense MLP shows almost none. The pilot verdict is **supported**. The follow-up verdict is recorded as inconclusive, because its monotonicity test tied its threshold exactly. In learned networks (dense, or a per-state embedding table feeding a shared MLP), a paired measurement finds the AdamW noise prior at the tabular law's shape but about one tenth of its size (r ≥ 0.997, ratio 0.10–0.12). An embedding table does not enlarge it, so the second follow-up is also recorded as inconclusive.
+In a pre-registered tabular study (1,728 learners), the closed forms predict the learned values with \(r = 1.0000\) (coupled L2, median error 0.03%) and \(r = 0.9997\) (AdamW bias). They predict the greedy choice in 205 of 205 cells. Weight decay makes the agent choose the worse arm in 41 of 216 cells: always the rare arm's cells under L2, always the noisy arm's cells under AdamW. Switching Adam to AdamW therefore exchanges a novelty-averse prior for a risk-averse one. On k-sparse features, the same equilibrium law solved in mean field predicts the AdamW bias as parameters become shared (r = 0.981, slope 1.02, 240 runs). The prior shrinks 2–3× from tabular to 16-of-32 shared features, and a dense MLP shows almost none. The pilot verdict is **supported**. The follow-up verdict is recorded as inconclusive, because its monotonicity test tied its threshold exactly. In learned networks (dense, or a per-state embedding table feeding a shared MLP), a paired measurement finds the AdamW noise prior at the tabular law's shape but about one tenth of its size (r ≥ 0.997, ratio 0.10–0.12). An embedding table does not enlarge it, so the second follow-up is also recorded as inconclusive. A third pre-registered follow-up derives the attenuation. It contracts AdamW's per-parameter equilibrium with the network Jacobian, which scales the effective decay by \(\alpha \approx (L+1)/\lVert J_n\rVert_1\), so the prior shrinks as width spreads a value over more parameters. On 8 unseen configurations this predicts the size on average (ratio 0.93) and orders the attenuation (Spearman 0.74), with no fitted constant. It misses the pre-registered correlation threshold (0.864 vs 0.9) and a learning-rate effect, so it is recorded as inconclusive.
 
 ## 1 Introduction
 
@@ -113,9 +113,35 @@ The grid is σ ∈ {0, 1}, ρ ∈ {0.5, 0.1}, wd ∈ {0, 0.1, 0.3}, with 8 seeds
 
 The σ = 0 bias is within ±0.001 in every arm. So K4's null was a matter of precision: its unpaired seed noise was 0.03. In a learned network the AdamW prior keeps its dependence on noise, rarity and decay strength, and is about 10× smaller. At this size it adds at most 2 of 16 wrong greedy choices. The attenuation factor is measured, not derived: a tangent-space version of the mean-field law was unreliable in the probe and was not used. Our working explanation is that shared parameters carry most of each value, so the decay acts on private parameters about 10× smaller than the value itself.
 
+### 4.3 Where the attenuation comes from (pre-registered follow-up)
+
+**The law.** AdamW's equilibrium holds for every parameter: \(\theta_j = -r_j/\mathrm{wd}\), with \(r_j = \mathbb{E}[g_j]/\sqrt{\mathbb{E}[g_j^2]}\). Contracting it with the Jacobian gives \(\sum_j J_{ij} r_j = -\mathrm{wd}\,(J\theta)_i\) for every data pair. For a ReLU network with biases, \(J\theta = (L+1)Q - b_{\text{out}}\).
+
+In the fork only the last Risky pair \(n\) has noisy targets. If the other pairs fit, every parameter that \(n\) touches has the same normalised gradient, and pair \(n\)'s equation becomes the tabular law with \(\mathrm{wd}_{\text{eff}} = \alpha\,\mathrm{wd}\), where \(\alpha = (J\theta)_n/(Q_n \lVert J_n\rVert_1) \approx (L+1)/\lVert J_n\rVert_1\). For one-hot features \(\alpha = 1\).
+
+The intuition is that Adam moves every parameter by about the same step. A value spread over many parameters therefore needs only a small error to balance the decay. We measure \(\alpha\) on the noise-free (\(\sigma = 0\)) network with the same configuration, seed and decay. A one-seed probe chose this predictor and the thresholds.
+
+**Test.** Eight configurations not used before: \(H \in \{16, \dots, 256\}\), one or two hidden layers, \(\mathrm{lr} \in \{5\cdot10^{-4}, 10^{-3}, 2\cdot10^{-3}\}\), \(D \in \{1, 3, 5\}\), \(\rho \in \{0.1, \dots, 0.5\}\). The grid is \(\sigma \in \{0, 1\}\) × wd ∈ {0, 0.1, 0.3} × 6 fresh seeds, 288 learners, with paired measurement.
+
+- **K13 (failed).** Pearson(predicted, measured NIB) over 16 cells is 0.864, against a threshold of 0.9. The through-origin ratio of measured to predicted is 0.93, inside [0.6, 1.5].
+- **K14 (passed).** \(\alpha\) orders the measured attenuation across the 8 configurations: Spearman 0.74, threshold 0.7.
+
+| config | H16 | H32, D = 5 | H64, D = 1 | H64, lr 2e-3 | H32, 2 layers | H128, lr 5e-4 | H128, 2 layers | H256 |
+|---|---|---|---|---|---|---|---|---|
+| measured attenuation | 0.151 | 0.127 | 0.103 | 0.163 | 0.057 | 0.056 | 0.061 | 0.011 |
+| predicted \(\alpha\) | 0.138 | 0.102 | 0.077 | 0.083 | 0.080 | 0.055 | 0.041 | 0.046 |
+
+**Reading.**
+- The law halves the error of a constant 0.1 factor: RMSE 0.0061 against 0.0103, and Pearson 0.86 against 0.56.
+- It accounts for the attenuation's dependence on width and depth.
+- It has no learning rate in it, yet the attenuation grows with the learning rate: 2× \(\alpha\) at lr \(2\cdot10^{-3}\), as also seen in the probe.
+- It over-predicts at \(H = 256\), where the measured prior is indistinguishable from zero.
+
+So the attenuation is partly derived rather than merely fitted. It also implies that at production widths the AdamW noise prior on shared-torso values is small, and that the prior matters where values sit on parameters private to a pair.
+
 ## 5 Discussion
 
-**Scope.** The laws are exact for parameters private to a state–action pair: per-action output heads, embedding tables, tile and sparse codes, linear RL on one-hot or near-orthogonal features. In dense networks the coupled-L2 effect persists in a different form, and the AdamW effect fades. §4.1 shows the AdamW effect decays smoothly and predictably between the two. §4.2 shows that in learned networks it keeps the law's shape at about a tenth of its size, with or without an embedding table.
+**Scope.** The laws are exact for parameters private to a state–action pair: per-action output heads, embedding tables, tile and sparse codes, linear RL on one-hot or near-orthogonal features. In dense networks the coupled-L2 effect persists in a different form, and the AdamW effect fades. §4.1 shows the AdamW effect decays smoothly and predictably between the two. §4.2 shows that in learned networks it keeps the law's shape at about a tenth of its size, with or without an embedding table, and §4.3 traces that factor to \((L+1)/\lVert J_n\rVert_1\), which shrinks with width.
 
 **Relation to prior work.**
 - Amit et al. (2020) cover coupled L2 globally.

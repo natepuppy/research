@@ -1,0 +1,668 @@
+{
+  "early_shots": {
+    "def_reb": {
+      "early_shots": 22661,
+      "half_court_ppp_same_start": 1.2674455445544555,
+      "early_by_zone": [
+        {
+          "zone": "mid-range (14+ ft, 2)",
+          "early_shots": 937,
+          "share_of_early_shots": 0.041348572437226956,
+          "fg_pct": 0.439701173959445,
+          "points_per_shot": 0.87940234791889,
+          "possession_ppp": 1.0426894343649946,
+          "se": 0.034141284066522185,
+          "vs_half_court": -0.22475611018946084
+        },
+        {
+          "zone": "paint (5-14 ft)",
+          "early_shots": 3369,
+          "share_of_early_shots": 0.1486695203212568,
+          "fg_pct": 0.4431582071831404,
+          "points_per_shot": 0.8863164143662808,
+          "possession_ppp": 1.1469278717720393,
+          "se": 0.018615947990201533,
+          "vs_half_court": -0.12051767278241621
+        },
+        {
+          "zone": "rim (<5 ft)",
+          "early_shots": 7964,
+          "share_of_early_shots": 0.35144080137681477,
+          "fg_pct": 0.6672526368658965,
+          "points_per_shot": 1.334505273731793,
+          "possession_ppp": 1.5544952285283777,
+          "se": 0.010622125522506772,
+          "vs_half_court": 0.2870496839739223
+        },
+        {
+          "zone": "three",
+          "early_shots": 10391,
+          "share_of_early_shots": 0.4585411058647015,
+          "fg_pct": 0.3764796458473679,
+          "points_per_shot": 1.1294389375421037,
+          "possession_ppp": 1.3228755653931286,
+          "se": 0.014217013194046472,
+          "vs_half_court": 0.0554300208386731
+        }
+      ],
+      "late_by_zone": [
+        {
+          "zone": "mid-range (14+ ft, 2)",
+          "shots": 2539,
+          "fg_pct": 0.43284757778653016,
+          "points_per_shot": 0.8656951555730603,
+          "possession_ppp": 0.9913351713272942
+        },
+        {
+          "zone": "paint (5-14 ft)",
+          "shots": 6173,
+          "fg_pct": 0.4407905394459744,
+          "points_per_shot": 0.8815810788919488,
+          "possession_ppp": 1.1093471569739186
+        },
+        {
+          "zone": "rim (<5 ft)",
+          "shots": 5868,
+          "fg_pct": 0.6467280163599182,
+          "points_per_shot": 1.2934560327198363,
+          "possession_ppp": 1.4812542603953647
+        },
+        {
+          "zone": "three",
+          "shots": 10670,
+          "fg_pct": 0.37760074976569824,
+          "points_per_shot": 1.1328022492970946,
+          "possession_ppp": 1.307029053420806
+        }
+      ],
+      "early_zone_mix": {
+        "three": 0.459,
+        "rim (<5 ft)": 0.351,
+        "paint (5-14 ft)": 0.149,
+        "mid-range (14+ ft, 2)": 0.041
+      },
+      "late_zone_mix": {
+        "three": 0.423,
+        "paint (5-14 ft)": 0.244,
+        "rim (<5 ft)": 0.232,
+        "mid-range (14+ ft, 2)": 0.101
+      }
+    },
+    "steal": {
+      "early_shots": 8298,
+      "half_court_ppp_same_start": 1.269183548189073,
+      "early_by_zone": [
+        {
+          "zone": "mid-range (14+ ft, 2)",
+          "early_shots": 123,
+          "share_of_early_shots": 0.01482284887924801,
+          "fg_pct": 0.6016260162601627,
+          "points_per_shot": 1.2032520325203253,
+          "possession_ppp": 1.3495934959349594,
+          "se": 0.0894127179134485,
+          "vs_half_court": 0.08040994774588639
+        },
+        {
+          "zone": "paint (5-14 ft)",
+          "early_shots": 863,
+          "share_of_early_shots": 0.10400096408773199,
+          "fg_pct": 0.541135573580533,
+          "points_per_shot": 1.082271147161066,
+          "possession_ppp": 1.3325608342989572,
+          "se": 0.034812650669486946,
+          "vs_half_court": 0.06337728610988425
+        },
+        {
+          "zone": "rim (<5 ft)",
+          "early_shots": 4686,
+          "share_of_early_shots": 0.5647143890093999,
+          "fg_pct": 0.763764404609475,
+          "points_per_shot": 1.52752880921895,
+          "possession_ppp": 1.7163892445582587,
+          "se": 0.011856260754398058,
+          "vs_half_court": 0.4472056963691857
+        },
+        {
+          "zone": "three",
+          "early_shots": 2626,
+          "share_of_early_shots": 0.3164617980236201,
+          "fg_pct": 0.3834729626808835,
+          "points_per_shot": 1.1504188880426505,
+          "possession_ppp": 1.3838537699923839,
+          "se": 0.028392990032389855,
+          "vs_half_court": 0.11467022180331088
+        }
+      ],
+      "late_by_zone": [
+        {
+          "zone": "mid-range (14+ ft, 2)",
+          "shots": 335,
+          "fg_pct": 0.3970149253731343,
+          "points_per_shot": 0.7940298507462686,
+          "possession_ppp": 0.9313432835820895
+        },
+        {
+          "zone": "paint (5-14 ft)",
+          "shots": 749,
+          "fg_pct": 0.43658210947930576,
+          "points_per_shot": 0.8731642189586115,
+          "possession_ppp": 1.0841121495327102
+        },
+        {
+          "zone": "rim (<5 ft)",
+          "shots": 764,
+          "fg_pct": 0.6465968586387435,
+          "points_per_shot": 1.293193717277487,
+          "possession_ppp": 1.468586387434555
+        },
+        {
+          "zone": "three",
+          "shots": 1410,
+          "fg_pct": 0.3851063829787234,
+          "points_per_shot": 1.1553191489361703,
+          "possession_ppp": 1.3397163120567377
+        }
+      ],
+      "early_zone_mix": {
+        "rim (<5 ft)": 0.565,
+        "three": 0.316,
+        "paint (5-14 ft)": 0.104,
+        "mid-range (14+ ft, 2)": 0.015
+      },
+      "late_zone_mix": {
+        "three": 0.433,
+        "rim (<5 ft)": 0.234,
+        "paint (5-14 ft)": 0.23,
+        "mid-range (14+ ft, 2)": 0.103
+      }
+    },
+    "made_fg": {
+      "early_shots": 3013,
+      "half_court_ppp_same_start": 1.2504613227044583,
+      "early_by_zone": [
+        {
+          "zone": "mid-range (14+ ft, 2)",
+          "early_shots": 123,
+          "share_of_early_shots": 0.04082309990043147,
+          "fg_pct": 0.5121951219512195,
+          "points_per_shot": 1.024390243902439,
+          "possession_ppp": 1.2032520325203253,
+          "se": 0.09724949165427711,
+          "vs_half_court": -0.047209290184133
+        },
+        {
+          "zone": "paint (5-14 ft)",
+          "early_shots": 506,
+          "share_of_early_shots": 0.16793893129770993,
+          "fg_pct": 0.4051383399209486,
+          "points_per_shot": 0.8102766798418972,
+          "possession_ppp": 1.0691699604743083,
+          "se": 0.04983356054741085,
+          "vs_half_court": -0.18129136223014997
+        },
+        {
+          "zone": "rim (<5 ft)",
+          "early_shots": 1083,
+          "share_of_early_shots": 0.35944241619648193,
+          "fg_pct": 0.541089566020314,
+          "points_per_shot": 1.082179132040628,
+          "possession_ppp": 1.3259464450600185,
+          "se": 0.032816453919818744,
+          "vs_half_court": 0.07548512235556015
+        },
+        {
+          "zone": "three",
+          "early_shots": 1301,
+          "share_of_early_shots": 0.4317955526053767,
+          "fg_pct": 0.3520368946963874,
+          "points_per_shot": 1.056110684089162,
+          "possession_ppp": 1.212913143735588,
+          "se": 0.03989597319112607,
+          "vs_half_court": -0.037548178968870305
+        }
+      ],
+      "late_by_zone": [
+        {
+          "zone": "mid-range (14+ ft, 2)",
+          "shots": 5326,
+          "fg_pct": 0.4123169357867067,
+          "points_per_shot": 0.8246338715734134,
+          "possession_ppp": 0.9928651896357491
+        },
+        {
+          "zone": "paint (5-14 ft)",
+          "shots": 12713,
+          "fg_pct": 0.43750491622748366,
+          "points_per_shot": 0.8750098324549673,
+          "possession_ppp": 1.0935263116494927
+        },
+        {
+          "zone": "rim (<5 ft)",
+          "shots": 12412,
+          "fg_pct": 0.6367225265871737,
+          "points_per_shot": 1.2734450531743473,
+          "possession_ppp": 1.4763938124395746
+        },
+        {
+          "zone": "three",
+          "shots": 23741,
+          "fg_pct": 0.365864959353018,
+          "points_per_shot": 1.0975948780590539,
+          "possession_ppp": 1.2741670527778948
+        }
+      ],
+      "early_zone_mix": {
+        "three": 0.432,
+        "rim (<5 ft)": 0.359,
+        "paint (5-14 ft)": 0.168,
+        "mid-range (14+ ft, 2)": 0.041
+      },
+      "late_zone_mix": {
+        "three": 0.438,
+        "paint (5-14 ft)": 0.235,
+        "rim (<5 ft)": 0.229,
+        "mid-range (14+ ft, 2)": 0.098
+      }
+    },
+    "made_ft": {
+      "early_shots": 718,
+      "half_court_ppp_same_start": 1.2623006160857457,
+      "early_by_zone": [
+        {
+          "zone": "mid-range (14+ ft, 2)",
+          "early_shots": 39,
+          "share_of_early_shots": 0.054317548746518104,
+          "fg_pct": 0.5384615384615384,
+          "points_per_shot": 1.0769230769230769,
+          "possession_ppp": 1.3076923076923077,
+          "se": 0.17290814983046654,
+          "vs_half_court": 0.04539169160656198
+        },
+        {
+          "zone": "paint (5-14 ft)",
+          "early_shots": 132,
+          "share_of_early_shots": 0.18384401114206128,
+          "fg_pct": 0.42424242424242425,
+          "points_per_shot": 0.8484848484848485,
+          "possession_ppp": 1.1590909090909092,
+          "se": 0.0948778055912837,
+          "vs_half_court": -0.10320970699483656
+        },
+        {
+          "zone": "rim (<5 ft)",
+          "early_shots": 210,
+          "share_of_early_shots": 0.2924791086350975,
+          "fg_pct": 0.5857142857142857,
+          "points_per_shot": 1.1714285714285715,
+          "possession_ppp": 1.4333333333333333,
+          "se": 0.07168935458222646,
+          "vs_half_court": 0.17103271724758762
+        },
+        {
+          "zone": "three",
+          "early_shots": 337,
+          "share_of_early_shots": 0.46935933147632314,
+          "fg_pct": 0.314540059347181,
+          "points_per_shot": 0.9436201780415431,
+          "possession_ppp": 1.1572700296735905,
+          "se": 0.07650015679674121,
+          "vs_half_court": -0.10503058641215524
+        }
+      ],
+      "late_by_zone": [
+        {
+          "zone": "mid-range (14+ ft, 2)",
+          "shots": 1254,
+          "fg_pct": 0.41148325358851673,
+          "points_per_shot": 0.8229665071770335,
+          "possession_ppp": 1.0047846889952152
+        },
+        {
+          "zone": "paint (5-14 ft)",
+          "shots": 2881,
+          "fg_pct": 0.45192641443943077,
+          "points_per_shot": 0.9038528288788615,
+          "possession_ppp": 1.121485595279417
+        },
+        {
+          "zone": "rim (<5 ft)",
+          "shots": 2716,
+          "fg_pct": 0.6347569955817378,
+          "points_per_shot": 1.2695139911634756,
+          "possession_ppp": 1.4845360824742269
+        },
+        {
+          "zone": "three",
+          "shots": 4998,
+          "fg_pct": 0.36134453781512604,
+          "points_per_shot": 1.084033613445378,
+          "possession_ppp": 1.2873149259703882
+        }
+      ],
+      "early_zone_mix": {
+        "three": 0.469,
+        "rim (<5 ft)": 0.292,
+        "paint (5-14 ft)": 0.184,
+        "mid-range (14+ ft, 2)": 0.054
+      },
+      "late_zone_mix": {
+        "three": 0.422,
+        "paint (5-14 ft)": 0.243,
+        "rim (<5 ft)": 0.229,
+        "mid-range (14+ ft, 2)": 0.106
+      }
+    },
+    "dead_tov": {
+      "early_shots": 837,
+      "half_court_ppp_same_start": 1.2693053938688397,
+      "early_by_zone": [
+        {
+          "zone": "mid-range (14+ ft, 2)",
+          "early_shots": 59,
+          "share_of_early_shots": 0.07048984468339307,
+          "fg_pct": 0.4406779661016949,
+          "points_per_shot": 0.8813559322033898,
+          "possession_ppp": 0.8983050847457628,
+          "se": 0.12950229605666966,
+          "vs_half_court": -0.3710003091230769
+        },
+        {
+          "zone": "paint (5-14 ft)",
+          "early_shots": 164,
+          "share_of_early_shots": 0.1959378733572282,
+          "fg_pct": 0.4878048780487805,
+          "points_per_shot": 0.975609756097561,
+          "possession_ppp": 1.2682926829268293,
+          "se": 0.0856699229642703,
+          "vs_half_court": -0.0010127109420103864
+        },
+        {
+          "zone": "rim (<5 ft)",
+          "early_shots": 220,
+          "share_of_early_shots": 0.2628434886499403,
+          "fg_pct": 0.6090909090909091,
+          "points_per_shot": 1.2181818181818183,
+          "possession_ppp": 1.3863636363636365,
+          "se": 0.07030726179275329,
+          "vs_half_court": 0.1170582424947968
+        },
+        {
+          "zone": "three",
+          "early_shots": 394,
+          "share_of_early_shots": 0.47072879330943845,
+          "fg_pct": 0.39847715736040606,
+          "points_per_shot": 1.1954314720812182,
+          "possession_ppp": 1.3959390862944163,
+          "se": 0.07444891037563679,
+          "vs_half_court": 0.12663369242557665
+        }
+      ],
+      "late_by_zone": [
+        {
+          "zone": "mid-range (14+ ft, 2)",
+          "shots": 831,
+          "fg_pct": 0.4175691937424789,
+          "points_per_shot": 0.8351383874849578,
+          "possession_ppp": 0.9747292418772563
+        },
+        {
+          "zone": "paint (5-14 ft)",
+          "shots": 1895,
+          "fg_pct": 0.44432717678100264,
+          "points_per_shot": 0.8886543535620053,
+          "possession_ppp": 1.1134564643799472
+        },
+        {
+          "zone": "rim (<5 ft)",
+          "shots": 1840,
+          "fg_pct": 0.6581521739130435,
+          "points_per_shot": 1.316304347826087,
+          "possession_ppp": 1.5
+        },
+        {
+          "zone": "three",
+          "shots": 3165,
+          "fg_pct": 0.3696682464454976,
+          "points_per_shot": 1.1090047393364928,
+          "possession_ppp": 1.3058451816745655
+        }
+      ],
+      "early_zone_mix": {
+        "three": 0.471,
+        "rim (<5 ft)": 0.263,
+        "paint (5-14 ft)": 0.196,
+        "mid-range (14+ ft, 2)": 0.07
+      },
+      "late_zone_mix": {
+        "three": 0.409,
+        "paint (5-14 ft)": 0.245,
+        "rim (<5 ft)": 0.238,
+        "mid-range (14+ ft, 2)": 0.107
+      }
+    },
+    "rule_summary": {
+      "def_reb": {
+        "early_ppp": 1.1926244418720027,
+        "early_tov_rate": 0.14493137092773276,
+        "slow_ppp": 1.153835983208277,
+        "slow_tov_rate": 0.12157471986249298
+      },
+      "steal": {
+        "early_ppp": 1.3850004722773213,
+        "early_tov_rate": 0.11599131009728912,
+        "slow_ppp": 1.1563691838291381,
+        "slow_tov_rate": 0.11721332316297992
+      },
+      "made_fg": {
+        "early_ppp": 0.9665799479687812,
+        "early_tov_rate": 0.25715429257554534,
+        "slow_ppp": 1.1251067527680805,
+        "slow_tov_rate": 0.13578952099845676
+      }
+    },
+    "after_rebound_curve": [
+      {
+        "zone": "mid-range (14+ ft, 2)",
+        "sec_bin": "0-4",
+        "mean": 1.048,
+        "count": 105
+      },
+      {
+        "zone": "mid-range (14+ ft, 2)",
+        "sec_bin": "4-8",
+        "mean": 1.049,
+        "count": 823
+      },
+      {
+        "zone": "mid-range (14+ ft, 2)",
+        "sec_bin": "8-12",
+        "mean": 1.045,
+        "count": 999
+      },
+      {
+        "zone": "mid-range (14+ ft, 2)",
+        "sec_bin": "12-16",
+        "mean": 1.021,
+        "count": 719
+      },
+      {
+        "zone": "mid-range (14+ ft, 2)",
+        "sec_bin": "16-24",
+        "mean": 0.898,
+        "count": 755
+      },
+      {
+        "zone": "paint (5-14 ft)",
+        "sec_bin": "0-4",
+        "mean": 1.181,
+        "count": 636
+      },
+      {
+        "zone": "paint (5-14 ft)",
+        "sec_bin": "4-8",
+        "mean": 1.15,
+        "count": 2692
+      },
+      {
+        "zone": "paint (5-14 ft)",
+        "sec_bin": "8-12",
+        "mean": 1.147,
+        "count": 2565
+      },
+      {
+        "zone": "paint (5-14 ft)",
+        "sec_bin": "12-16",
+        "mean": 1.098,
+        "count": 1862
+      },
+      {
+        "zone": "paint (5-14 ft)",
+        "sec_bin": "16-24",
+        "mean": 1.065,
+        "count": 1613
+      },
+      {
+        "zone": "rim (<5 ft)",
+        "sec_bin": "0-4",
+        "mean": 1.65,
+        "count": 3130
+      },
+      {
+        "zone": "rim (<5 ft)",
+        "sec_bin": "4-8",
+        "mean": 1.505,
+        "count": 4678
+      },
+      {
+        "zone": "rim (<5 ft)",
+        "sec_bin": "8-12",
+        "mean": 1.506,
+        "count": 2851
+      },
+      {
+        "zone": "rim (<5 ft)",
+        "sec_bin": "12-16",
+        "mean": 1.491,
+        "count": 1658
+      },
+      {
+        "zone": "rim (<5 ft)",
+        "sec_bin": "16-24",
+        "mean": 1.405,
+        "count": 1233
+      },
+      {
+        "zone": "three",
+        "sec_bin": "0-4",
+        "mean": 1.339,
+        "count": 3017
+      },
+      {
+        "zone": "three",
+        "sec_bin": "4-8",
+        "mean": 1.316,
+        "count": 7349
+      },
+      {
+        "zone": "three",
+        "sec_bin": "8-12",
+        "mean": 1.31,
+        "count": 4911
+      },
+      {
+        "zone": "three",
+        "sec_bin": "12-16",
+        "mean": 1.331,
+        "count": 3093
+      },
+      {
+        "zone": "three",
+        "sec_bin": "16-24",
+        "mean": 1.266,
+        "count": 2449
+      }
+    ]
+  },
+  "flips": {
+    "sample_games": 1074,
+    "per_possession_gains": {
+      "stop_pushing_after_opponent_score": 0.10586882658162144,
+      "push_after_rebound": 0.0419374745620813
+    },
+    "sample_scenarios": {
+      "A. never push after being scored on": {
+        "team_games": 2148,
+        "losses": 1074,
+        "flipped": 4.0,
+        "flipped_per_82_games_one_team": 0.1527001862197393,
+        "mean_shift_points": 0.4279604381788729,
+        "assumption": "every early possession after an opponent score becomes a normal one; gain 0.106 per possession, 4.0 such possessions per game"
+      },
+      "B. push after 25% more of defensive rebounds": {
+        "team_games": 2148,
+        "losses": 1074,
+        "flipped": 0.0,
+        "flipped_per_82_games_one_team": 0.0,
+        "mean_shift_points": 0.1881914885027475,
+        "assumption": "25% of slow after-rebound possessions become early at the league-average early gain of 0.042; 17.9 slow after-rebound possessions per game. Assumes the extra pushes are as good as the ones teams already choose, which is optimistic."
+      },
+      "B. push after 50% more of defensive rebounds": {
+        "team_games": 2148,
+        "losses": 1074,
+        "flipped": 0.0,
+        "flipped_per_82_games_one_team": 0.0,
+        "mean_shift_points": 0.376382977005495,
+        "assumption": "50% of slow after-rebound possessions become early at the league-average early gain of 0.042; 17.9 slow after-rebound possessions per game. Assumes the extra pushes are as good as the ones teams already choose, which is optimistic."
+      },
+      "A + B(25%)": {
+        "team_games": 2148,
+        "losses": 1074,
+        "flipped": 5.0,
+        "flipped_per_82_games_one_team": 0.19087523277467414,
+        "mean_shift_points": 0.6161519266816203,
+        "assumption": "both rules"
+      },
+      "C. +0.05 crashers per miss": {
+        "team_games": 2148,
+        "losses": 1074,
+        "flipped": 0.0,
+        "flipped_per_82_games_one_team": 0.0,
+        "mean_shift_points": 0.5954203910614525,
+        "assumption": "+0.05 bodies near the ball per own miss (league SD within team is 0.14; median-to-top-8 is about 0.10). Net +12.1 per 100 possessions per unit, SE 3.7. Applied to the team's own possessions."
+      },
+      "C. +0.10 crashers per miss": {
+        "team_games": 2148,
+        "losses": 1074,
+        "flipped": 50.0,
+        "flipped_per_82_games_one_team": 1.908752327746741,
+        "mean_shift_points": 1.190840782122905,
+        "assumption": "+0.10 bodies near the ball per own miss (league SD within team is 0.14; median-to-top-8 is about 0.10). Net +12.1 per 100 possessions per unit, SE 3.7. Applied to the team's own possessions."
+      },
+      "A + B(25%) + C(0.10)": {
+        "team_games": 2148,
+        "losses": 1074,
+        "flipped": 60.0,
+        "flipped_per_82_games_one_team": 2.2905027932960893,
+        "mean_shift_points": 1.8069927088045257,
+        "assumption": "all three"
+      }
+    },
+    "full_season_rebounding": {
+      "+0.05 crashers per miss": {
+        "team_games": 0,
+        "losses": 0,
+        "flipped": 0,
+        "flipped_per_team_per_season": 0.0,
+        "by_team": {}
+      },
+      "+0.10 crashers per miss": {
+        "team_games": 0,
+        "losses": 0,
+        "flipped": 0,
+        "flipped_per_team_per_season": 0.0,
+        "by_team": {}
+      }
+    },
+    "reading": "Flipped = a loss that becomes a win when the estimated point shift is added to the final margin, one team adopting while the opponent does not. Margins are whole-game, so overtime games count at their final margin."
+  }
+}

@@ -8,7 +8,7 @@ How many updates does a prompt need before reinforcement learning with verifiabl
 
 Without the division (Dr. GRPO), \(T \approx 1/(\eta p_0)\), whatever \(G\) is. With it (GRPO), the clock has two regimes. Above \(p_0 \approx 1/(4G)\) it tends to \(2/(\eta\sqrt{p_0})\). Below, almost every informative group contains a single success with advantage \(\sqrt{G-1}\), and \(T \approx 1/(\eta\sqrt{G}\,p_0)\). There the exponent returns to \(-1\), and the whole benefit of normalisation is a factor \(\sqrt{G}\).
 
-In a pre-registered study of 28,000 simulated prompts the measured median solve time matches the clock to within 2.3% in all 70 main cells (median ratio 1.004). It matches 60 of 60 local exponents to within 0.02 except one, and the dependence on \(G\) on hard prompts to within 0.005 (−0.538 measured, −0.533 predicted). It still holds within 14% at a step size ten times larger, and in an 8-answer softmax. On hard prompts the measured GRPO/Dr. GRPO speed-up is 2.32, 2.99, 4.06, 5.66 and 7.77 for \(G = 4 \ldots 64\), against \(\sqrt{G}\) = 2.00 … 8.00. The pilot verdict is **supported**. A pre-registered follow-up bounds the scope. The clock degrades monotonically with parameter sharing and already fails when 10% of each prompt's drift is shared. Adam on private parameters removes the √G ratio entirely (measured 0.90–1.00), and at this step size the PPO clip changes nothing. The follow-up verdict is **inconclusive**. A second follow-up derives the Adam clock by iterating Adam's recursion on the expected binomial moments, which needs no fitted constant. It predicts solve times within [0.8, 1.25] in 96.7% of cells on fresh seeds, group sizes, step sizes and β₂. Under Adam, GRPO and Dr. GRPO solve hard prompts at the same rate (ratio 0.97–1.00), both as 1/√(G·p₀). The verdict is **supported**.
+In a pre-registered study of 28,000 simulated prompts the measured median solve time matches the clock to within 2.3% in all 70 main cells (median ratio 1.004). It matches 60 of 60 local exponents to within 0.02 except one, and the dependence on \(G\) on hard prompts to within 0.005 (−0.538 measured, −0.533 predicted). It still holds within 14% at a step size ten times larger, and in an 8-answer softmax. On hard prompts the measured GRPO/Dr. GRPO speed-up is 2.32, 2.99, 4.06, 5.66 and 7.77 for \(G = 4 \ldots 64\), against \(\sqrt{G}\) = 2.00 … 8.00. The pilot verdict is **supported**. A pre-registered follow-up bounds the scope. The clock degrades monotonically with parameter sharing and already fails when 10% of each prompt's drift is shared. Adam on private parameters removes the √G ratio entirely (measured 0.90–1.00), and at this step size the PPO clip changes nothing. The follow-up verdict is **inconclusive**. A second follow-up derives the Adam clock by iterating Adam's recursion on the expected binomial moments, which needs no fitted constant. It predicts solve times within [0.8, 1.25] in 96.7% of cells on fresh seeds, group sizes, step sizes and β₂. Under Adam, GRPO and Dr. GRPO solve hard prompts at the same rate (ratio 0.97–1.00), both as 1/√(G·p₀). The verdict is **supported**. A third follow-up integrates the expected dynamics of all prompts jointly. With shared parameters, under SGD or Adam, it predicts median solve times (93% of cells within band) and which prompts starve (94% per-prompt agreement).
 
 ## 1 Introduction
 
@@ -106,6 +106,21 @@ We derived the law after seeing §3.4's Adam runs. We then tested it on fresh se
 | quasi-static law lr·(B/M)·E[Δ]/√E[Δ²] | T/T_qs 0.61–1.22; v's lag must be modelled |
 
 Both pre-registered tests passed. The misses (up to 1.34) are all in the hardest bin with few informative groups per v-window, where a noisy v̂ makes Adam slower than its expected-moment recursion.
+
+### 3.6 Shared parameters: a mean-field clock (pre-registered follow-up)
+
+With shared features, logit_x = c_x + θ_x + θ_s·f(x). We replace every sampled quantity by its expectation and integrate all M prompts jointly:
+- **SGD:** θ_s += η_s M⁻¹ Σ_y E[Δ_y] f(y).
+- **Adam:** Adam's recursion on E[g] and E[g²] = E[g]² + Var[g].
+
+A prompt's predicted solve time is the first time c_x + θ_x + θ_s·f(x) ≥ 0; if that never happens, it is predicted to starve. The model has no fitted constant.
+
+On fresh seeds, for SGD and Adam with (G, λ) ∈ {(4, 0.1), (4, 1), (64, 0.1), (64, 1), (16, 0.3)}:
+- 93.3% of cells have median T/T_pred in [0.8, 1.25];
+- every configuration's solved fraction is predicted to within 0.021;
+- each prompt's solved/unsolved fate agrees for 93.6% of prompts.
+
+Both pre-registered tests passed. Per-prompt scatter is real (10th–90th percentile of T/T_pred is 0.5–2.1 under full sharing with SGD), but the population is predicted. Under full sharing the GRPO/Dr. GRPO speed-up is about 2 for every G, because mid-difficulty prompts drive the shared vector and there the std division is worth 1/√(p(1−p)).
 
 ## 4 Discussion
 

@@ -97,3 +97,39 @@ Accuracy improves with c and levels off. Median Q-RMSE was 35 → 11–12 (top-k
 3. **Reachability bound (reported).** Adam's per-step cap guarantees no divergence below c ≈ 2 (lr = 10⁻³) and c ≈ 0.66 (lr = 3·10⁻³). The observed stability goes far beyond that bound, so the bound is not the explanation.
 
 **Odds revision.** 30–40 % (from 35–45 %). The causal story survives in a sharper form: fixed, not small. But the dose-response test failed, and the target-network result narrows the practical scope to target-free critics. The paper must state both.
+
+## Follow-up 3 result (7 Dec 2026): fixed vs bounded vs growing norm, and growth as a predictor
+
+**INCONCLUSIVE** (`results/growth_verdict.txt`). K11 failed and K12 held, as pre-registered. Settings: lr = 3·10⁻³, γ = 0.99, no target network, random family, fresh seeds 400–419, 20 runs per cell.
+
+**K11: failed on clause (a).**
+- (a) Every ball cell ≤ 5 %: failed. The maximum was 0.30 (top-k, c = 32).
+- (b) Mean grow minus mean ball ≥ 0.20: passed (0.408 − 0.067 = 0.342).
+
+Divergence rate (top-k | dense; 20 runs each):
+
+| c | fixed ‖φ‖ = c | ball ‖φ‖ ≤ c | growing cap c(1 + t/2000) |
+|---|---|---|---|
+| 1 | 0.00 \| 0.00 | 0.00 \| 0.00 | 0.15 \| 0.00 |
+| 8 | 0.00 \| 0.00 | 0.00 \| 0.00 | 0.45 \| 0.50 |
+| 32 | **0.15 \| 0.05** | **0.30 \| 0.10** | 0.65 \| 0.70 |
+| unconstrained | 0.65 \| 0.75 | | |
+
+The initial mean ‖φ‖ is about 6.5 (top-k) and 7.8 (dense). The ball arms at c = 1 and c = 8 end pinned at their cap: final median ‖φ‖ is 1.0 and 8.0, and the c = 1 ball runs are numerically identical to fixed c = 1. In practice those arms are fixed-norm arms. Only at c = 32 does the ball let the norm move, and it climbs to the cap (median final 31–32).
+
+Growing-cap runs at c = 8 and 32 diverged once the cap had reached about 30–250. The median cap at divergence was about 65 (dense) and about 85 (top-k). The three top-k runs that diverged at c = 1 did so late (updates 18 700–19 900), with the cap at 10–11.
+
+**K12: held.**
+- Pooled over `dense`, `topk` and `sem_semi+scale` (60 runs, 48 diverged), the AUC of G = ‖φ‖(500)/‖φ‖(0) was 0.856 (≥ 0.80).
+- Precedence: the norm doubled before |Q| passed R/(1−γ) in 48/48 diverging runs. Median t_φ was 200 vs t_Q 350 (dense), 200 vs 650 (top-k) and 50 vs 150 (SEM × scale).
+
+Caveats (reported, not part of the verdict):
+- The pooled AUC is helped by `sem_semi+scale`. All 20 of those runs diverged, with G ≈ 140–220 against 3–5 for the others. Within arm, AUC was 0.91 for dense and 0.69 for top-k. Pooled over dense and top-k only, it was 0.75.
+- Precedence is not specific. All 12 stable unconstrained runs also doubled their feature norm. Growth is necessary in these data, but early growth alone does not separate top-k runs well.
+
+**Reading.**
+1. **Follow-up 2's "fixed, not small" was too strong.** A fixed norm of 32 diverges (0.15 top-k, 0.05 dense). Follow-up 2 tested only up to 16, where nothing diverged. So size matters, with a threshold between 16 and 32 at lr = 3·10⁻³. Bounding the norm does not help if the bound is large: ball at 32 behaves like fixed at 32, or slightly worse (0.30 / 0.10).
+2. **"Cannot grow" is not the mechanism by itself; "cannot get large" is.** The growing cap is unstable roughly in proportion to how high the cap gets before the run ends (c = 1 → 11: 0.15 / 0.00; c = 8 → 88: 0.45 / 0.50; c = 32 → 352: 0.65 / 0.70, about the unconstrained rate). Unconstrained critics diverge because their features grow quickly, about 3–4× in 500 updates, to norms of 50–100, which is the range where even fixed or capped features become unsafe.
+3. **Revised claim.** In target-free critics, stability follows a feature norm that is held at a moderate level (here ≤ 8–16, against an initial norm of about 7). Free features grow past that level within a few hundred updates, before Q blows up. This is a dose-response in the norm, as follow-up 2 originally predicted, but its transition lies above the range follow-up 2 tested. It is consistent with the PQN-style reading that normalisation works by capping the norm's scale.
+
+**Odds revision.** 30–40 % (unchanged). The verdict is mixed and the claim moves again. That costs credibility unless the paper presents the three follow-ups as one dose-response story. On the other side, the mechanism is now cleaner: a threshold in ‖φ‖, early growth that precedes blow-up in every diverging run, and a growing cap that reproduces unconstrained divergence.
