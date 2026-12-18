@@ -1,0 +1,29 @@
+60 rows from 6 seeds
+code/followup_ensflip.py:113: RuntimeWarning: All-NaN slice encountered
+  rho_C = float(np.nanmedian(rC)); rho_S = float(np.nanmedian(rS))
+KILL TEST: KILLED. K9 (predictor C, in-loop FQE of pi*) agreement with ensemble shaped greedy action on shaped runs 0.845 vs invariance 0.851: margin -0.006 (>= +0.03) -> False; ensemble replicate ceiling 0.831. K10 median within-seed Spearman(pred C, actual suboptimality) = 0.648 (>= 0.6) and pooled mean predicted/actual suboptimality = 0.19 (in [0.5, 2]) over 6 seeds -> False. (reported) secondary S (supervised + Neumann, ensembled): agreement nan, Spearman nan, ratio nan; C on states changed vs unshaped (0.149 of states) 0.397; invariance with other-init unshaped ensemble 0.852; single-net replicate 0.766
+within-seed Spearman C: 0.66 0.49 0.89 0.50 0.64 0.70
+within-seed Spearman S: nan nan nan nan nan nan
+  none           frac_changed_vs_none 0.000 flips_actual 0.107 agree_C 0.908 agree_S nan agree_inv 1.000 agree_replicate_ens 0.921 agree_replicate_single 0.845 subopt_actual 0.026 subopt_pred_C 0.002 subopt_pred_S nan q_err 0.017 e_C 0.011
+  V*             frac_changed_vs_none 0.084 flips_actual 0.093 agree_C 0.903 agree_S nan agree_inv 0.916 agree_replicate_ens 0.915 agree_replicate_single 0.868 subopt_actual 0.007 subopt_pred_C 0.001 subopt_pred_S nan q_err 0.018 e_C 0.008
+  distance       frac_changed_vs_none 0.083 flips_actual 0.098 agree_C 0.895 agree_S nan agree_inv 0.917 agree_replicate_ens 0.899 agree_replicate_single 0.820 subopt_actual 0.005 subopt_pred_C 0.003 subopt_pred_S nan q_err 0.018 e_C 0.013
+  smooth         frac_changed_vs_none 0.099 flips_actual 0.078 agree_C 0.911 agree_S nan agree_inv 0.901 agree_replicate_ens 0.908 agree_replicate_single 0.854 subopt_actual 0.004 subopt_pred_C 0.002 subopt_pred_S nan q_err 0.012 e_C 0.011
+  V*+0.5smooth   frac_changed_vs_none 0.084 flips_actual 0.075 agree_C 0.917 agree_S nan agree_inv 0.916 agree_replicate_ens 0.897 agree_replicate_single 0.857 subopt_actual 0.004 subopt_pred_C 0.002 subopt_pred_S nan q_err 0.013 e_C 0.009
+  checker        frac_changed_vs_none 0.358 flips_actual 0.379 agree_C 0.636 agree_S nan agree_inv 0.642 agree_replicate_ens 0.625 agree_replicate_single 0.565 subopt_actual 0.167 subopt_pred_C 0.024 subopt_pred_S nan q_err 0.230 e_C 0.048
+  V*+0.5checker  frac_changed_vs_none 0.138 flips_actual 0.158 agree_C 0.849 agree_S nan agree_inv 0.862 agree_replicate_ens 0.795 agree_replicate_single 0.698 subopt_actual 0.024 subopt_pred_C 0.007 subopt_pred_S nan q_err 0.040 e_C 0.020
+  V*+0.25iid     frac_changed_vs_none 0.125 flips_actual 0.125 agree_C 0.885 agree_S nan agree_inv 0.875 agree_replicate_ens 0.854 agree_replicate_single 0.795 subopt_actual 0.015 subopt_pred_C 0.002 subopt_pred_S nan q_err 0.029 e_C 0.011
+  V*+0.5iid      frac_changed_vs_none 0.151 flips_actual 0.142 agree_C 0.836 agree_S nan agree_inv 0.849 agree_replicate_ens 0.851 agree_replicate_single 0.769 subopt_actual 0.021 subopt_pred_C 0.004 subopt_pred_S nan q_err 0.037 e_C 0.015
+  V*+1iid        frac_changed_vs_none 0.220 flips_actual 0.226 agree_C 0.770 agree_S nan agree_inv 0.780 agree_replicate_ens 0.735 agree_replicate_single 0.665 subopt_actual 0.048 subopt_pred_C 0.013 subopt_pred_S nan q_err 0.084 e_C 0.027
+# exploratory (computed after the verdict, not pre-registered)
+pooled Spearman(subopt_pred_C, subopt_actual) 0.682; pooled Spearman(flips_pred_C, flips_actual) 0.700
+pooled Spearman(e_C, q_err) 0.822; median e_C/q_err 0.63
+median per-run actual/predicted suboptimality 2.95
+shaped runs: changed vs unshaped 0.149; ensemble replicate disagreement 0.169; single replicate 0.766; C vs single member 0.799
+seed 7000: C 0.880 inv 0.885 repE 0.876
+seed 7001: C 0.817 inv 0.829 repE 0.860
+seed 7002: C 0.898 inv 0.900 repE 0.882
+seed 7003: C 0.817 inv 0.800 repE 0.808
+seed 7004: C 0.796 inv 0.835 repE 0.745
+seed 7005: C 0.860 inv 0.856 repE 0.816
+seeds where C beats invariance: 2/6
+follow-up 2 supervised predictor (b), same pooled ratio, recomputed post hoc: 0.179; median per-run actual/pred 2.36

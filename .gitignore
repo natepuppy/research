@@ -3,10 +3,11 @@
 venv/
 yolov8s-worldv2.pt
 yolov8s.pt
-weights/
+other/weights/
 __pycache__/
 *.pyc
 .DS_Store
+independent/tools/bin/
 archibald/basketball/results/exploit/events_games.pkl
 archibald/basketball/prereg_2425/results/exploit/events_h2425.pkl
 archibald/basketball/prereg_2425/results/exploit/events_s2425.pkl

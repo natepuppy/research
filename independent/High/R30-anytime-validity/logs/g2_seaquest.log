@@ -1,0 +1,13 @@
+device=cuda torch=2.6.0+cu124
+seaquest: training 300 members for 100000 steps
+  seaquest: step 10000/100000, 300 members, 722s
+  seaquest: step 20000/100000, 300 members, 1707s
+  seaquest: step 30000/100000, 300 members, 2591s
+  seaquest: step 40000/100000, 300 members, 3238s
+  seaquest: step 50000/100000, 300 members, 3902s
+  seaquest: step 60000/100000, 300 members, 4581s
+  seaquest: step 70000/100000, 300 members, 5256s
+  seaquest: step 80000/100000, 300 members, 5927s
+  seaquest: step 90000/100000, 300 members, 6534s
+  seaquest: step 100000/100000, 300 members, 7150s
+seaquest: wrote 300 rows to fresh_runs_minatar3_100.csv in 7162s, mean score 0.004

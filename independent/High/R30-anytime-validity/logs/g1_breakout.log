@@ -1,0 +1,25 @@
+device=cuda torch=2.6.0+cu124
+breakout: training 300 members for 100000 steps
+  breakout: step 10000/100000, 300 members, 519s
+  breakout: step 20000/100000, 300 members, 1208s
+  breakout: step 30000/100000, 300 members, 1962s
+  breakout: step 40000/100000, 300 members, 2589s
+  breakout: step 50000/100000, 300 members, 3113s
+  breakout: step 60000/100000, 300 members, 3647s
+  breakout: step 70000/100000, 300 members, 4191s
+  breakout: step 80000/100000, 300 members, 4739s
+  breakout: step 90000/100000, 300 members, 5285s
+  breakout: step 100000/100000, 300 members, 5829s
+breakout: wrote 300 rows to fresh_runs_breakout200.csv in 5843s, mean score 0.098
+breakout: training 300 members for 100000 steps
+  breakout: step 10000/100000, 300 members, 441s
+  breakout: step 20000/100000, 300 members, 927s
+  breakout: step 30000/100000, 300 members, 1383s
+  breakout: step 40000/100000, 300 members, 1694s
+  breakout: step 50000/100000, 300 members, 2156s
+  breakout: step 60000/100000, 300 members, 2561s
+  breakout: step 70000/100000, 300 members, 2977s
+  breakout: step 80000/100000, 300 members, 3375s
+  breakout: step 90000/100000, 300 members, 3785s
+  breakout: step 100000/100000, 300 members, 4175s
+breakout: wrote 300 rows to fresh_runs_breakout200.csv in 4184s, mean score 0.099

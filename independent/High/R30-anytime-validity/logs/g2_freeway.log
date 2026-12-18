@@ -1,0 +1,13 @@
+device=cuda torch=2.6.0+cu124
+freeway: training 300 members for 100000 steps
+  freeway: step 10000/100000, 300 members, 688s
+  freeway: step 20000/100000, 300 members, 1622s
+  freeway: step 30000/100000, 300 members, 2509s
+  freeway: step 40000/100000, 300 members, 3142s
+  freeway: step 50000/100000, 300 members, 3789s
+  freeway: step 60000/100000, 300 members, 4455s
+  freeway: step 70000/100000, 300 members, 5113s
+  freeway: step 80000/100000, 300 members, 5774s
+  freeway: step 90000/100000, 300 members, 6382s
+  freeway: step 100000/100000, 300 members, 6998s
+freeway: wrote 300 rows to fresh_runs_minatar3_100.csv in 7136s, mean score 0.056

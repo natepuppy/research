@@ -1,0 +1,3050 @@
+{
+ "alpha": 0.05,
+ "cap": 200,
+ "K": 5,
+ "B": 5000,
+ "power": [
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 19,
+    "mean_n": 12.315
+   },
+   "gs_pocock": {
+    "reject_rate": 0.945,
+    "n80": 35,
+    "mean_n": 24.7575
+   },
+   "gs_obf": {
+    "reject_rate": 0.97,
+    "n80": 35,
+    "mean_n": 30.1025
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 46,
+    "mean_n": 31.02
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 46,
+    "mean_n": 34.3375
+   },
+   "bet_plugin": {
+    "reject_rate": 1.0,
+    "n80": 43,
+    "mean_n": 34.0575
+   },
+   "eb_cs": {
+    "reject_rate": 0.9975,
+    "n80": 132,
+    "mean_n": 117.0
+   },
+   "t_fixed": {
+    "n80": 25,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": 44,
+    "reject_rate_at_cap": 1.0
+   },
+   "name": "beta, conc. 8",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 44,
+    "look_n": [
+     9,
+     18,
+     26,
+     35,
+     44
+    ],
+    "pocock_c": 2.438514246804217,
+    "obf_c": 2.056647277178738
+   },
+   "data_mean": 0.14247600849493264,
+   "data_sd": 0.23537257142548312,
+   "data_range": [
+    -0.6205581490992869,
+    0.9034967813751126
+   ],
+   "adastop": {
+    "n": 9,
+    "K": 5,
+    "budget": 45,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.955,
+    "reject_by_interim": [
+     0.155,
+     0.5125,
+     0.7525,
+     0.89,
+     0.955
+    ],
+    "n80": 36,
+    "mean_n": 24.21
+   },
+   "t_fixed_at10": 0.4125
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 10,
+    "mean_n": 6.615
+   },
+   "gs_pocock": {
+    "reject_rate": 0.9575,
+    "n80": 16,
+    "mean_n": 11.32
+   },
+   "gs_obf": {
+    "reject_rate": 0.985,
+    "n80": 16,
+    "mean_n": 13.71
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 18,
+    "mean_n": 13.3275
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 23,
+    "mean_n": 19.09
+   },
+   "bet_plugin": {
+    "reject_rate": 1.0,
+    "n80": 32,
+    "mean_n": 27.3025
+   },
+   "eb_cs": {
+    "reject_rate": 1.0,
+    "n80": 119,
+    "mean_n": 109.4875
+   },
+   "t_fixed": {
+    "n80": 11,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": 32,
+    "reject_rate_at_cap": 1.0
+   },
+   "name": "beta, conc. 24",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 20,
+    "look_n": [
+     4,
+     8,
+     12,
+     16,
+     20
+    ],
+    "pocock_c": 2.4435890543593604,
+    "obf_c": 2.0591823137509206
+   },
+   "data_mean": 0.14242618016727482,
+   "data_sd": 0.1413982292655963,
+   "data_range": [
+    -0.44609121167969706,
+    0.630883720001421
+   ],
+   "adastop": {
+    "n": 4,
+    "K": 5,
+    "budget": 20,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.97,
+    "reject_by_interim": [
+     0.025,
+     0.485,
+     0.765,
+     0.9225,
+     0.97
+    ],
+    "n80": 16,
+    "mean_n": 11.21
+   },
+   "t_fixed_at10": 0.7975
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 5,
+    "mean_n": 3.8875
+   },
+   "gs_pocock": {
+    "reject_rate": 0.9925,
+    "n80": 8,
+    "mean_n": 5.825
+   },
+   "gs_obf": {
+    "reject_rate": 0.9975,
+    "n80": 8,
+    "mean_n": 6.93
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 9,
+    "mean_n": 7.41
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 14,
+    "mean_n": 13.2025
+   },
+   "bet_plugin": {
+    "reject_rate": 1.0,
+    "n80": 27,
+    "mean_n": 25.0875
+   },
+   "eb_cs": {
+    "reject_rate": 1.0,
+    "n80": 111,
+    "mean_n": 106.7
+   },
+   "t_fixed": {
+    "n80": 5,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": 27,
+    "reject_rate_at_cap": 1.0
+   },
+   "name": "beta, conc. 80",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 10,
+    "look_n": [
+     2,
+     4,
+     6,
+     8,
+     10
+    ],
+    "pocock_c": 2.4576234530459686,
+    "obf_c": 2.0801961712905688
+   },
+   "data_mean": 0.14007497389070564,
+   "data_sd": 0.07748630504731886,
+   "data_range": [
+    -0.18079691432260958,
+    0.44121196305698507
+   ],
+   "adastop": {
+    "n": 2,
+    "K": 5,
+    "budget": 10,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.9975,
+    "reject_by_interim": [
+     0.0,
+     0.0,
+     0.5375,
+     0.965,
+     0.9975
+    ],
+    "n80": 8,
+    "mean_n": 6.995
+   },
+   "t_fixed_at10": 0.9975
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 9,
+    "mean_n": 6.255
+   },
+   "gs_pocock": {
+    "reject_rate": 0.95,
+    "n80": 14,
+    "mean_n": 10.2075
+   },
+   "gs_obf": {
+    "reject_rate": 0.9825,
+    "n80": 14,
+    "mean_n": 12.42
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 16,
+    "mean_n": 12.37
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 22,
+    "mean_n": 18.0275
+   },
+   "bet_plugin": {
+    "reject_rate": 1.0,
+    "n80": 111,
+    "mean_n": 103.0175
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": 10,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": 111,
+    "reject_rate_at_cap": 1.0
+   },
+   "name": "BBF vs \u2212SPR, aggregate",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 18,
+    "look_n": [
+     4,
+     7,
+     11,
+     14,
+     18
+    ],
+    "pocock_c": 2.421862984319508,
+    "obf_c": 2.0533773082420796
+   },
+   "data_mean": 0.030983356231670478,
+   "data_sd": 0.02967280190669627,
+   "data_range": [
+    -0.0945175554264675,
+    0.13389013831249696
+   ],
+   "adastop": {
+    "n": 4,
+    "K": 5,
+    "budget": 20,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.995,
+    "reject_by_interim": [
+     0.0225,
+     0.515,
+     0.805,
+     0.94,
+     0.995
+    ],
+    "n80": 12,
+    "mean_n": 10.87
+   },
+   "t_fixed_at10": 0.84
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 3,
+    "mean_n": 2.7975
+   },
+   "gs_pocock": {
+    "reject_rate": 1.0,
+    "n80": 4,
+    "mean_n": 4.09
+   },
+   "gs_obf": {
+    "reject_rate": 1.0,
+    "n80": 6,
+    "mean_n": 5.64
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 6,
+    "mean_n": 5.49
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 12,
+    "mean_n": 11.225
+   },
+   "bet_plugin": {
+    "reject_rate": 1.0,
+    "n80": 34,
+    "mean_n": 32.7525
+   },
+   "eb_cs": {
+    "reject_rate": 1.0,
+    "n80": 148,
+    "mean_n": 145.43
+   },
+   "t_fixed": {
+    "n80": 3,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": 34,
+    "reject_rate_at_cap": 1.0
+   },
+   "name": "BBF vs \u2212Resets, aggregate",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 10,
+    "look_n": [
+     2,
+     4,
+     6,
+     8,
+     10
+    ],
+    "pocock_c": 2.4576234530459686,
+    "obf_c": 2.0801961712905688
+   },
+   "data_mean": 0.10246023090392622,
+   "data_sd": 0.02878427929309459,
+   "data_range": [
+    -0.011846185306256474,
+    0.20220880840947347
+   ],
+   "adastop": {
+    "n": 2,
+    "K": 5,
+    "budget": 10,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 1.0,
+    "reject_by_interim": [
+     0.0,
+     0.0,
+     0.8,
+     1.0,
+     1.0
+    ],
+    "n80": 6,
+    "mean_n": 6.4
+   },
+   "t_fixed_at10": 1.0
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.9975,
+    "n80": 50,
+    "mean_n": 31.85
+   },
+   "gs_pocock": {
+    "reject_rate": 0.9575,
+    "n80": 130,
+    "mean_n": 82.9175
+   },
+   "gs_obf": {
+    "reject_rate": 0.9725,
+    "n80": 130,
+    "mean_n": 106.7275
+   },
+   "seq_t": {
+    "reject_rate": 0.9525,
+    "n80": 144,
+    "mean_n": 94.835
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.955,
+    "n80": 140,
+    "mean_n": 91.9375
+   },
+   "bet_plugin": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": 83,
+    "reject_rate_at_cap": 0.995
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.0
+   },
+   "name": "BBF vs \u2212WD, aggregate",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 162,
+    "look_n": [
+     32,
+     65,
+     97,
+     130,
+     162
+    ],
+    "pocock_c": 2.424529882440539,
+    "obf_c": 2.0646741098935935
+   },
+   "data_mean": 0.009437162563822798,
+   "data_sd": 0.028678144398960007,
+   "data_range": [
+    -0.10196434118869624,
+    0.1075212526685474
+   ],
+   "adastop": {
+    "n": 33,
+    "K": 5,
+    "budget": 165,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.9525,
+    "reject_by_interim": [
+     0.2075,
+     0.515,
+     0.78,
+     0.875,
+     0.9525
+    ],
+    "n80": 132,
+    "mean_n": 86.5425
+   },
+   "t_fixed_at10": 0.135
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 10,
+    "mean_n": 6.905
+   },
+   "gs_pocock": {
+    "reject_rate": 0.98,
+    "n80": 18,
+    "mean_n": 12.2325
+   },
+   "gs_obf": {
+    "reject_rate": 0.99,
+    "n80": 18,
+    "mean_n": 14.9975
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 19,
+    "mean_n": 14.1425
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 24,
+    "mean_n": 19.52
+   },
+   "bet_plugin": {
+    "reject_rate": 1.0,
+    "n80": 125,
+    "mean_n": 115.55
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": 11,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": 125,
+    "reject_rate_at_cap": 1.0
+   },
+   "name": "BBF vs +sticky, aggregate",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 22,
+    "look_n": [
+     4,
+     9,
+     13,
+     18,
+     22
+    ],
+    "pocock_c": 2.4509037774167863,
+    "obf_c": 2.0758953796568593
+   },
+   "data_mean": 0.02760394277747122,
+   "data_sd": 0.028692032667964985,
+   "data_range": [
+    -0.08650709881701257,
+    0.13416475590030053
+   ],
+   "adastop": {
+    "n": 5,
+    "K": 5,
+    "budget": 25,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.9975,
+    "reject_by_interim": [
+     0.1675,
+     0.5725,
+     0.8875,
+     0.98,
+     0.9975
+    ],
+    "n80": 15,
+    "mean_n": 11.9625
+   },
+   "t_fixed_at10": 0.775
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 8,
+    "mean_n": 5.86
+   },
+   "gs_pocock": {
+    "reject_rate": 0.985,
+    "n80": 16,
+    "mean_n": 10.54
+   },
+   "gs_obf": {
+    "reject_rate": 0.9975,
+    "n80": 16,
+    "mean_n": 13.07
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 16,
+    "mean_n": 11.99
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 20,
+    "mean_n": 17.7575
+   },
+   "bet_plugin": {
+    "reject_rate": 1.0,
+    "n80": 114,
+    "mean_n": 105.885
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": 9,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": 114,
+    "reject_rate_at_cap": 1.0
+   },
+   "name": "BBF vs RR8, aggregate",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 20,
+    "look_n": [
+     4,
+     8,
+     12,
+     16,
+     20
+    ],
+    "pocock_c": 2.4435890543593604,
+    "obf_c": 2.0591823137509206
+   },
+   "data_mean": -0.030240268425037686,
+   "data_sd": 0.028195996174087346,
+   "data_range": [
+    -0.14629826034334575,
+    0.08629129965027627
+   ],
+   "adastop": {
+    "n": 4,
+    "K": 5,
+    "budget": 20,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.99,
+    "reject_by_interim": [
+     0.015,
+     0.5175,
+     0.82,
+     0.9475,
+     0.99
+    ],
+    "n80": 12,
+    "mean_n": 10.8
+   },
+   "t_fixed_at10": 0.8475
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.955,
+    "n80": 109,
+    "mean_n": 63.5475
+   },
+   "gs_pocock": {
+    "reject_rate": 0.7425,
+    "n80": null,
+    "mean_n": 136.6
+   },
+   "gs_obf": {
+    "reject_rate": 0.84,
+    "n80": 200,
+    "mean_n": 157.3
+   },
+   "seq_t": {
+    "reject_rate": 0.5575,
+    "n80": null,
+    "mean_n": 156.76
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.5725,
+    "n80": null,
+    "mean_n": 151.9275
+   },
+   "bet_plugin": {
+    "reject_rate": 0.555,
+    "n80": null,
+    "mean_n": 144.4225
+   },
+   "eb_cs": {
+    "reject_rate": 0.1875,
+    "n80": null,
+    "mean_n": 193.57
+   },
+   "t_fixed": {
+    "n80": 171,
+    "reject_rate_at_cap": 0.8525
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.4625
+   },
+   "name": "fresh acrobot, dqn vs ddqn, bootstrap",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 200,
+    "look_n": [
+     40,
+     80,
+     120,
+     160,
+     200
+    ],
+    "pocock_c": 2.4216705236023115,
+    "obf_c": 2.0521904889947957
+   },
+   "data_mean": -0.07393145999999999,
+   "data_sd": 0.33687717277706486,
+   "data_range": [
+    -0.8448,
+    0.7622
+   ],
+   "adastop": {
+    "n": 40,
+    "K": 5,
+    "budget": 200,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.8075,
+    "reject_by_interim": [
+     0.12,
+     0.28,
+     0.495,
+     0.6625,
+     0.8075
+    ],
+    "n80": 200,
+    "mean_n": 137.7
+   },
+   "t_fixed_at10": 0.0525
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 14,
+    "mean_n": 9.3075
+   },
+   "gs_pocock": {
+    "reject_rate": 0.9525,
+    "n80": 27,
+    "mean_n": 18.235
+   },
+   "gs_obf": {
+    "reject_rate": 0.97,
+    "n80": 27,
+    "mean_n": 22.4075
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 31,
+    "mean_n": 21.0875
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 33,
+    "mean_n": 26.33
+   },
+   "bet_plugin": {
+    "reject_rate": 1.0,
+    "n80": 30,
+    "mean_n": 21.345
+   },
+   "eb_cs": {
+    "reject_rate": 1.0,
+    "n80": 63,
+    "mean_n": 54.9425
+   },
+   "t_fixed": {
+    "n80": 18,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": 32,
+    "reject_rate_at_cap": 1.0
+   },
+   "name": "fresh acrobot, dqn vs dqn_lr3e-4, bootstrap",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 34,
+    "look_n": [
+     7,
+     14,
+     20,
+     27,
+     34
+    ],
+    "pocock_c": 2.4166001052625066,
+    "obf_c": 2.058826170531971
+   },
+   "data_mean": 0.30860686,
+   "data_sd": 0.4342058533886207,
+   "data_range": [
+    -0.8064,
+    0.8458
+   ],
+   "adastop": {
+    "n": 7,
+    "K": 5,
+    "budget": 35,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.97,
+    "reject_by_interim": [
+     0.195,
+     0.4875,
+     0.7525,
+     0.91,
+     0.97
+    ],
+    "n80": 28,
+    "mean_n": 18.585
+   },
+   "t_fixed_at10": 0.54
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 9,
+    "mean_n": 6.28
+   },
+   "gs_pocock": {
+    "reject_rate": 0.98,
+    "n80": 16,
+    "mean_n": 10.74
+   },
+   "gs_obf": {
+    "reject_rate": 0.9925,
+    "n80": 16,
+    "mean_n": 13.25
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 16,
+    "mean_n": 12.44
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 21,
+    "mean_n": 17.9225
+   },
+   "bet_plugin": {
+    "reject_rate": 1.0,
+    "n80": 17,
+    "mean_n": 13.5825
+   },
+   "eb_cs": {
+    "reject_rate": 1.0,
+    "n80": 47,
+    "mean_n": 41.435
+   },
+   "t_fixed": {
+    "n80": 10,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": 17,
+    "reject_rate_at_cap": 1.0
+   },
+   "name": "fresh acrobot, ddqn vs dqn_lr3e-4, bootstrap",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 20,
+    "look_n": [
+     4,
+     8,
+     12,
+     16,
+     20
+    ],
+    "pocock_c": 2.4435890543593604,
+    "obf_c": 2.0591823137509206
+   },
+   "data_mean": 0.39077905999999996,
+   "data_sd": 0.3671707647478437,
+   "data_range": [
+    -0.7228,
+    0.8448
+   ],
+   "adastop": {
+    "n": 4,
+    "K": 5,
+    "budget": 20,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.9775,
+    "reject_by_interim": [
+     0.025,
+     0.435,
+     0.8,
+     0.9375,
+     0.9775
+    ],
+    "n80": 12,
+    "mean_n": 11.21
+   },
+   "t_fixed_at10": 0.8475
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 7,
+    "mean_n": 5.3475
+   },
+   "gs_pocock": {
+    "reject_rate": 0.9825,
+    "n80": 13,
+    "mean_n": 9.3575
+   },
+   "gs_obf": {
+    "reject_rate": 0.9975,
+    "n80": 13,
+    "mean_n": 11.08
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 14,
+    "mean_n": 11.065
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 19,
+    "mean_n": 16.735
+   },
+   "bet_plugin": {
+    "reject_rate": 1.0,
+    "n80": 80,
+    "mean_n": 73.49
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": 8,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": 80,
+    "reject_rate_at_cap": 1.0
+   },
+   "name": "fresh breakout, dqn vs dqn_lr3e-4, bootstrap",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 16,
+    "look_n": [
+     3,
+     6,
+     10,
+     13,
+     16
+    ],
+    "pocock_c": 2.4585395217137878,
+    "obf_c": 2.0654441409347863
+   },
+   "data_mean": 0.0440794,
+   "data_sd": 0.03915289128072153,
+   "data_range": [
+    -0.08000000000000002,
+    0.20299999999999999
+   ],
+   "adastop": {
+    "n": 4,
+    "K": 5,
+    "budget": 20,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.9975,
+    "reject_by_interim": [
+     0.0375,
+     0.725,
+     0.945,
+     0.9925,
+     0.9975
+    ],
+    "n80": 12,
+    "mean_n": 9.2
+   },
+   "t_fixed_at10": 0.9425
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 7,
+    "mean_n": 5.4
+   },
+   "gs_pocock": {
+    "reject_rate": 0.9825,
+    "n80": 13,
+    "mean_n": 9.2875
+   },
+   "gs_obf": {
+    "reject_rate": 0.995,
+    "n80": 13,
+    "mean_n": 10.95
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 14,
+    "mean_n": 10.7925
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 18,
+    "mean_n": 16.4825
+   },
+   "bet_plugin": {
+    "reject_rate": 1.0,
+    "n80": 79,
+    "mean_n": 72.895
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": 7,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": 79,
+    "reject_rate_at_cap": 1.0
+   },
+   "name": "fresh breakout, ddqn vs dqn_lr3e-4, bootstrap",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 16,
+    "look_n": [
+     3,
+     6,
+     10,
+     13,
+     16
+    ],
+    "pocock_c": 2.4585395217137878,
+    "obf_c": 2.0654441409347863
+   },
+   "data_mean": 0.0451832,
+   "data_sd": 0.03742988428729108,
+   "data_range": [
+    -0.07200000000000001,
+    0.193
+   ],
+   "adastop": {
+    "n": 4,
+    "K": 5,
+    "budget": 20,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 1.0,
+    "reject_by_interim": [
+     0.0375,
+     0.76,
+     0.96,
+     0.995,
+     1.0
+    ],
+    "n80": 12,
+    "mean_n": 8.99
+   },
+   "t_fixed_at10": 0.945
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.93,
+    "n80": 116,
+    "mean_n": 61.62
+   },
+   "gs_pocock": {
+    "reject_rate": 0.7725,
+    "n80": null,
+    "mean_n": 136.6
+   },
+   "gs_obf": {
+    "reject_rate": 0.8475,
+    "n80": 200,
+    "mean_n": 155.4
+   },
+   "seq_t": {
+    "reject_rate": 0.615,
+    "n80": null,
+    "mean_n": 145.955
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.6225,
+    "n80": null,
+    "mean_n": 144.7975
+   },
+   "bet_plugin": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": 169,
+    "reject_rate_at_cap": 0.85
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.0
+   },
+   "name": "fresh asterix, dqn vs dqn_lr3e-4, bootstrap",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 200,
+    "look_n": [
+     40,
+     80,
+     120,
+     160,
+     200
+    ],
+    "pocock_c": 2.4216705236023115,
+    "obf_c": 2.0521904889947957
+   },
+   "data_mean": -0.0009067,
+   "data_sd": 0.004289125215005969,
+   "data_range": [
+    -0.013999999999999999,
+    0.016
+   ],
+   "adastop": {
+    "n": 40,
+    "K": 5,
+    "budget": 200,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.8175,
+    "reject_by_interim": [
+     0.145,
+     0.295,
+     0.5225,
+     0.685,
+     0.8175
+    ],
+    "n80": 200,
+    "mean_n": 134.1
+   },
+   "t_fixed_at10": 0.0825
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.9975,
+    "n80": 45,
+    "mean_n": 29.28
+   },
+   "gs_pocock": {
+    "reject_rate": 0.9275,
+    "n80": 106,
+    "mean_n": 71.615
+   },
+   "gs_obf": {
+    "reject_rate": 0.9475,
+    "n80": 106,
+    "mean_n": 88.03
+   },
+   "seq_t": {
+    "reject_rate": 0.955,
+    "n80": 123,
+    "mean_n": 84.6575
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.955,
+    "n80": 118,
+    "mean_n": 83.165
+   },
+   "bet_plugin": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": 72,
+    "reject_rate_at_cap": 0.9925
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.0
+   },
+   "name": "fresh asterix, ddqn vs dqn_lr3e-4, bootstrap",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 132,
+    "look_n": [
+     26,
+     53,
+     79,
+     106,
+     132
+    ],
+    "pocock_c": 2.420643155596242,
+    "obf_c": 2.062456703389675
+   },
+   "data_mean": -0.0014452999999999998,
+   "data_sd": 0.00406853879298207,
+   "data_range": [
+    -0.013999999999999999,
+    0.011000000000000001
+   ],
+   "adastop": {
+    "n": 27,
+    "K": 5,
+    "budget": 135,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.95,
+    "reject_by_interim": [
+     0.165,
+     0.4875,
+     0.7125,
+     0.8825,
+     0.95
+    ],
+    "n80": 108,
+    "mean_n": 74.3175
+   },
+   "t_fixed_at10": 0.1425
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 11,
+    "mean_n": 7.7875
+   },
+   "gs_pocock": {
+    "reject_rate": 0.955,
+    "n80": 21,
+    "mean_n": 14.5
+   },
+   "gs_obf": {
+    "reject_rate": 0.98,
+    "n80": 21,
+    "mean_n": 18.08
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 25,
+    "mean_n": 17.175
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 28,
+    "mean_n": 22.64
+   },
+   "bet_plugin": {
+    "reject_rate": 1.0,
+    "n80": 128,
+    "mean_n": 116.695
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": 14,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": 128,
+    "reject_rate_at_cap": 1.0
+   },
+   "name": "fresh freeway, dqn vs dqn_lr3e-4, bootstrap",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 26,
+    "look_n": [
+     5,
+     10,
+     16,
+     21,
+     26
+    ],
+    "pocock_c": 2.4281617243649354,
+    "obf_c": 2.0551426235716854
+   },
+   "data_mean": -0.0278304,
+   "data_sd": 0.03269596971860599,
+   "data_range": [
+    -0.125,
+    0.089
+   ],
+   "adastop": {
+    "n": 6,
+    "K": 5,
+    "budget": 30,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.9875,
+    "reject_by_interim": [
+     0.1825,
+     0.5875,
+     0.8475,
+     0.95,
+     0.9875
+    ],
+    "n80": 18,
+    "mean_n": 14.595
+   },
+   "t_fixed_at10": 0.6675
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 14,
+    "mean_n": 9.4175
+   },
+   "gs_pocock": {
+    "reject_rate": 0.9725,
+    "n80": 27,
+    "mean_n": 17.5775
+   },
+   "gs_obf": {
+    "reject_rate": 0.9875,
+    "n80": 27,
+    "mean_n": 22.005
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 28,
+    "mean_n": 20.2225
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 32,
+    "mean_n": 25.2825
+   },
+   "bet_plugin": {
+    "reject_rate": 1.0,
+    "n80": 142,
+    "mean_n": 129.595
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": 16,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": 143,
+    "reject_rate_at_cap": 1.0
+   },
+   "name": "fresh freeway, ddqn vs dqn_lr3e-4, bootstrap",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 34,
+    "look_n": [
+     7,
+     14,
+     20,
+     27,
+     34
+    ],
+    "pocock_c": 2.4166001052625066,
+    "obf_c": 2.058826170531971
+   },
+   "data_mean": -0.024721899999999998,
+   "data_sd": 0.03306515326427507,
+   "data_range": [
+    -0.118,
+    0.08499999999999999
+   ],
+   "adastop": {
+    "n": 7,
+    "K": 5,
+    "budget": 35,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.99,
+    "reject_by_interim": [
+     0.1575,
+     0.5425,
+     0.8525,
+     0.965,
+     0.99
+    ],
+    "n80": 21,
+    "mean_n": 17.3775
+   },
+   "t_fixed_at10": 0.5425
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 16,
+    "mean_n": 10.68
+   },
+   "gs_pocock": {
+    "reject_rate": 0.9725,
+    "n80": 35,
+    "mean_n": 22.295
+   },
+   "gs_obf": {
+    "reject_rate": 0.9875,
+    "n80": 35,
+    "mean_n": 28.165
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 37,
+    "mean_n": 25.205
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 38,
+    "mean_n": 29.7825
+   },
+   "bet_plugin": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": 21,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.0
+   },
+   "name": "fresh seaquest, dqn vs dqn_lr3e-4, bootstrap",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 44,
+    "look_n": [
+     9,
+     18,
+     26,
+     35,
+     44
+    ],
+    "pocock_c": 2.438514246804217,
+    "obf_c": 2.056647277178738
+   },
+   "data_mean": -0.0024140999999999998,
+   "data_sd": 0.0036507562490530644,
+   "data_range": [
+    -0.015,
+    0.011000000000000001
+   ],
+   "adastop": {
+    "n": 9,
+    "K": 5,
+    "budget": 45,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.985,
+    "reject_by_interim": [
+     0.235,
+     0.5725,
+     0.82,
+     0.9275,
+     0.985
+    ],
+    "n80": 27,
+    "mean_n": 22.005
+   },
+   "t_fixed_at10": 0.49
+  },
+  {
+   "paths": 400,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 1.0,
+    "n80": 14,
+    "mean_n": 9.205
+   },
+   "gs_pocock": {
+    "reject_rate": 0.9475,
+    "n80": 26,
+    "mean_n": 17.9225
+   },
+   "gs_obf": {
+    "reject_rate": 0.975,
+    "n80": 26,
+    "mean_n": 21.565
+   },
+   "seq_t": {
+    "reject_rate": 1.0,
+    "n80": 29,
+    "mean_n": 20.4625
+   },
+   "seq_t_narrow": {
+    "reject_rate": 1.0,
+    "n80": 33,
+    "mean_n": 25.7575
+   },
+   "bet_plugin": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": 17,
+    "reject_rate_at_cap": 1.0
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.0
+   },
+   "name": "fresh seaquest, ddqn vs dqn_lr3e-4, bootstrap",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 32,
+    "look_n": [
+     6,
+     13,
+     19,
+     26,
+     32
+    ],
+    "pocock_c": 2.42868642417262,
+    "obf_c": 2.0593900113351675
+   },
+   "data_mean": -0.0026887,
+   "data_sd": 0.0036651046792690657,
+   "data_range": [
+    -0.015,
+    0.011000000000000001
+   ],
+   "adastop": {
+    "n": 7,
+    "K": 5,
+    "budget": 35,
+    "B": 5000,
+    "paths": 400,
+    "reject_rate": 0.98,
+    "reject_by_interim": [
+     0.175,
+     0.505,
+     0.785,
+     0.9075,
+     0.98
+    ],
+    "n80": 28,
+    "mean_n": 18.3925
+   },
+   "t_fixed_at10": 0.5475
+  }
+ ],
+ "nulls": [
+  {
+   "paths": 1000,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.421,
+    "n80": null,
+    "mean_n": 130.259
+   },
+   "gs_pocock": {
+    "reject_rate": 0.05,
+    "n80": null,
+    "mean_n": 195.36
+   },
+   "gs_obf": {
+    "reject_rate": 0.042,
+    "n80": null,
+    "mean_n": 198.84
+   },
+   "seq_t": {
+    "reject_rate": 0.046,
+    "n80": null,
+    "mean_n": 193.018
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.029,
+    "n80": null,
+    "mean_n": 196.462
+   },
+   "bet_plugin": {
+    "reject_rate": 0.027,
+    "n80": null,
+    "mean_n": 196.804
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.043
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.002
+   },
+   "name": "null beta, conc. 8",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 200,
+    "look_n": [
+     40,
+     80,
+     120,
+     160,
+     200
+    ],
+    "pocock_c": 2.4216705236023115,
+    "obf_c": 2.0521904889947957
+   },
+   "data_mean": 0.0009570620106148027,
+   "data_sd": 0.23690456313743288,
+   "data_range": [
+    -0.7933938628174781,
+    0.751179077314821
+   ],
+   "kind": "equal distributions",
+   "adastop": [
+    {
+     "n": 5,
+     "K": 5,
+     "budget": 25,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.059,
+     "reject_by_interim": [
+      0.013,
+      0.027,
+      0.034,
+      0.046,
+      0.059
+     ],
+     "n80": null,
+     "mean_n": 24.4
+    },
+    {
+     "n": 20,
+     "K": 5,
+     "budget": 100,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.059,
+     "reject_by_interim": [
+      0.011,
+      0.023,
+      0.035,
+      0.049,
+      0.059
+     ],
+     "n80": null,
+     "mean_n": 97.64
+    }
+   ],
+   "t_fixed_at10": 0.053
+  },
+  {
+   "paths": 1000,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.431,
+    "n80": null,
+    "mean_n": 129.0
+   },
+   "gs_pocock": {
+    "reject_rate": 0.053,
+    "n80": null,
+    "mean_n": 195.28
+   },
+   "gs_obf": {
+    "reject_rate": 0.054,
+    "n80": null,
+    "mean_n": 198.92
+   },
+   "seq_t": {
+    "reject_rate": 0.025,
+    "n80": null,
+    "mean_n": 196.314
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.02,
+    "n80": null,
+    "mean_n": 197.485
+   },
+   "bet_plugin": {
+    "reject_rate": 0.012,
+    "n80": null,
+    "mean_n": 199.184
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.057
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.004
+   },
+   "name": "null beta, conc. 24",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 200,
+    "look_n": [
+     40,
+     80,
+     120,
+     160,
+     200
+    ],
+    "pocock_c": 2.4216705236023115,
+    "obf_c": 2.0521904889947957
+   },
+   "data_mean": -0.0028853570149011366,
+   "data_sd": 0.14018106170330846,
+   "data_range": [
+    -0.5509436511122434,
+    0.5916497043813747
+   ],
+   "kind": "equal distributions",
+   "adastop": [
+    {
+     "n": 5,
+     "K": 5,
+     "budget": 25,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.045,
+     "reject_by_interim": [
+      0.005,
+      0.019,
+      0.022,
+      0.036,
+      0.045
+     ],
+     "n80": null,
+     "mean_n": 24.59
+    },
+    {
+     "n": 20,
+     "K": 5,
+     "budget": 100,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.058,
+     "reject_by_interim": [
+      0.01,
+      0.024,
+      0.034,
+      0.042,
+      0.058
+     ],
+     "n80": null,
+     "mean_n": 97.8
+    }
+   ],
+   "t_fixed_at10": 0.044
+  },
+  {
+   "paths": 1000,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.437,
+    "n80": null,
+    "mean_n": 126.521
+   },
+   "gs_pocock": {
+    "reject_rate": 0.044,
+    "n80": null,
+    "mean_n": 195.64
+   },
+   "gs_obf": {
+    "reject_rate": 0.038,
+    "n80": null,
+    "mean_n": 198.8
+   },
+   "seq_t": {
+    "reject_rate": 0.027,
+    "n80": null,
+    "mean_n": 196.104
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.013,
+    "n80": null,
+    "mean_n": 198.725
+   },
+   "bet_plugin": {
+    "reject_rate": 0.003,
+    "n80": null,
+    "mean_n": 199.883
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.035
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.0
+   },
+   "name": "null beta, conc. 80",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 200,
+    "look_n": [
+     40,
+     80,
+     120,
+     160,
+     200
+    ],
+    "pocock_c": 2.4216705236023115,
+    "obf_c": 2.0521904889947957
+   },
+   "data_mean": -0.0005312321712596178,
+   "data_sd": 0.07829983136108797,
+   "data_range": [
+    -0.266402271068811,
+    0.30192675302458927
+   ],
+   "kind": "equal distributions",
+   "adastop": [
+    {
+     "n": 5,
+     "K": 5,
+     "budget": 25,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.043,
+     "reject_by_interim": [
+      0.004,
+      0.015,
+      0.024,
+      0.033,
+      0.043
+     ],
+     "n80": null,
+     "mean_n": 24.62
+    },
+    {
+     "n": 20,
+     "K": 5,
+     "budget": 100,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.049,
+     "reject_by_interim": [
+      0.011,
+      0.026,
+      0.035,
+      0.04,
+      0.049
+     ],
+     "n80": null,
+     "mean_n": 97.76
+    }
+   ],
+   "t_fixed_at10": 0.042
+  },
+  {
+   "paths": 1000,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.434,
+    "n80": null,
+    "mean_n": 128.475
+   },
+   "gs_pocock": {
+    "reject_rate": 0.046,
+    "n80": null,
+    "mean_n": 195.76
+   },
+   "gs_obf": {
+    "reject_rate": 0.053,
+    "n80": null,
+    "mean_n": 198.88
+   },
+   "seq_t": {
+    "reject_rate": 0.035,
+    "n80": null,
+    "mean_n": 194.332
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.022,
+    "n80": null,
+    "mean_n": 197.013
+   },
+   "bet_plugin": {
+    "reject_rate": 0.003,
+    "n80": null,
+    "mean_n": 199.856
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.053
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.001
+   },
+   "name": "null Gaussian, sd 0.1",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 200,
+    "look_n": [
+     40,
+     80,
+     120,
+     160,
+     200
+    ],
+    "pocock_c": 2.4216705236023115,
+    "obf_c": 2.0521904889947957
+   },
+   "data_mean": -0.00010554409849588983,
+   "data_sd": 0.1002856797902785,
+   "data_range": [
+    -0.3779919208826522,
+    0.40780571882330346
+   ],
+   "kind": "equal distributions",
+   "adastop": [
+    {
+     "n": 5,
+     "K": 5,
+     "budget": 25,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.048,
+     "reject_by_interim": [
+      0.005,
+      0.017,
+      0.033,
+      0.038,
+      0.048
+     ],
+     "n80": null,
+     "mean_n": 24.535
+    },
+    {
+     "n": 20,
+     "K": 5,
+     "budget": 100,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.04,
+     "reject_by_interim": [
+      0.003,
+      0.012,
+      0.02,
+      0.036,
+      0.04
+     ],
+     "n80": null,
+     "mean_n": 98.58
+    }
+   ],
+   "t_fixed_at10": 0.052
+  },
+  {
+   "paths": 1000,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.442,
+    "n80": null,
+    "mean_n": 127.35
+   },
+   "gs_pocock": {
+    "reject_rate": 0.06,
+    "n80": null,
+    "mean_n": 194.2
+   },
+   "gs_obf": {
+    "reject_rate": 0.049,
+    "n80": null,
+    "mean_n": 198.96
+   },
+   "seq_t": {
+    "reject_rate": 0.029,
+    "n80": null,
+    "mean_n": 195.77
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.02,
+    "n80": null,
+    "mean_n": 197.724
+   },
+   "bet_plugin": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.051
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.0
+   },
+   "name": "null BBF vs BBF, aggregate",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 200,
+    "look_n": [
+     40,
+     80,
+     120,
+     160,
+     200
+    ],
+    "pocock_c": 2.4216705236023115,
+    "obf_c": 2.0521904889947957
+   },
+   "data_mean": -6.936427370502374e-07,
+   "data_sd": 0.02918751836859981,
+   "data_range": [
+    -0.1188088827766478,
+    0.11205747073346917
+   ],
+   "kind": "equal distributions",
+   "adastop": [
+    {
+     "n": 5,
+     "K": 5,
+     "budget": 25,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.048,
+     "reject_by_interim": [
+      0.01,
+      0.015,
+      0.028,
+      0.04,
+      0.048
+     ],
+     "n80": null,
+     "mean_n": 24.535
+    },
+    {
+     "n": 20,
+     "K": 5,
+     "budget": 100,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.041,
+     "reject_by_interim": [
+      0.009,
+      0.021,
+      0.029,
+      0.038,
+      0.041
+     ],
+     "n80": null,
+     "mean_n": 98.06
+    }
+   ],
+   "t_fixed_at10": 0.043
+  },
+  {
+   "paths": 1000,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.511,
+    "n80": null,
+    "mean_n": 110.402
+   },
+   "gs_pocock": {
+    "reject_rate": 0.078,
+    "n80": null,
+    "mean_n": 191.16
+   },
+   "gs_obf": {
+    "reject_rate": 0.056,
+    "n80": null,
+    "mean_n": 197.8
+   },
+   "seq_t": {
+    "reject_rate": 0.119,
+    "n80": null,
+    "mean_n": 179.458
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.073,
+    "n80": null,
+    "mean_n": 189.217
+   },
+   "bet_plugin": {
+    "reject_rate": 0.008,
+    "n80": null,
+    "mean_n": 199.662
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.047
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.005
+   },
+   "name": "null skewed (exponential, sd 0.1) vs tight (sd 0.01)",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 200,
+    "look_n": [
+     40,
+     80,
+     120,
+     160,
+     200
+    ],
+    "pocock_c": 2.4216705236023115,
+    "obf_c": 2.0521904889947957
+   },
+   "data_mean": -0.0009154592551094726,
+   "data_sd": 0.09912816610075724,
+   "data_range": [
+    -0.13479690307908826,
+    0.970213171257956
+   ],
+   "kind": "equal means only",
+   "adastop": [
+    {
+     "n": 5,
+     "K": 5,
+     "budget": 25,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.165,
+     "reject_by_interim": [
+      0.08,
+      0.117,
+      0.136,
+      0.151,
+      0.165
+     ],
+     "n80": null,
+     "mean_n": 22.58
+    },
+    {
+     "n": 20,
+     "K": 5,
+     "budget": 100,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.093,
+     "reject_by_interim": [
+      0.033,
+      0.056,
+      0.067,
+      0.078,
+      0.093
+     ],
+     "n80": null,
+     "mean_n": 95.32
+    }
+   ],
+   "t_fixed_at10": 0.1
+  },
+  {
+   "paths": 1000,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.747,
+    "n80": null,
+    "mean_n": 58.463
+   },
+   "gs_pocock": {
+    "reject_rate": 0.064,
+    "n80": null,
+    "mean_n": 193.4
+   },
+   "gs_obf": {
+    "reject_rate": 0.058,
+    "n80": null,
+    "mean_n": 198.16
+   },
+   "seq_t": {
+    "reject_rate": 0.323,
+    "n80": null,
+    "mean_n": 138.673
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.119,
+    "n80": null,
+    "mean_n": 179.716
+   },
+   "bet_plugin": {
+    "reject_rate": 0.034,
+    "n80": null,
+    "mean_n": 194.519
+   },
+   "eb_cs": {
+    "reject_rate": 0.001,
+    "n80": null,
+    "mean_n": 199.984
+   },
+   "t_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.056
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.001
+   },
+   "name": "null solves 20% of runs vs always scores 0.2 (sd 0.02)",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 200,
+    "look_n": [
+     40,
+     80,
+     120,
+     160,
+     200
+    ],
+    "pocock_c": 2.4216705236023115,
+    "obf_c": 2.0521904889947957
+   },
+   "data_mean": 0.002142226864692769,
+   "data_sd": 0.40226050187800544,
+   "data_range": [
+    -0.2793028322749473,
+    0.8655337413027228
+   ],
+   "kind": "equal means only",
+   "adastop": [
+    {
+     "n": 5,
+     "K": 5,
+     "budget": 25,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.321,
+     "reject_by_interim": [
+      0.29,
+      0.293,
+      0.301,
+      0.316,
+      0.321
+     ],
+     "n80": null,
+     "mean_n": 19.0
+    },
+    {
+     "n": 20,
+     "K": 5,
+     "budget": 100,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.133,
+     "reject_by_interim": [
+      0.079,
+      0.099,
+      0.11,
+      0.122,
+      0.133
+     ],
+     "n80": null,
+     "mean_n": 91.8
+    }
+   ],
+   "t_fixed_at10": 0.106
+  },
+  {
+   "paths": 1000,
+   "cap": 200,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.426,
+    "n80": null,
+    "mean_n": 130.692
+   },
+   "gs_pocock": {
+    "reject_rate": 0.059,
+    "n80": null,
+    "mean_n": 193.92
+   },
+   "gs_obf": {
+    "reject_rate": 0.053,
+    "n80": null,
+    "mean_n": 198.48
+   },
+   "seq_t": {
+    "reject_rate": 0.036,
+    "n80": null,
+    "mean_n": 194.3
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.024,
+    "n80": null,
+    "mean_n": 196.879
+   },
+   "bet_plugin": {
+    "reject_rate": 0.004,
+    "n80": null,
+    "mean_n": 199.859
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 200.0
+   },
+   "t_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.049
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.001
+   },
+   "name": "null Gaussian sd 0.1 vs Gaussian sd 0.01",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 200,
+    "look_n": [
+     40,
+     80,
+     120,
+     160,
+     200
+    ],
+    "pocock_c": 2.4216705236023115,
+    "obf_c": 2.0521904889947957
+   },
+   "data_mean": -0.0002711586668181263,
+   "data_sd": 0.100773379044182,
+   "data_range": [
+    -0.34348840406325426,
+    0.403569089907928
+   ],
+   "kind": "equal means only",
+   "adastop": [
+    {
+     "n": 5,
+     "K": 5,
+     "budget": 25,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.107,
+     "reject_by_interim": [
+      0.052,
+      0.068,
+      0.08,
+      0.097,
+      0.107
+     ],
+     "n80": null,
+     "mean_n": 23.515
+    },
+    {
+     "n": 20,
+     "K": 5,
+     "budget": 100,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.055,
+     "reject_by_interim": [
+      0.02,
+      0.032,
+      0.037,
+      0.045,
+      0.055
+     ],
+     "n80": null,
+     "mean_n": 97.32
+    }
+   ],
+   "t_fixed_at10": 0.054
+  },
+  {
+   "paths": 1000,
+   "cap": 30,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.236,
+    "n80": null,
+    "mean_n": 25.772
+   },
+   "gs_pocock": {
+    "reject_rate": 0.044,
+    "n80": null,
+    "mean_n": 29.526
+   },
+   "gs_obf": {
+    "reject_rate": 0.061,
+    "n80": null,
+    "mean_n": 29.79
+   },
+   "seq_t": {
+    "reject_rate": 0.011,
+    "n80": null,
+    "mean_n": 29.854
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.003,
+    "n80": null,
+    "mean_n": 29.99
+   },
+   "bet_plugin": {
+    "reject_rate": 0.018,
+    "n80": null,
+    "mean_n": 29.843
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 30.0
+   },
+   "t_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.063
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.007
+   },
+   "name": "null fresh acrobot, DQN pool split in two (60 runs)",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 30,
+    "look_n": [
+     6,
+     12,
+     18,
+     24,
+     30
+    ],
+    "pocock_c": 2.436735323543735,
+    "obf_c": 2.0506556071406643
+   },
+   "data_mean": 0.005618933333333332,
+   "data_sd": 0.4067251044971229,
+   "data_range": [
+    -0.8458,
+    0.8458
+   ],
+   "kind": "equal distributions",
+   "adastop": [
+    {
+     "n": 5,
+     "K": 5,
+     "budget": 25,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.051,
+     "reject_by_interim": [
+      0.01,
+      0.02,
+      0.031,
+      0.043,
+      0.051
+     ],
+     "n80": null,
+     "mean_n": 24.48
+    }
+   ],
+   "t_fixed_at10": 0.051
+  },
+  {
+   "paths": 1000,
+   "cap": 100,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.384,
+    "n80": null,
+    "mean_n": 69.953
+   },
+   "gs_pocock": {
+    "reject_rate": 0.038,
+    "n80": null,
+    "mean_n": 98.18
+   },
+   "gs_obf": {
+    "reject_rate": 0.042,
+    "n80": null,
+    "mean_n": 99.5
+   },
+   "seq_t": {
+    "reject_rate": 0.029,
+    "n80": null,
+    "mean_n": 97.674
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.012,
+    "n80": null,
+    "mean_n": 99.42
+   },
+   "bet_plugin": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 100.0
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 100.0
+   },
+   "t_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.045
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.0
+   },
+   "name": "null fresh breakout, DQN pool split in two (200 runs)",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 100,
+    "look_n": [
+     20,
+     40,
+     60,
+     80,
+     100
+    ],
+    "pocock_c": 2.427281081450441,
+    "obf_c": 2.060640973755788
+   },
+   "data_mean": 0.0005244000000000002,
+   "data_sd": 0.05216495954795709,
+   "data_range": [
+    -0.199,
+    0.192
+   ],
+   "kind": "equal distributions",
+   "adastop": [
+    {
+     "n": 5,
+     "K": 5,
+     "budget": 25,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.039,
+     "reject_by_interim": [
+      0.008,
+      0.019,
+      0.026,
+      0.032,
+      0.039
+     ],
+     "n80": null,
+     "mean_n": 24.575
+    },
+    {
+     "n": 20,
+     "K": 5,
+     "budget": 100,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.051,
+     "reject_by_interim": [
+      0.012,
+      0.017,
+      0.028,
+      0.038,
+      0.051
+     ],
+     "n80": null,
+     "mean_n": 98.1
+    }
+   ],
+   "t_fixed_at10": 0.04
+  },
+  {
+   "paths": 1000,
+   "cap": 50,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.338,
+    "n80": null,
+    "mean_n": 37.305
+   },
+   "gs_pocock": {
+    "reject_rate": 0.05,
+    "n80": null,
+    "mean_n": 48.68
+   },
+   "gs_obf": {
+    "reject_rate": 0.053,
+    "n80": null,
+    "mean_n": 49.58
+   },
+   "seq_t": {
+    "reject_rate": 0.025,
+    "n80": null,
+    "mean_n": 49.158
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.011,
+    "n80": null,
+    "mean_n": 49.798
+   },
+   "bet_plugin": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 50.0
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 50.0
+   },
+   "t_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.048
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.0
+   },
+   "name": "null fresh asterix, DQN pool split in two (100 runs)",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 50,
+    "look_n": [
+     10,
+     20,
+     30,
+     40,
+     50
+    ],
+    "pocock_c": 2.432717567594929,
+    "obf_c": 2.0498700461266255
+   },
+   "data_mean": 6.159999999999999e-05,
+   "data_sd": 0.004153577426749139,
+   "data_range": [
+    -0.014,
+    0.016
+   ],
+   "kind": "equal distributions",
+   "adastop": [
+    {
+     "n": 5,
+     "K": 5,
+     "budget": 25,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.048,
+     "reject_by_interim": [
+      0.005,
+      0.016,
+      0.029,
+      0.044,
+      0.048
+     ],
+     "n80": null,
+     "mean_n": 24.53
+    }
+   ],
+   "t_fixed_at10": 0.047
+  },
+  {
+   "paths": 1000,
+   "cap": 50,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.323,
+    "n80": null,
+    "mean_n": 38.198
+   },
+   "gs_pocock": {
+    "reject_rate": 0.06,
+    "n80": null,
+    "mean_n": 48.46
+   },
+   "gs_obf": {
+    "reject_rate": 0.056,
+    "n80": null,
+    "mean_n": 49.6
+   },
+   "seq_t": {
+    "reject_rate": 0.025,
+    "n80": null,
+    "mean_n": 49.164
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.01,
+    "n80": null,
+    "mean_n": 49.819
+   },
+   "bet_plugin": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 50.0
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 50.0
+   },
+   "t_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.055
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.0
+   },
+   "name": "null fresh freeway, DQN pool split in two (100 runs)",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 50,
+    "look_n": [
+     10,
+     20,
+     30,
+     40,
+     50
+    ],
+    "pocock_c": 2.432717567594929,
+    "obf_c": 2.0498700461266255
+   },
+   "data_mean": -0.00014799999999999997,
+   "data_sd": 0.03453638799874706,
+   "data_range": [
+    -0.106,
+    0.105
+   ],
+   "kind": "equal distributions",
+   "adastop": [
+    {
+     "n": 5,
+     "K": 5,
+     "budget": 25,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.045,
+     "reject_by_interim": [
+      0.004,
+      0.011,
+      0.024,
+      0.035,
+      0.045
+     ],
+     "n80": null,
+     "mean_n": 24.63
+    }
+   ],
+   "t_fixed_at10": 0.056
+  },
+  {
+   "paths": 1000,
+   "cap": 50,
+   "violated_bound_rate": 0.0,
+   "t_peek": {
+    "reject_rate": 0.337,
+    "n80": null,
+    "mean_n": 37.552
+   },
+   "gs_pocock": {
+    "reject_rate": 0.044,
+    "n80": null,
+    "mean_n": 49.14
+   },
+   "gs_obf": {
+    "reject_rate": 0.054,
+    "n80": null,
+    "mean_n": 49.68
+   },
+   "seq_t": {
+    "reject_rate": 0.025,
+    "n80": null,
+    "mean_n": 49.154
+   },
+   "seq_t_narrow": {
+    "reject_rate": 0.008,
+    "n80": null,
+    "mean_n": 49.865
+   },
+   "bet_plugin": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 50.0
+   },
+   "eb_cs": {
+    "reject_rate": 0.0,
+    "n80": null,
+    "mean_n": 50.0
+   },
+   "t_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.055
+   },
+   "bet_fixed": {
+    "n80": null,
+    "reject_rate_at_cap": 0.0
+   },
+   "name": "null fresh seaquest, DQN pool split in two (100 runs)",
+   "bound": [
+    -1.0,
+    1.0
+   ],
+   "gs_design": {
+    "nmax": 50,
+    "look_n": [
+     10,
+     20,
+     30,
+     40,
+     50
+    ],
+    "pocock_c": 2.432717567594929,
+    "obf_c": 2.0498700461266255
+   },
+   "data_mean": -4.000000000000001e-05,
+   "data_sd": 0.0031640480400904154,
+   "data_range": [
+    -0.011000000000000001,
+    0.011000000000000001
+   ],
+   "kind": "equal distributions",
+   "adastop": [
+    {
+     "n": 5,
+     "K": 5,
+     "budget": 25,
+     "B": 5000,
+     "paths": 1000,
+     "reject_rate": 0.039,
+     "reject_by_interim": [
+      0.005,
+      0.014,
+      0.022,
+      0.03,
+      0.039
+     ],
+     "n80": null,
+     "mean_n": 24.645
+    }
+   ],
+   "t_fixed_at10": 0.042
+  }
+ ]
+}

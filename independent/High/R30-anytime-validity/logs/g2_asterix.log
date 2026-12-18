@@ -1,0 +1,13 @@
+device=cuda torch=2.6.0+cu124
+asterix: training 300 members for 100000 steps
+  asterix: step 10000/100000, 300 members, 524s
+  asterix: step 20000/100000, 300 members, 1221s
+  asterix: step 30000/100000, 300 members, 1979s
+  asterix: step 40000/100000, 300 members, 2612s
+  asterix: step 50000/100000, 300 members, 3145s
+  asterix: step 60000/100000, 300 members, 3688s
+  asterix: step 70000/100000, 300 members, 4243s
+  asterix: step 80000/100000, 300 members, 4798s
+  asterix: step 90000/100000, 300 members, 5350s
+  asterix: step 100000/100000, 300 members, 5900s
+asterix: wrote 300 rows to fresh_runs_minatar3_100.csv in 5911s, mean score 0.006
